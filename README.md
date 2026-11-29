@@ -34,6 +34,57 @@ results](https://developers.google.com/search/docs/appearance/structured-data/re
 and the photo-led public pages. Every column is nullable/defaulted so schema
 changes apply additively — the database is never reset.
 
+## Map
+
+- `index.js` (~290 lines): the whole HTTP surface in order: middleware, host split (`isPublicHost`),
+  `/health`, `/api/build`, the service-recipes router, then the pages (`/`, `/recipes`, `/recipes/new`,
+  `/recipes/:id`, `/recipes/:id.txt`, `/temps`, `/timers`, `/robots.txt`, `/sitemap.xml`, `/my`,
+  `/recipes/:id/visibility`, `/review`), the pantry router, 404 and error handlers.
+- `database.js`: the `Recipe` model and `initDatabase()` (sync, indexes, seed). Pantry tables are defined in
+  `lib/pantry-models.js` and created additively, never altered.
+- `ownership.js`: who owns a row, what a viewer may see (`visibleWhere`, `publicWhere`, `canView`, `canEdit`),
+  and the reviewer check. Every query that returns recipes goes through it.
+- `routes/service-recipes.js`: the assistant's recipe API (service token plus `X-Service-User`).
+- `lib/`: pure helpers. `recipe-review.js` (publication rules, ingredient lines), `recipe-ingredients.js`
+  (the one stored ingredient shape), `recipe-import.js`, `pantry.js` + `pantry-routes.js` + `pantry-models.js`
+  (the `/pantry` pages), `shelf-life.js`, `et.js` (dates in ET), `safeguards.js` (headers, safe errors).
+- `recipes-seed.js` (~1,500 lines of data): the starter recipe book, seeded by title (new ones added, existing
+  never touched). Sections, in order: Helpers (`ing`), Baking helpers (`MUFFINS`, `FROSTING`, `combined`), `RECIPES`
+  (grouped by comment: fried rice, chicken, ground beef, steak, daily staple, baking, cheesecake), `seedDefaultRecipes`.
+- `safe-temps.js`, `kitchen-tools.js`, `amazon.js`, `recipe-text.js`: temperature references, the equipment
+  matcher, affiliate links, and the plain-text export.
+- `views/*.ejs` with `views/partials/` (head, nav, foot): server-rendered pages. `public/`: `theme.css`,
+  `timers.js`, `recipe-export.js`, the on-device label reader (`nutrition-scan.js`, `nutrition-parse.js`, vendored OCR in `vendor/`).
+- `build.js` (build stamp and `asset()` versioned URLs), `appAccess.js` (access gate), `hub.json`.
+- `scripts/migrate-from-shopper.js`: one-off, additive copy of recipes from the older app.
+- `test/*.test.js`: `node:test` suites.
+
+## Adding things
+
+`npm test` runs `node --test test/*.test.js`. With no local `node_modules`, borrow a sibling's:
+`node ../octopus-vault/scripts/lenders.mjs octopus-kitchen` prints the `NODE_PATH`.
+
+- **A page.** Add the route in `index.js` before the 404 handler (use `requireLogin` for app-only pages), a
+  view in `views/` using the head/nav/foot partials, and a nav link in `views/partials/nav.ejs`. Query recipes
+  only through `ownership.js`. Test: `test/recipe-page.test.js` shows how a view is rendered; `test/boots.test.js`
+  loads the entrypoint, so a module-load error fails it.
+- **A recipe API route for the assistant.** Add it to `routes/service-recipes.js`; it must scope by the
+  `X-Service-User` owner. Test: `test/service-recipes.test.js` (runs the real app).
+- **A pantry feature.** Routes in `lib/pantry-routes.js`, models in `lib/pantry-models.js`, pure logic in
+  `lib/pantry.js` or `lib/shelf-life.js`. Test: `test/pantry.test.js` (includes "another user's item is 404
+  everywhere, admin included"), `test/shelf-life.test.js`.
+- **A column or table.** Add the field to the model, nullable or defaulted. `Recipe` columns go through
+  `sync({ alter: true })` in `initDatabase()`; pantry models are marked `additiveOnly: true` and only ever gain
+  nullable columns (alter rebuilds a SQLite table, so do not use it on them). Never drop a column and never
+  `sync({ force: true })`; back up the data volume before an alter. Test: `test/pantry-migrate.test.js` for the
+  additive pattern.
+- **A starter recipe.** Add it to `RECIPES` in `recipes-seed.js` (matched by title). `test/recipe-page.test.js`
+  checks every starter recipe is well formed.
+- **A safe temperature or equipment match.** Edit `safe-temps.js` or `kitchen-tools.js`.
+- **An env var.** Read it in code with a safe default, then pass it in `docker-compose.yml` (a name the compose
+  does not pass never reaches the container) and add a placeholder to `.env.example`. Never commit a value.
+- **Owner-scoped rows.** A viewer who may not see a row gets 404, never 403.
+
 ## Running locally
 
 ```sh
