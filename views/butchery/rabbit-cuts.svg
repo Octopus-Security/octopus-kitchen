@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" class="bd" role="img" aria-labelledby="t-rabbit-cuts">
+  <title id="t-rabbit-cuts">Cut map of a rabbit, side view facing left, with six numbered regions</title>
+  <path class="bd-body" d="M170,268 L150,180 L170,172 L196,266 Z"/>
+  <path class="bd-body" d="M190,265 L195,175 L215,175 L222,262 Z"/>
+  <path class="bd-body" d="M118,312 L135,286 L168,268 L208,264 L260,249 L310,234 L340,226 L370,222 L420,216 L480,226 L526,245 L556,280 L563,330 L552,380 L552,402 L392,402 L392,388 L488,386 L462,356 L430,350 L335,362 L292,352 L296,402 L240,402 L240,390 L262,388 L262,350 L238,330 L185,327 L135,322 Z"/>
+  <path class="bd-r1" d="M208,264 L260,249 L268,300 L238,330 L185,327 Z"/>
+  <path class="bd-r2" d="M260,249 L310,234 L320,310 L292,352 L296,402 L240,402 L240,390 L262,388 L262,350 L238,330 L268,300 Z"/>
+  <path class="bd-r3" d="M310,234 L340,226 L370,222 L375,300 L320,310 Z"/>
+  <path class="bd-r4" d="M370,222 L420,216 L480,226 L478,300 L375,300 Z"/>
+  <path class="bd-r5" d="M320,310 L375,300 L478,300 L462,356 L430,350 L335,362 L292,352 Z"/>
+  <path class="bd-r6" d="M480,226 L526,245 L556,280 L563,330 L552,380 L552,402 L392,402 L392,388 L488,386 L462,356 L478,300 Z"/>
+  <path class="bd-detail" d="M168,262 L158,196 M205,258 L204,190"/>
+  <circle class="bd-detail" cx="160" cy="292" r="4"/>
+  <path class="bd-detail" d="M120,312 L128,316"/>
+  <circle class="bd-mark" cx="232" cy="288" r="22"/><text class="bd-num" x="232" y="288">1</text>
+  <circle class="bd-mark" cx="292" cy="300" r="22"/><text class="bd-num" x="292" y="300">2</text>
+  <circle class="bd-mark" cx="345" cy="266" r="22"/><text class="bd-num" x="345" y="266">3</text>
+  <circle class="bd-mark" cx="425" cy="262" r="22"/><text class="bd-num" x="425" y="262">4</text>
+  <circle class="bd-mark" cx="400" cy="328" r="22"/><text class="bd-num" x="400" y="328">5</text>
+  <circle class="bd-mark" cx="515" cy="310" r="22"/><text class="bd-num" x="515" y="310">6</text>
+</svg>

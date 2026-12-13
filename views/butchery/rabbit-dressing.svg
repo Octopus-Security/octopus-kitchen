@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" class="bd" role="img" aria-labelledby="t-rabbit-dressing">
+  <title id="t-rabbit-dressing">Rabbit opened on its back for gutting, then skinned like a sleeve while hung by the hind legs</title>
+  <path class="bd-body" d="M150,225 L135,190 L147,184 L168,220 Z"/>
+  <path class="bd-body" d="M150,305 L135,340 L147,346 L168,310 Z"/>
+  <path class="bd-body" d="M270,225 L318,195 L332,208 L294,240 Z"/>
+  <path class="bd-body" d="M270,305 L318,335 L332,322 L294,290 Z"/>
+  <ellipse class="bd-body" cx="215" cy="270" rx="90" ry="66"/>
+  <path class="bd-body" d="M64,265 L86,250 L128,248 L128,284 L86,282 Z"/>
+  <path class="bd-body" d="M76,252 L30,226 L38,214 L88,242 Z"/>
+  <path class="bd-body" d="M76,278 L30,304 L38,316 L88,288 Z"/>
+  <circle class="bd-detail" cx="92" cy="262" r="3"/>
+  <path class="bd-cut" d="M300,270 L132,270"/>
+  <circle class="bd-cut" cx="302" cy="270" r="9"/>
+  <path class="bd-detail" d="M330,270 L311,270"/>
+  <path class="bd-detail" d="M527,85 L548,85"/>
+  <path class="bd-detail" d="M520,150 L568,121"/>
+  <path class="bd-detail" d="M507,230 L554,235"/>
+  <path class="bd-detail" d="M638,385 L604,385"/>
+  <circle class="bd-mark" cx="265" cy="308" r="22"/><text class="bd-num" x="265" y="308">1</text>
+  <circle class="bd-mark" cx="212" cy="308" r="22"/><text class="bd-num" x="212" y="308">2</text>
+  <circle class="bd-mark" cx="352" cy="270" r="22"/><text class="bd-num" x="352" y="270">3</text>
+  <circle class="bd-mark" cx="160" cy="308" r="22"/><text class="bd-num" x="160" y="308">4</text>
+  <text class="bd-caption" x="215" y="418">Belly up</text>
+  <path class="bd-gear" d="M580,8 L580,36 M550,36 L610,36"/>
+  <path class="bd-body" d="M552,42 L564,42 L572,130 L556,130 Z"/>
+  <path class="bd-body" d="M608,42 L596,42 L588,130 L604,130 Z"/>
+  <path class="bd-body" d="M530,260 L540,255 L535,320 L526,318 Z"/>
+  <path class="bd-body" d="M630,260 L620,255 L625,320 L634,318 Z"/>
+  <ellipse class="bd-body" cx="580" cy="250" rx="52" ry="100"/>
+  <path class="bd-body" d="M565,345 L595,345 L602,385 L558,385 Z"/>
+  <path class="bd-body" d="M558,385 L602,385 L598,425 L562,425 Z"/>
+  <path class="bd-body" d="M562,398 L542,442 L554,447 L572,416 Z"/>
+  <path class="bd-body" d="M598,398 L618,442 L606,447 L588,416 Z"/>
+  <path class="bd-cut" d="M550,85 L572,85 M590,85 L612,85"/>
+  <path class="bd-cut" d="M560,88 L580,150 L600,88 M580,150 L580,340"/>
+  <path class="bd-cut" d="M556,385 L604,385"/>
+  <path class="bd-arrow" d="M556,190 L556,290 M604,190 L604,290"/>
+  <path class="bd-arrowhead" d="M548,288 L564,288 L556,306 Z M596,288 L612,288 L604,306 Z"/>
+  <circle class="bd-mark" cx="505" cy="85" r="22"/><text class="bd-num" x="505" y="85">5</text>
+  <circle class="bd-mark" cx="500" cy="155" r="22"/><text class="bd-num" x="500" y="155">6</text>
+  <circle class="bd-mark" cx="485" cy="230" r="22"/><text class="bd-num" x="485" y="230">7</text>
+  <circle class="bd-mark" cx="660" cy="385" r="22"/><text class="bd-num" x="660" y="385">8</text>
+  <text class="bd-caption" x="580" y="472">Hung by the hind legs</text>
+</svg>

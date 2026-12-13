@@ -1,0 +1,27 @@
+<%- include('partials/head', { title, asset, metaDescription: 'Whole-animal butchery from field to freezer: dressing, skinning, cut maps, and what to do with bones, fat, organs and hide, for deer, beef, pork, lamb, rabbit and chicken.' }) %>
+<%- include('partials/nav', { user, isReviewer }) %>
+
+  <div class="hero-title">
+    <h1>Butchery</h1>
+    <p>From a fresh kill to a full freezer: dressing, skinning, cut maps, and a use for every part.</p>
+  </div>
+
+  <div class="cards">
+    <% guides.forEach(function (g) { %>
+      <a class="card" href="/butchery/<%= g.slug %>">
+        <h2><%= g.name %></h2>
+        <p><%= g.summary %></p>
+        <div class="card-meta"><span><%= g.regions.length %> primals</span><span><%= g.stages.length %> stages</span></div>
+      </a>
+    <% }); %>
+  </div>
+
+  <section class="bd-section">
+    <h2>Before you start, for every animal</h2>
+    <ul class="bd-list">
+      <% basics.forEach(function (b) { %><li><%= b %></li><% }); %>
+    </ul>
+    <p class="muted">Cooking temperatures for what you end up with are on <a href="/temps">Safe temps</a>.</p>
+  </section>
+
+<%- include('partials/foot', { hasAffiliate }) %>

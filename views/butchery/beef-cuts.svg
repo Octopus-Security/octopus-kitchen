@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" class="bd" role="img" aria-labelledby="t-beef-cuts">
+  <title id="t-beef-cuts">Cut map of a beef steer, side view, head to the left</title>
+  <g transform="translate(-40,0)"><path class="bd-body" d="M238,336 L312,336 L304,400 L306,436 L312,450 L262,450 L264,436 L262,400 Z"/></g>
+  <g transform="translate(-45,0)"><path class="bd-body" d="M600,335 L588,352 L610,396 L608,436 L602,450 L650,450 L644,436 L648,396 L654,352 L640,310 Z"/></g>
+  <path class="bd-body" d="M238,336 L312,336 L304,400 L306,436 L312,450 L262,450 L264,436 L262,400 Z"/>
+  <path class="bd-body" d="M600,335 L588,352 L610,396 L608,436 L602,450 L650,450 L644,436 L648,396 L654,352 L640,310 Z"/>
+  <path class="bd-body" d="M624,198 L636,196 Q690,230 684,330 L688,364 L674,378 L668,360 Q672,300 660,240 Z"/>
+  <path class="bd-body" d="M185,210 L300,188 L335,191 L430,194 L498,197 L568,189 L625,200 L645,250 L640,310 L600,335 L552,332 L500,352 L430,346 L335,342 L238,338 L205,325 L188,275 Z"/>
+  <path class="bd-body" d="M198,194 L165,202 L132,232 L100,268 Q86,290 98,312 L130,316 L165,302 L196,298 Z"/>
+  <path class="bd-body" d="M192,206 L160,194 L146,206 L180,222 Z"/>
+  <path class="bd-detail" d="M186,198 Q180,176 192,168"/>
+  <path class="bd-detail" d="M142,244 L152,246"/>
+  <path class="bd-detail" d="M102,288 L110,292"/>
+  <path class="bd-detail" d="M198,300 Q216,326 240,334"/>
+  <path class="bd-detail" d="M264,438 L304,438 M610,438 L648,438"/>
+  <path class="bd-r1" d="M185,210 L300,188 L335,191 L335,280 L235,285 L188,275 Z"/>
+  <path class="bd-r2" d="M335,191 L430,194 L430,280 L335,280 Z"/>
+  <path class="bd-r3" d="M430,194 L498,197 L498,280 L430,280 Z"/>
+  <path class="bd-r4" d="M498,197 L568,189 L560,280 L498,280 Z"/>
+  <path class="bd-r5" d="M568,189 L625,200 L645,250 L640,310 L600,335 L552,332 L560,280 Z"/>
+  <path class="bd-r6" d="M188,275 L235,285 L335,280 L335,342 L238,338 L205,325 Z"/>
+  <path class="bd-r7" d="M335,280 L430,280 L430,346 L335,342 Z"/>
+  <path class="bd-r8" d="M430,280 L498,280 L560,280 L552,332 L500,352 L430,346 Z"/>
+  <path class="bd-r9" d="M238,338 L310,341 L304,400 L262,400 Z"/>
+  <path class="bd-r9" d="M640,310 L654,352 L648,396 L610,396 L588,352 L600,335 Z"/>
+  <circle class="bd-mark" cx="262" cy="238" r="22"/><text class="bd-num" x="262" y="238">1</text>
+  <circle class="bd-mark" cx="383" cy="240" r="22"/><text class="bd-num" x="383" y="240">2</text>
+  <circle class="bd-mark" cx="464" cy="240" r="22"/><text class="bd-num" x="464" y="240">3</text>
+  <circle class="bd-mark" cx="530" cy="240" r="22"/><text class="bd-num" x="530" y="240">4</text>
+  <circle class="bd-mark" cx="602" cy="262" r="22"/><text class="bd-num" x="602" y="262">5</text>
+  <circle class="bd-mark" cx="290" cy="312" r="22"/><text class="bd-num" x="290" y="312">6</text>
+  <circle class="bd-mark" cx="383" cy="313" r="22"/><text class="bd-num" x="383" y="313">7</text>
+  <circle class="bd-mark" cx="495" cy="314" r="22"/><text class="bd-num" x="495" y="314">8</text>
+  <circle class="bd-mark" cx="278" cy="366" r="22"/><text class="bd-num" x="278" y="366">9</text>
+  <circle class="bd-mark" cx="622" cy="362" r="22"/><text class="bd-num" x="622" y="362">9</text>
+</svg>

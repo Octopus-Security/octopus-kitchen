@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" class="bd" role="img" aria-labelledby="t-lamb-cuts">
+  <title id="t-lamb-cuts">Cut map of a lamb, side view, head to the left</title>
+  <g transform="translate(-34,0)"><path class="bd-body" d="M246,322 L312,336 L304,392 L306,430 L312,446 L268,446 L270,430 L262,392 Z"/></g>
+  <g transform="translate(-40,0)"><path class="bd-body" d="M562,322 L598,305 L624,370 L610,386 L608,440 L616,446 L584,446 L588,440 L590,392 L566,350 Z"/></g>
+  <path class="bd-body" d="M246,322 L312,336 L304,392 L306,430 L312,446 L268,446 L270,430 L262,392 Z"/>
+  <path class="bd-body" d="M562,322 L598,305 L624,370 L610,386 L608,440 L616,446 L584,446 L588,440 L590,392 L566,350 Z"/>
+  <path class="bd-body" d="M597,198 L612,205 Q624,240 618,264 L606,250 Z"/>
+  <path class="bd-detail" d="M300,186 q10,-12 22,0 q10,-12 22,0 q10,-12 22,0 q10,-12 22,0 q10,-12 22,0 q10,-12 22,0 q10,-12 22,0 q10,-12 22,0 q10,-12 22,0 q10,-12 22,0"/>
+  <path class="bd-body" d="M228,208 L290,188 L350,187 L432,189 L500,190 L560,184 L598,200 L608,255 L598,305 L562,322 L532,328 L490,338 L430,334 L345,338 L290,334 L250,318 L232,272 Z"/>
+  <path class="bd-body" d="M232,198 L205,200 L172,224 L146,250 Q138,270 150,284 L176,286 L205,272 L234,268 Z"/>
+  <path class="bd-body" d="M222,204 L190,186 L170,198 L206,218 Z"/>
+  <path class="bd-detail" d="M176,238 L186,240"/>
+  <path class="bd-detail" d="M146,268 L154,270"/>
+  <path class="bd-detail" d="M270,432 L306,432 M590,436 L610,436"/>
+  <path class="bd-r1" d="M228,208 L290,188 L284,272 L232,272 Z"/>
+  <path class="bd-r2" d="M290,188 L350,187 L346,266 L284,272 Z"/>
+  <path class="bd-r3" d="M350,187 L432,189 L430,264 L346,266 Z"/>
+  <path class="bd-r4" d="M432,189 L500,190 L500,262 L430,264 Z"/>
+  <path class="bd-r5" d="M500,190 L560,184 L598,200 L608,255 L598,305 L562,322 L532,328 L500,262 Z"/>
+  <path class="bd-r6" d="M232,272 L284,272 L346,266 L430,264 L430,334 L345,338 L290,334 L250,318 Z"/>
+  <path class="bd-r7" d="M430,264 L500,262 L532,328 L490,338 L430,334 Z"/>
+  <path class="bd-r8" d="M250,318 L290,334 L304,392 L262,392 Z"/>
+  <path class="bd-r8" d="M598,305 L624,370 L610,386 L590,392 L566,350 L562,322 Z"/>
+  <circle class="bd-mark" cx="258" cy="236" r="22"/><text class="bd-num" x="258" y="236">1</text>
+  <circle class="bd-mark" cx="318" cy="230" r="22"/><text class="bd-num" x="318" y="230">2</text>
+  <circle class="bd-mark" cx="390" cy="228" r="22"/><text class="bd-num" x="390" y="228">3</text>
+  <circle class="bd-mark" cx="465" cy="226" r="22"/><text class="bd-num" x="465" y="226">4</text>
+  <circle class="bd-mark" cx="556" cy="256" r="22"/><text class="bd-num" x="556" y="256">5</text>
+  <circle class="bd-mark" cx="322" cy="304" r="22"/><text class="bd-num" x="322" y="304">6</text>
+  <circle class="bd-mark" cx="470" cy="300" r="22"/><text class="bd-num" x="470" y="300">7</text>
+  <circle class="bd-mark" cx="280" cy="360" r="22"/><text class="bd-num" x="280" y="360">8</text>
+  <circle class="bd-mark" cx="598" cy="350" r="22"/><text class="bd-num" x="598" y="350">8</text>
+</svg>
