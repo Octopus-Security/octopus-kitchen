@@ -129,6 +129,22 @@ test('seed: another user\'s same title does not keep a house recipe out, and a r
   assert.strictEqual(await Recipe.count(), n);
 });
 
+test('seed: an unedited seed row follows the book, an edited one is left alone', async () => {
+  const [a, b] = [RECIPES[2], RECIPES[3]];
+  await Recipe.destroy({ where: { title: [a.title, b.title] } });
+  await seedDefaultRecipes(Recipe);
+  const untouched = await Recipe.findOne({ where: { title: a.title, source: 'seed' } });
+  await untouched.update({ instructions: 'old book text' }, { silent: true });
+  const edited = await Recipe.findOne({ where: { title: b.title, source: 'seed' } });
+  await new Promise((done) => setTimeout(done, 5));
+  await edited.update({ instructions: 'my own notes' });
+  await seedDefaultRecipes(Recipe);
+  await untouched.reload(); await edited.reload();
+  assert.strictEqual(untouched.instructions, a.instructions);
+  assert.strictEqual(+untouched.updatedAt, +untouched.createdAt, 'still counts as unedited next time');
+  assert.strictEqual(edited.instructions, 'my own notes');
+});
+
 // ── Import ───────────────────────────────────────────────────────────────────
 function snapshot(name, rows) {
   const file = path.join(dir, name);
