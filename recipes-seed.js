@@ -17,6 +17,7 @@ const { Op } = require('sequelize');
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 const REHEAT = 'Reheat: microwave 2-3 min, add a small splash of water and cover with a damp paper towel, stir halfway through.';
+const GLASS = 'Glass containers: let food cool uncovered about 30 min, then lid and refrigerate within 2 hours of cooking. Reheat with the lid off or set loosely on top. Do not move glass straight from the fridge into a hot oven, or put cold water into hot glass: sudden temperature changes can crack it.';
 
 function ing(name, quantity, unit = '') {
   return { name, quantity: String(quantity), unit };
@@ -120,32 +121,35 @@ const RECIPES = [
 
   {
     title: 'Chicken fried rice',
-    servings: 5, keepsForDays: 5,
-    tags: 'fried-rice,chicken,asian,batch,microwave-friendly',
+    servings: 5, keepsForDays: 4, prepMinutes: 15, cookMinutes: 20,
+    tags: 'fried-rice,chicken,asian,batch,microwave-friendly,meal-prep',
     ingredients: [
       ing('chicken thighs', 1.5, 'lb'), ing('day-old cooked white rice', 4, 'cups'),
       ing('frozen stir-fry vegetable mix', 1, 'bag'), ing('eggs', 3, 'eggs'),
-      ing('yellow onion', 1, 'whole'), ing('garlic', 4, 'cloves'),
+      ing('garlic', 4, 'cloves'),
       ing('soy sauce', '¼', 'cup'), ing('sesame oil', 2, 'tbsp'),
       ing('neutral oil (vegetable or avocado)', 2, 'tbsp'),
       ing('green onion', 3, 'stalks — topping'),
     ],
     instructions: [
-      '1. Cube chicken thighs into bite-size pieces. Season with salt + pepper.',
-      '2. Heat oil in large wok or skillet on high. Cook chicken + diced onion + garlic until chicken is cooked through (~8 min). Set aside.',
-      '3. Scramble eggs in same pan, break into small pieces. Set aside.',
-      '4. Add sesame oil + cold rice to pan. Press flat and let sit 2 min to get slight crust. Stir-fry 3-4 min.',
-      '5. Add frozen veg, stir-fry 3 min. Return chicken + eggs. Pour soy sauce over everything.',
-      '6. Toss until evenly coated and hot. Portion into 5 containers.',
-      'Toppings: green onion, sriracha, fried egg on top for extra protein.',
+      '1. Rice: cook it the day before and refrigerate it. If using fresh rice, spread it on a sheet pan to cool fast and refrigerate within 1 hour (warm rice left out grows Bacillus cereus).',
+      '2. Cut chicken thighs into bite-size pieces. Season with salt + pepper.',
+      '3. Heat the neutral oil in a large skillet or wok on high. Cook chicken with minced garlic 7-8 min, stirring, until browned and 165°F (74°C) inside. Move to a plate.',
+      '4. Pour in the beaten eggs and scramble until fully set, breaking into small pieces. Move to the plate.',
+      '5. Add sesame oil + cold rice. Press flat and leave 2 min for a light crust, then stir-fry 3 min.',
+      '6. Add the frozen veg straight from the bag. Stir-fry 3 min until hot.',
+      '7. Return chicken + eggs, pour soy sauce over, toss until evenly coated and steaming hot.',
+      'Portion: 5 glass containers. Fill each with fried rice, mixed evenly (no layers needed). Keep green onion, sesame seeds and sriracha in a separate small container and add after reheating.',
+      'Freezer: freezes well 2-3 months. Thaw overnight in the fridge, then reheat.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Beef fried rice',
-    servings: 5, keepsForDays: 5,
-    tags: 'fried-rice,beef,ground-beef,asian,batch,microwave-friendly,cheap',
+    servings: 5, keepsForDays: 4, prepMinutes: 15, cookMinutes: 20,
+    tags: 'fried-rice,beef,ground-beef,asian,batch,microwave-friendly,cheap,meal-prep',
     ingredients: [
       ing('ground beef', 1, 'lb'), ing('day-old cooked white rice', 4, 'cups'),
       ing('frozen stir-fry vegetable mix', 1, 'bag'), ing('eggs', 3, 'eggs'),
@@ -154,38 +158,46 @@ const RECIPES = [
       ing('neutral oil', 1, 'tbsp'), ing('green onion', 3, 'stalks — topping'),
     ],
     instructions: [
-      '1. Brown ground beef with diced onion + garlic in a hot wok. Drain excess fat. Set aside.',
-      '2. Scramble eggs in same pan. Set aside.',
-      '3. Add sesame oil + cold rice. Stir-fry 4 min. Add frozen veg, cook 3 min.',
-      '4. Return beef + eggs. Add soy. Toss everything until glossy and hot.',
-      '5. Portion into 5 containers.',
-      'Toppings: green onion, sesame seeds, chili crisp or sriracha.',
+      '1. Rice: cook it the day before and refrigerate it. If using fresh rice, spread it on a sheet pan to cool fast and refrigerate within 1 hour (warm rice left out grows Bacillus cereus).',
+      '2. Brown the ground beef with diced onion + garlic in a hot wok or large skillet, breaking it up, 7-8 min until no pink remains and it reaches 160°F (71°C). Drain extra fat. Move to a plate.',
+      '3. Scramble the beaten eggs in the same pan until fully set. Move to the plate.',
+      '4. Add sesame oil + cold rice. Stir-fry 4 min.',
+      '5. Add frozen veg straight from the bag, cook 3 min until hot.',
+      '6. Return beef + eggs, add soy sauce, toss until glossy and steaming hot.',
+      'Portion: 5 glass containers, fried rice mixed evenly. Keep green onion, sesame seeds and chili crisp or sriracha in a separate small container and add after reheating.',
+      'Freezer: freezes well 2-3 months. Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Egg fried rice (no meat — quick)',
-    servings: 4, keepsForDays: 4,
-    tags: 'fried-rice,eggs,vegetarian,asian,quick,cheap,microwave-friendly',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 15,
+    tags: 'fried-rice,eggs,vegetarian,asian,quick,cheap,microwave-friendly,meal-prep',
     ingredients: [
       ing('day-old cooked white rice', 4, 'cups'), ing('eggs', 5, 'eggs'),
       ing('frozen stir-fry vegetable mix', 1, 'bag'), ing('yellow onion', 1, 'whole'),
       ing('garlic', 3, 'cloves'), ing('soy sauce', 3, 'tbsp'), ing('sesame oil', 2, 'tbsp'),
+      ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      '1. Scramble eggs in hot oiled pan, break small. Set aside.',
-      '2. Sauté onion + garlic in sesame oil. Add cold rice, stir-fry 4 min.',
-      '3. Add frozen veg, cook 3 min. Return eggs. Add soy. Toss.',
-      'Toppings: green onion, chili oil, a fried egg for extra protein.',
+      '1. Rice: cook it the day before and refrigerate it. If using fresh rice, spread it on a sheet pan to cool fast and refrigerate within 1 hour (warm rice left out grows Bacillus cereus).',
+      '2. Heat the neutral oil in a large skillet on medium-high. Scramble the beaten eggs until fully set, breaking small. Move to a plate.',
+      '3. In the same pan, cook diced onion + garlic in the sesame oil 3 min. Add cold rice and stir-fry 4 min.',
+      '4. Add frozen veg straight from the bag, cook 3 min until hot.',
+      '5. Return eggs, add soy sauce, toss until evenly coated.',
+      'Portion: 4 glass containers, fried rice mixed evenly. Keep green onion and chili oil in a separate small container and add after reheating.',
+      'Freezer: freezes well 2-3 months (eggs are cooked through). Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Kimchi fried rice',
-    servings: 4, keepsForDays: 4,
-    tags: 'fried-rice,asian,kimchi,spicy,chicken,quick,microwave-friendly',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 20,
+    tags: 'fried-rice,asian,kimchi,spicy,chicken,quick,microwave-friendly,meal-prep',
     ingredients: [
       ing('day-old cooked white rice', 4, 'cups'), ing('kimchi (store-bought)', 1, 'cup'),
       ing('chicken thighs or ground beef', 0.75, 'lb'), ing('eggs', 3, 'eggs'),
@@ -193,13 +205,14 @@ const RECIPES = [
       ing('garlic', 3, 'cloves'), ing('green onion', 4, 'stalks'),
     ],
     instructions: [
-      '1. Cook protein (chicken cubed or ground beef) with garlic. Set aside.',
-      '2. Add kimchi to pan, stir-fry 2 min (it gets a little caramelized — great).',
-      '3. Add cold rice, soy, sesame oil. Toss 3-4 min.',
-      '4. Scramble in eggs quickly or cook separately and place on top.',
-      '5. Return protein. Stir. Top with green onion.',
-      'Toppings: fried egg, sesame seeds, nori strips.',
-      'Buy kimchi: any Asian grocery or Walmart refrigerated section.',
+      '1. Rice: cook it the day before and refrigerate it. If using fresh rice, spread it on a sheet pan to cool fast and refrigerate within 1 hour (warm rice left out grows Bacillus cereus).',
+      '2. Cube the chicken (or use ground beef). Cook with garlic in a large skillet on medium-high 7-8 min until chicken is 165°F (74°C), or ground beef is 160°F (71°C) with no pink. Move to a plate.',
+      '3. Add the kimchi to the pan and stir-fry 2 min until slightly caramelized.',
+      '4. Add cold rice, soy sauce and sesame oil. Toss 3-4 min until hot.',
+      '5. Push rice aside, scramble the beaten eggs in the gap until fully set, then stir them in. Return the protein and stir.',
+      'Portion: 4 glass containers, fried rice mixed evenly. Keep green onion, sesame seeds and nori strips in a separate small container and add after reheating.',
+      'Freezer: freezes well 2-3 months. Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -210,8 +223,8 @@ const RECIPES = [
 
   {
     title: 'Chicken stir-fry lo mein',
-    servings: 4, keepsForDays: 4,
-    tags: 'noodles,chicken,asian,stir-fry,batch,microwave-friendly,lo-mein',
+    servings: 4, keepsForDays: 4, prepMinutes: 15, cookMinutes: 20,
+    tags: 'noodles,chicken,asian,stir-fry,batch,microwave-friendly,lo-mein,meal-prep',
     ingredients: [
       ing('chicken thighs', 1, 'lb'), ing('lo mein noodles (or spaghetti in a pinch)', 12, 'oz'),
       ing('frozen stir-fry vegetable mix', 1, 'bag'), ing('garlic', 4, 'cloves'),
@@ -220,20 +233,21 @@ const RECIPES = [
       ing('ginger (fresh or paste)', 1, 'tbsp'), ing('green onion', 4, 'stalks'),
     ],
     instructions: [
-      '1. Cook noodles per package. Drain, toss with sesame oil to prevent sticking.',
-      '2. Slice chicken thin. Stir-fry with garlic + ginger on high heat 6 min.',
-      '3. Add frozen veg, cook 3-4 min.',
-      '4. Add noodles. Pour soy + oyster sauce over everything. Toss hard for 2 min.',
-      '5. Top with green onion. Portion into 4 containers.',
-      'Toppings: sesame seeds, sriracha, extra green onion.',
+      '1. Cook the noodles per the package, 1 min less than the time given (they soften more when reheated). Drain and toss with the sesame oil so they do not stick.',
+      '2. Slice the chicken thin. Heat the neutral oil in a large skillet or wok on high. Cook chicken with garlic + ginger 6-7 min until browned and 165°F (74°C) inside.',
+      '3. Add frozen veg straight from the bag, cook 3-4 min until hot.',
+      '4. Add noodles, soy sauce and oyster sauce. Toss hard 2 min until evenly coated and steaming.',
+      'Portion: 4 glass containers, noodles mixed evenly. Keep green onion, sesame seeds and sriracha in a separate small container and add after reheating.',
+      'Freezer: best fresh, does not freeze well (noodles go mushy).',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Beef stir-fry noodles',
-    servings: 4, keepsForDays: 4,
-    tags: 'noodles,beef,ground-beef,asian,stir-fry,batch,microwave-friendly',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 20,
+    tags: 'noodles,beef,ground-beef,asian,stir-fry,batch,microwave-friendly,meal-prep',
     ingredients: [
       ing('ground beef (or sliced flank steak)', 1, 'lb'),
       ing('lo mein or yakisoba noodles', 12, 'oz'),
@@ -242,19 +256,21 @@ const RECIPES = [
       ing('sesame oil', 2, 'tbsp'), ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      '1. Cook noodles. Drain, set aside.',
-      '2. Brown beef with garlic in wok on high heat. Drain fat.',
-      '3. Add frozen veg, cook 3 min.',
-      '4. Add noodles + soy + oyster sauce + sesame oil. Toss 2 min.',
-      'Toppings: green onion, sesame seeds, chili garlic sauce.',
+      '1. Cook the noodles per the package, 1 min less than the time given. Drain and toss with a little of the sesame oil.',
+      '2. Brown the ground beef with garlic in a large skillet or wok on high, breaking it up, 6-8 min until no pink remains and it reaches 160°F (71°C). Drain the fat. (If using sliced steak, cook until 145°F (63°C) and rest 3 min.)',
+      '3. Add frozen veg straight from the bag, cook 3 min until hot.',
+      '4. Add noodles, soy sauce, oyster sauce and the rest of the sesame oil. Toss 2 min.',
+      'Portion: 4 glass containers, noodles mixed evenly. Keep green onion, sesame seeds and chili garlic sauce in a separate small container and add after reheating.',
+      'Freezer: best fresh, does not freeze well (noodles go mushy).',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Yakisoba (Japanese stir-fry noodles)',
-    servings: 4, keepsForDays: 4,
-    tags: 'noodles,asian,japanese,yakisoba,chicken,batch,microwave-friendly',
+    servings: 4, keepsForDays: 4, prepMinutes: 15, cookMinutes: 20,
+    tags: 'noodles,asian,japanese,yakisoba,chicken,batch,microwave-friendly,meal-prep',
     ingredients: [
       ing('yakisoba noodles (or any ramen/lo mein noodles)', 12, 'oz'),
       ing('chicken thighs or ground beef', 1, 'lb'),
@@ -262,22 +278,25 @@ const RECIPES = [
       ing('Worcestershire sauce', 2, 'tbsp'), ing('soy sauce', 2, 'tbsp'),
       ing('ketchup', 1, 'tbsp'), ing('oyster sauce', 1, 'tbsp'),
       ing('sesame oil', 1, 'tbsp'), ing('garlic', 3, 'cloves'),
+      ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      'Yakisoba sauce: mix Worcestershire + soy + ketchup + oyster sauce in a small bowl.',
-      '1. Cook noodles. Drain.',
-      '2. Stir-fry protein with garlic + sliced onion. Add frozen veg.',
-      '3. Add noodles + sauce. Toss on high heat 2-3 min until caramelized slightly.',
-      '4. Drizzle sesame oil. Top with pickled ginger if you have it.',
-      'Toppings: green onion, sesame seeds, a drizzle of Kewpie mayo (try it).',
+      '1. Sauce: stir Worcestershire + soy + ketchup + oyster sauce together in a small bowl.',
+      '2. Cook the noodles per the package, 1 min less than the time given. Drain.',
+      '3. Heat the neutral oil in a large skillet on high. Cook sliced chicken (or ground beef) with garlic + sliced onion 7-8 min, until chicken is 165°F (74°C) or beef is 160°F (71°C) with no pink.',
+      '4. Add frozen veg straight from the bag, cook 3 min.',
+      '5. Add noodles + sauce. Toss on high heat 2-3 min until lightly caramelized. Drizzle with sesame oil.',
+      'Portion: 4 glass containers, noodles mixed evenly. Keep green onion, sesame seeds, pickled ginger and Kewpie mayo in a separate small container and add after reheating.',
+      'Freezer: best fresh, does not freeze well (noodles go mushy).',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Garlic sesame noodles (cold or hot)',
-    servings: 4, keepsForDays: 5,
-    tags: 'noodles,asian,cold,no-cook-after-boil,vegetarian,batch,quick',
+    servings: 4, keepsForDays: 4, prepMinutes: 15, cookMinutes: 10,
+    tags: 'noodles,asian,cold,no-cook-after-boil,vegetarian,batch,quick,meal-prep',
     ingredients: [
       ing('spaghetti or lo mein noodles', 12, 'oz'), ing('garlic', 5, 'cloves — minced'),
       ing('soy sauce', 3, 'tbsp'), ing('sesame oil', 3, 'tbsp'),
@@ -287,21 +306,22 @@ const RECIPES = [
       ing('cucumber (optional, for freshness)', 0.5, 'cucumber sliced'),
     ],
     instructions: [
-      '1. Cook noodles. Rinse under cold water.',
-      'Sauce: whisk soy + sesame oil + peanut butter + vinegar + honey + sriracha.',
-      '2. Heat neutral oil in pan until very hot. Pour over minced garlic in a bowl (the sizzle blooms the garlic). Stir into sauce.',
-      '3. Toss noodles in sauce. Top with green onion + cucumber.',
-      '4. Eat cold from the fridge or quickly reheat.',
-      'Protein add-on: leftover chicken sliced over top, or a soft-boiled egg.',
-      'Toppings: sesame seeds, cucumber, shredded chicken, sliced soft-boiled egg.',
+      '1. Cook the noodles per the package. Drain and rinse under cold water so they do not clump.',
+      '2. Sauce: whisk soy + sesame oil + peanut butter + vinegar + honey + sriracha in a large bowl.',
+      '3. Heat the neutral oil in a small pan until very hot (about 1 min). Pour it over the minced garlic in a heatproof bowl (it sizzles), then stir into the sauce.',
+      '4. Toss the noodles in the sauce until coated.',
+      'Portion: 4 glass containers, noodles mixed evenly. Keep green onion, cucumber and sesame seeds in a separate small container and add after reheating. Good cold straight from the fridge, or reheat.',
+      'Protein add-on: sliced cooked chicken (165°F / 74°C) or a hard-boiled egg, kept in the same separate container.',
+      'Freezer: best fresh, does not freeze well (noodles go mushy).',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Dan Dan inspired noodles (spicy peanut ground beef)',
-    servings: 4, keepsForDays: 4,
-    tags: 'noodles,asian,spicy,ground-beef,peanut,batch,microwave-friendly',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 20,
+    tags: 'noodles,asian,spicy,ground-beef,peanut,batch,microwave-friendly,meal-prep',
     ingredients: [
       ing('ground beef or ground pork', 1, 'lb'), ing('spaghetti or lo mein noodles', 12, 'oz'),
       ing('garlic', 4, 'cloves'), ing('soy sauce', 3, 'tbsp'),
@@ -310,20 +330,21 @@ const RECIPES = [
       ing('chicken broth or water', '¼', 'cup'), ing('green onion', 4, 'stalks'),
     ],
     instructions: [
-      'Sauce: whisk peanut butter + soy + sesame oil + vinegar + sriracha + broth until smooth.',
-      '1. Cook noodles. Drain.',
-      '2. Brown ground beef with garlic. Drain fat.',
-      '3. Add sauce to beef, stir to coat. Toss in noodles.',
-      '4. Thin with a splash of pasta water if too thick.',
-      'Toppings: green onion, cucumber slices, soft-boiled egg, sesame seeds, extra chili oil.',
+      '1. Sauce: whisk peanut butter + soy + sesame oil + vinegar + sriracha + broth until smooth.',
+      '2. Cook the noodles per the package, 1 min less than the time given. Save a splash of the cooking water, then drain.',
+      '3. Brown the ground beef with garlic in a large skillet on medium-high, breaking it up, 6-8 min until no pink remains and it reaches 160°F (71°C). Drain the fat.',
+      '4. Pour the sauce over the beef and stir 1 min. Add the noodles and toss. Thin with a splash of cooking water if too thick.',
+      'Portion: 4 glass containers, noodles mixed evenly with the beef sauce. Keep green onion, cucumber, sesame seeds and extra chili oil in a separate small container and add after reheating.',
+      'Freezer: best fresh, does not freeze well (noodles go mushy).',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Pad Thai style noodles (chicken)',
-    servings: 4, keepsForDays: 4,
-    tags: 'noodles,asian,thai,chicken,batch,microwave-friendly,pad-thai',
+    servings: 4, keepsForDays: 4, prepMinutes: 15, cookMinutes: 20,
+    tags: 'noodles,asian,thai,chicken,batch,microwave-friendly,pad-thai,meal-prep',
     ingredients: [
       ing('rice noodles (flat, 6-8mm) or lo mein noodles', 12, 'oz'),
       ing('chicken thighs', 1, 'lb'), ing('eggs', 3, 'eggs'),
@@ -331,14 +352,17 @@ const RECIPES = [
       ing('fish sauce (or soy sauce)', 3, 'tbsp'), ing('soy sauce', 2, 'tbsp'),
       ing('lime juice', 2, 'tbsp'), ing('sugar or honey', 1, 'tbsp'),
       ing('neutral oil', 2, 'tbsp'), ing('green onion', 4, 'stalks'),
+      ing('crushed peanuts', '¼', 'cup — topping'),
     ],
     instructions: [
-      'Sauce: mix fish sauce + soy + lime + sugar.',
-      '1. Soak rice noodles in hot water 10 min (or cook lo mein normally). Drain.',
-      '2. Stir-fry chicken with garlic on high heat. Push to side, scramble eggs in pan.',
-      '3. Add frozen veg + noodles. Pour sauce over. Toss hard until absorbed.',
-      'Toppings: bean sprouts (if available), green onion, crushed peanuts, lime wedge, sriracha.',
-      'Peanuts add healthy fat + protein — worth keeping in pantry.',
+      '1. Sauce: stir fish sauce + soy + lime juice + sugar together in a small bowl.',
+      '2. Soak the rice noodles in hot tap water 8-10 min until bendy but still firm (or cook lo mein per the package). Drain.',
+      '3. Heat the oil in a large skillet or wok on high. Cook thinly sliced chicken with garlic 6-7 min until browned and 165°F (74°C) inside. Push to one side.',
+      '4. Pour the beaten eggs into the empty side and scramble until fully set.',
+      '5. Add frozen veg straight from the bag and the noodles. Pour the sauce over. Toss hard 3 min until absorbed and steaming.',
+      'Portion: 4 glass containers, noodles mixed evenly. Keep peanuts, green onion, lime wedge and sriracha in a separate small container and add after reheating.',
+      'Freezer: best fresh, does not freeze well (noodles go mushy).',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -349,8 +373,8 @@ const RECIPES = [
 
   {
     title: 'Teriyaki chicken rice bowl',
-    servings: 5, keepsForDays: 5,
-    tags: 'rice-bowl,chicken,asian,teriyaki,batch,microwave-friendly,high-protein',
+    servings: 5, keepsForDays: 4, prepMinutes: 15, cookMinutes: 25,
+    tags: 'rice-bowl,chicken,asian,teriyaki,batch,microwave-friendly,high-protein,meal-prep',
     ingredients: [
       ing('chicken thighs', 2, 'lb'), ing('cooked white rice', 4, 'cups'),
       ing('frozen stir-fry veg mix', 1, 'bag'),
@@ -359,66 +383,71 @@ const RECIPES = [
       ing('cornstarch', 1, 'tsp — thickener'), ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      'Teriyaki sauce: whisk soy + honey + minced garlic + ginger + sesame oil + cornstarch + 2 tbsp water.',
-      '1. Cook rice.',
-      '2. Cube chicken. Sear in hot oil 7-8 min until cooked and slightly browned.',
-      '3. Pour teriyaki sauce over chicken. Toss and simmer 2 min until glossy.',
-      '4. Cook frozen veg in same pan or separately.',
-      '5. Layer: rice → veg → teriyaki chicken. Portion into 5 containers.',
-      'Toppings: sesame seeds, green onion, sriracha, sliced avocado (add fresh, not stored).',
+      '1. Rice: cook it on Sunday. Spread it on a sheet pan to cool fast and refrigerate within 1 hour (cooked rice left warm grows Bacillus cereus).',
+      '2. Sauce: whisk soy + honey + minced garlic + ginger + sesame oil + cornstarch + 2 tbsp water in a small bowl.',
+      '3. Cube the chicken. Sear in the hot neutral oil in a large skillet 7-8 min until browned and 165°F (74°C) inside.',
+      '4. Pour the sauce over the chicken and simmer 2 min until glossy. Move to a bowl.',
+      '5. Cook the frozen veg in the same pan 4 min until hot.',
+      'Portion: 5 glass containers. Rice on the bottom, veg in the middle, teriyaki chicken and sauce on top so the sauce soaks down into the rice. Keep sesame seeds, green onion and sriracha in a separate small container; add avocado fresh on the day.',
+      'Freezer: freezes well 2-3 months. Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Honey garlic chicken rice bowl',
-    servings: 5, keepsForDays: 5,
-    tags: 'rice-bowl,chicken,batch,microwave-friendly,high-protein,sweet-savory',
+    servings: 5, keepsForDays: 4, prepMinutes: 15, cookMinutes: 25,
+    tags: 'rice-bowl,chicken,batch,microwave-friendly,high-protein,sweet-savory,meal-prep',
     ingredients: [
       ing('chicken thighs', 2, 'lb'), ing('cooked white rice', 4, 'cups'),
       ing('frozen stir-fry veg mix', 1, 'bag'), ing('garlic', 6, 'cloves'),
       ing('honey', 3, 'tbsp'), ing('soy sauce', 3, 'tbsp'),
       ing('butter', 2, 'tbsp'), ing('red pepper flakes', 1, 'pinch'),
+      ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      'Sauce: mix honey + soy + minced garlic + red pepper flakes.',
-      '1. Cook rice.',
-      '2. Cube chicken. Sear in oil until golden and cooked through.',
-      '3. Add butter + sauce. Toss 2 min until chicken is glossy and well-coated.',
-      '4. Cook frozen veg separately.',
-      '5. Portion: rice → veg → chicken. Spoon extra sauce from pan over top.',
-      'Toppings: green onion, sesame seeds, sriracha for heat.',
+      '1. Rice: cook it on Sunday. Spread it on a sheet pan to cool fast and refrigerate within 1 hour (cooked rice left warm grows Bacillus cereus).',
+      '2. Sauce: stir honey + soy + minced garlic + red pepper flakes together in a small bowl.',
+      '3. Cube the chicken. Sear in the hot oil in a large skillet 7-8 min until golden and 165°F (74°C) inside.',
+      '4. Add the butter and sauce. Toss 2 min until the chicken is glossy and coated. Move to a bowl.',
+      '5. Cook the frozen veg in the same pan 4 min until hot.',
+      'Portion: 5 glass containers. Rice on the bottom, veg in the middle, chicken on top with the pan sauce spooned over. Keep green onion, sesame seeds and sriracha in a separate small container and add after reheating.',
+      'Freezer: freezes well 2-3 months. Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Chicken and broccoli stir-fry',
-    servings: 4, keepsForDays: 4,
-    tags: 'stir-fry,chicken,broccoli,rice-bowl,asian,batch,high-protein,microwave-friendly',
+    servings: 4, keepsForDays: 4, prepMinutes: 15, cookMinutes: 15,
+    tags: 'stir-fry,chicken,broccoli,rice-bowl,asian,batch,high-protein,microwave-friendly,meal-prep',
     ingredients: [
-      ing('chicken thighs', 1.5, 'lb'), ing('broccoli (fresh or frozen florets)', 1, 'lb'),
+      ing('chicken thighs', 1.5, 'lb'), ing('frozen broccoli florets', 1, 'lb'),
       ing('garlic', 4, 'cloves'), ing('ginger', 1, 'tsp'),
       ing('soy sauce', 3, 'tbsp'), ing('oyster sauce', 2, 'tbsp'),
       ing('sesame oil', 1, 'tbsp'), ing('cornstarch', 1, 'tsp'),
+      ing('neutral oil', 1, 'tbsp'),
       ing('cooked white rice', 4, 'cups — for serving'),
     ],
     instructions: [
-      'Sauce: soy + oyster sauce + sesame oil + cornstarch + 2 tbsp water.',
-      '1. Slice chicken thin. Stir-fry with garlic + ginger on high heat 6 min.',
-      '2. Add broccoli. Cook 4-5 min (add 2 tbsp water and cover briefly to steam).',
-      '3. Pour sauce over. Toss until everything is coated and sauce thickens.',
-      '4. Serve over rice.',
-      'Toppings: sesame seeds, chili crisp.',
-      'High protein tip: add a soft-boiled egg on top.',
+      '1. Rice: cook it on Sunday. Spread it on a sheet pan to cool fast and refrigerate within 1 hour (cooked rice left warm grows Bacillus cereus).',
+      '2. Sauce: whisk soy + oyster sauce + sesame oil + cornstarch + 2 tbsp water.',
+      '3. Slice the chicken thin. Cook in the hot oil in a large skillet with garlic + ginger 6 min until browned and 165°F (74°C) inside.',
+      '4. Add the frozen broccoli straight from the bag plus 2 tbsp water. Cover 3 min to steam, then uncover and cook 2 min more.',
+      '5. Pour the sauce over and toss 1 min until it thickens and coats everything.',
+      'Portion: 4 glass containers. Rice on the bottom, chicken and broccoli with sauce on top. Keep sesame seeds and chili crisp in a separate small container and add after reheating.',
+      'Freezer: freezes OK 2 months (broccoli softens). Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Garlic butter chicken pasta (no red sauce)',
-    servings: 4, keepsForDays: 4,
-    tags: 'pasta,chicken,garlic-butter,batch,no-red-sauce,microwave-friendly',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 25,
+    tags: 'pasta,chicken,garlic-butter,batch,no-red-sauce,microwave-friendly,meal-prep',
     ingredients: [
       ing('chicken thighs', 1, 'lb'), ing('penne or spaghetti', 12, 'oz'),
       ing('frozen stir-fry veg mix', 1, 'bag'), ing('butter', 4, 'tbsp'),
@@ -427,31 +456,35 @@ const RECIPES = [
       ing('red pepper flakes', 1, 'pinch'), ing('pasta water', '½', 'cup — reserved'),
     ],
     instructions: [
-      '1. Cook pasta. SAVE ½ cup pasta water before draining.',
-      '2. Cube chicken + season. Sear in olive oil 8 min. Set aside.',
-      '3. Melt butter, add minced garlic + pepper flakes, cook 1 min.',
-      '4. Add frozen veg, cook 3 min. Add pasta + pasta water. Toss.',
-      '5. Return chicken. Add parmesan. Toss until silky.',
-      'Toppings: extra parmesan, fresh parsley, red pepper flakes.',
+      '1. Cook the pasta 1 min less than the package says. Save ½ cup of the cooking water, then drain.',
+      '2. Cube the chicken, season with salt + Italian seasoning. Sear in the olive oil in a large skillet 7-8 min until browned and 165°F (74°C) inside. Move to a plate.',
+      '3. In the same pan melt the butter, add minced garlic + pepper flakes, cook 1 min.',
+      '4. Add the frozen veg straight from the bag, cook 3 min. Add the pasta + reserved water and toss.',
+      '5. Return the chicken, add parmesan, toss until silky.',
+      'Portion: 4 glass containers, pasta mixed evenly. Keep extra parmesan and fresh parsley in a separate small container and add after reheating.',
+      'Freezer: best fresh, does not freeze well (the butter sauce separates and pasta goes mushy).',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Chicken rice bowl (basic soy-sesame)',
-    servings: 4, keepsForDays: 5,
-    tags: 'rice-bowl,chicken,asian,batch,high-protein,microwave-friendly,simple',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 20,
+    tags: 'rice-bowl,chicken,asian,batch,high-protein,microwave-friendly,simple,meal-prep',
     ingredients: [
       ing('chicken thighs', 1.5, 'lb'), ing('cooked white rice', 4, 'cups'),
       ing('frozen stir-fry veg mix', 1, 'bag'), ing('garlic', 3, 'cloves'),
       ing('soy sauce', 3, 'tbsp'), ing('sesame oil', 1, 'tbsp'), ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      '1. Cook rice.',
-      '2. Cube chicken. Sauté with garlic in oil 8 min.',
-      '3. Cook frozen veg in same pan 3 min.',
-      '4. Toss everything with soy + sesame oil. Portion over rice.',
-      'Toppings: green onion, sesame seeds, sriracha, fried egg.',
+      '1. Rice: cook it on Sunday. Spread it on a sheet pan to cool fast and refrigerate within 1 hour (cooked rice left warm grows Bacillus cereus).',
+      '2. Cube the chicken. Cook with garlic in the hot neutral oil in a large skillet 7-8 min until browned and 165°F (74°C) inside.',
+      '3. Add the frozen veg straight from the bag to the same pan, cook 3 min until hot.',
+      '4. Toss everything with the soy sauce + sesame oil.',
+      'Portion: 4 glass containers. Rice on the bottom, chicken and veg with the pan sauce spooned on top. Keep green onion, sesame seeds and sriracha in a separate small container and add after reheating.',
+      'Freezer: freezes well 2-3 months. Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -462,8 +495,8 @@ const RECIPES = [
 
   {
     title: 'Korean-style ground beef rice bowl (budget bulgogi)',
-    servings: 4, keepsForDays: 5,
-    tags: 'rice-bowl,beef,ground-beef,asian,korean,batch,microwave-friendly,high-protein,cheap',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 15,
+    tags: 'rice-bowl,beef,ground-beef,asian,korean,batch,microwave-friendly,high-protein,cheap,meal-prep',
     ingredients: [
       ing('ground beef', 1, 'lb'), ing('cooked white rice', 4, 'cups'),
       ing('garlic', 4, 'cloves'), ing('ginger', 1, 'tsp'),
@@ -472,22 +505,23 @@ const RECIPES = [
       ing('frozen stir-fry veg mix', 1, 'bag'), ing('green onion', 4, 'stalks'),
     ],
     instructions: [
-      'Sauce: soy + sesame oil + brown sugar + garlic + ginger + red pepper flakes.',
-      '1. Brown ground beef in a hot pan. Drain most fat.',
-      '2. Pour sauce over beef. Stir 1-2 min on medium.',
-      '3. Cook frozen veg separately in sesame oil.',
-      '4. Portion: rice → veg → beef. Spoon pan sauce over top.',
-      '5. Top with green onion.',
-      'Toppings: fried egg (adds protein + richness), sesame seeds, cucumber slices, sriracha.',
-      'This is the best bang-for-buck meal in the rotation. $1-2/serving.',
+      '1. Rice: cook it on Sunday. Spread it on a sheet pan to cool fast and refrigerate within 1 hour (cooked rice left warm grows Bacillus cereus).',
+      '2. Sauce: stir soy + sesame oil + brown sugar + minced garlic + ginger + red pepper flakes together.',
+      '3. Brown the ground beef in a large hot skillet, breaking it up, 6-8 min until no pink remains and it reaches 160°F (71°C). Drain most of the fat.',
+      '4. Pour the sauce over the beef and stir 1-2 min on medium. Move to a bowl.',
+      '5. Cook the frozen veg straight from the bag in the same pan 4 min until hot.',
+      'Portion: 4 glass containers. Rice on the bottom, veg in the middle, beef and pan sauce on top. Keep green onion, sesame seeds, cucumber and sriracha in a separate small container and add after reheating (fried egg is best made fresh).',
+      'Freezer: freezes well 2-3 months. Thaw overnight in the fridge.',
+      'Best bang-for-buck meal in the rotation: about $1-2 a serving.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Ground beef and rice skillet',
-    servings: 4, keepsForDays: 5,
-    tags: 'rice,beef,ground-beef,batch,microwave-friendly,cheap,one-pan',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 30,
+    tags: 'rice,beef,ground-beef,batch,microwave-friendly,cheap,one-pan,meal-prep',
     ingredients: [
       ing('ground beef', 1, 'lb'), ing('uncooked white rice', 2, 'cups'),
       ing('beef or chicken broth', 4, 'cups'), ing('yellow onion', 1, 'whole'),
@@ -496,21 +530,22 @@ const RECIPES = [
       ing('cheddar cheese (optional)', '½', 'cup — to top'),
     ],
     instructions: [
-      '1. Brown ground beef with diced onion + garlic. Drain fat.',
-      '2. Add uncooked rice + broth + soy + Worcestershire. Stir.',
-      '3. Bring to boil, cover, simmer 18 min until rice absorbs liquid.',
-      '4. Stir in frozen peas, let sit covered 5 min.',
-      '5. Top with cheese if using.',
-      'One pan, minimal cleanup, full meal in 30 min.',
-      'Toppings: hot sauce, green onion, shredded cheese.',
+      '1. Brown the ground beef with diced onion + garlic in a large deep skillet on medium-high, breaking it up, 7-8 min until no pink remains and it reaches 160°F (71°C). Drain the fat.',
+      '2. Add the uncooked rice, broth, soy sauce and Worcestershire. Stir.',
+      '3. Bring to a boil, cover, turn heat to low and simmer 18 min until the rice has absorbed the liquid.',
+      '4. Stir in the frozen peas, cover and leave 5 min off the heat.',
+      '5. Cool fast: spread the skillet rice in a thin layer on a sheet pan (or divide into containers right away, uncovered) and refrigerate within 1 hour.',
+      'Portion: 4 glass containers, skillet mixed evenly. Keep shredded cheese, hot sauce and green onion in a separate small container and add after reheating.',
+      'Freezer: freezes well 2-3 months. Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Ground beef burritos (batch)',
-    servings: 6, keepsForDays: 5,
-    tags: 'burrito,beef,ground-beef,handheld,freezable,batch,cheap,microwave-friendly',
+    servings: 6, keepsForDays: 4, prepMinutes: 20, cookMinutes: 20,
+    tags: 'burrito,beef,ground-beef,handheld,freezable,batch,cheap,microwave-friendly,meal-prep',
     ingredients: [
       ing('ground beef', 1, 'lb'), ing('cooked white rice', 3, 'cups'),
       ing('yellow onion', 1, 'whole'), ing('bell pepper', 1, 'whole'),
@@ -518,13 +553,15 @@ const RECIPES = [
       ing('garlic', 3, 'cloves'), ing('cumin', 1, 'tsp'), ing('hot sauce', 'to taste', ''),
     ],
     instructions: [
-      '1. Cook rice.',
-      '2. Brown ground beef with onion + garlic + cumin. Drain.',
-      '3. Sauté bell pepper 4 min.',
-      '4. Warm tortillas. Fill: rice → beef → peppers → cheese → hot sauce.',
-      '5. Roll, wrap in foil. Fridge up to 5 days; freezes well up to 1 month.',
-      'Toppings: sour cream, salsa, guacamole, hot sauce.',
-      'Reheat from fridge: microwave 2 min, flip, 1 min. From frozen: 4-5 min.',
+      '1. Rice: cook it on Sunday. Spread it on a sheet pan to cool fast and refrigerate within 1 hour (cooked rice left warm grows Bacillus cereus). Do not fill tortillas with hot filling or they steam and tear.',
+      '2. Brown the ground beef with diced onion + garlic + cumin in a large skillet 7-8 min until no pink remains and it reaches 160°F (71°C). Drain the fat.',
+      '3. Add diced bell pepper and cook 4 min until soft. Let the filling cool 15 min.',
+      '4. Warm the tortillas 15 sec each in the microwave to make them bendy. Fill each: rice, beef mix, cheese, hot sauce. Fold in the sides and roll tight.',
+      '5. Wrap each burrito in foil. For the week: keep 3-4 foil-wrapped burritos in one glass container in the fridge. Freeze the rest.',
+      'Portion: 1-2 burritos per glass container, seam side down. Keep sour cream, salsa and guacamole in a separate small container.',
+      'Freezer: freeze foil-wrapped burritos in a freezer bag 2-3 months. Thaw overnight in the fridge.',
+      'Reheat: ALWAYS unwrap the foil first. Wrap in a damp paper towel, microwave 2 min, flip, 1 more min until steaming hot in the middle. From frozen: 4-5 min, flipping halfway.',
+      GLASS,
     ].join('\n'),
   },
 
@@ -534,30 +571,33 @@ const RECIPES = [
 
   {
     title: 'Steak burritos (batch)',
-    servings: 6, keepsForDays: 5,
-    tags: 'burrito,beef,steak,handheld,freezable,batch,microwave-friendly',
+    servings: 6, keepsForDays: 4, prepMinutes: 20, cookMinutes: 20,
+    tags: 'burrito,beef,steak,handheld,freezable,batch,microwave-friendly,meal-prep',
     ingredients: [
       ing('flank or skirt steak', 1.5, 'lb'), ing('cooked white rice', 3, 'cups'),
       ing('bell pepper', 2, 'whole'), ing('yellow onion', 1, 'whole'),
       ing('large flour tortillas', 6, 'tortillas'), ing('shredded Mexican cheese', 1, 'cup'),
       ing('garlic', 3, 'cloves'), ing('cumin', 1, 'tsp'),
       ing('lime juice', 1, 'tbsp'), ing('hot sauce', 'to taste', ''),
+      ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      '1. Cook rice.',
-      '2. Season steak with salt + pepper + cumin + garlic. Sear on high 3-4 min per side. Rest 5 min, slice thin against grain.',
-      '3. Sauté sliced peppers + onion in same pan until soft.',
-      '4. Fill tortillas: rice → steak → peppers/onion → cheese → hot sauce → squeeze of lime.',
-      '5. Roll tight, wrap in foil.',
-      'Toppings: sour cream, salsa, guacamole.',
-      'Reheat: microwave 2 min from fridge.',
+      '1. Rice: cook it on Sunday. Spread it on a sheet pan to cool fast and refrigerate within 1 hour (cooked rice left warm grows Bacillus cereus).',
+      '2. Season the steak with salt + pepper + cumin + minced garlic. Sear in the hot oil on high 3-4 min per side until 145°F (63°C) inside. Rest 3 min, then slice thin against the grain and chop small.',
+      '3. Cook sliced peppers + onion in the same pan 5 min until soft. Let everything cool 15 min.',
+      '4. Warm the tortillas 15 sec each in the microwave. Fill each: rice, steak, peppers + onion, cheese, hot sauce, a squeeze of lime. Fold in the sides and roll tight.',
+      '5. Wrap each burrito in foil. For the week: keep 3-4 foil-wrapped burritos in one glass container in the fridge. Freeze the rest.',
+      'Portion: 1-2 burritos per glass container, seam side down. Keep sour cream, salsa and guacamole in a separate small container.',
+      'Freezer: freeze foil-wrapped burritos in a freezer bag 2-3 months. Thaw overnight in the fridge.',
+      'Reheat: ALWAYS unwrap the foil first. Wrap in a damp paper towel, microwave 2 min, flip, 1 more min until steaming hot in the middle. From frozen: 4-5 min, flipping halfway.',
+      GLASS,
     ].join('\n'),
   },
 
   {
     title: 'Steak hibachi rice bowl',
-    servings: 4, keepsForDays: 4,
-    tags: 'rice-bowl,steak,beef,asian,hibachi,batch,microwave-friendly',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 20,
+    tags: 'rice-bowl,steak,beef,asian,hibachi,batch,microwave-friendly,meal-prep',
     ingredients: [
       ing('sirloin or flank steak', 1, 'lb'), ing('cooked white rice', 4, 'cups'),
       ing('frozen stir-fry veg mix', 1, 'bag'), ing('butter', 3, 'tbsp'),
@@ -566,32 +606,35 @@ const RECIPES = [
       ing('eggs', 2, 'eggs'), ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      '1. Season steak. Sear 3-4 min per side in very hot pan. Rest, slice thin.',
-      '2. Scramble eggs in butter in same pan, keep soft.',
-      '3. Add garlic to pan, cook 30s. Add frozen veg. Cook 3 min.',
-      '4. Add rice, soy, sesame oil, lemon juice. Toss and fry 3 min.',
-      '5. Plate: rice/veg → sliced steak + eggs on top.',
-      'Hibachi sauce mix: mayo + soy + garlic — mix ahead and portion in fridge.',
-      'Toppings: sesame seeds, green onion, hibachi sauce, sriracha.',
+      '1. Rice: cook it on Sunday. Spread it on a sheet pan to cool fast and refrigerate within 1 hour (cooked rice left warm grows Bacillus cereus).',
+      '2. Season the steak with salt + pepper. Sear in the hot oil in a large skillet 3-4 min per side until 145°F (63°C) inside. Rest 3 min, slice thin.',
+      '3. In the same pan melt the butter and scramble the beaten eggs until fully set. Move to a plate.',
+      '4. Add garlic, cook 30 sec. Add frozen veg straight from the bag, cook 3 min.',
+      '5. Add the rice, soy sauce, sesame oil and lemon juice. Toss and fry 3 min until hot.',
+      'Portion: 4 glass containers. Veg-fried rice on the bottom, sliced steak and egg on top. Hibachi sauce: stir together mayo + soy + a little garlic and keep in a separate small container. Keep sesame seeds, green onion and sriracha there too; add after reheating.',
+      'Freezer: freezes OK 2 months (steak slightly less tender). Thaw overnight in the fridge. Reheat gently so the steak does not overcook.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
 
   {
     title: 'Steak rice bowl (simple)',
-    servings: 4, keepsForDays: 4,
-    tags: 'rice-bowl,steak,beef,asian,batch,microwave-friendly',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 15,
+    tags: 'rice-bowl,steak,beef,asian,batch,microwave-friendly,meal-prep',
     ingredients: [
       ing('flank or skirt steak', 1, 'lb'), ing('cooked white rice', 4, 'cups'),
       ing('frozen stir-fry veg mix', 1, 'bag'), ing('soy sauce', 3, 'tbsp'),
       ing('sesame oil', 1, 'tbsp'), ing('garlic', 3, 'cloves'),
+      ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      '1. Cook rice.',
-      '2. Sear steak 3-4 min per side on high. Rest 5 min, slice against grain.',
-      '3. Stir-fry frozen veg with garlic + sesame oil + soy.',
-      '4. Layer: rice → veg → sliced steak. Drizzle pan juices over top.',
-      'Toppings: green onion, sesame seeds, sriracha.',
+      '1. Rice: cook it on Sunday. Spread it on a sheet pan to cool fast and refrigerate within 1 hour (cooked rice left warm grows Bacillus cereus).',
+      '2. Sear the steak in the hot oil on high 3-4 min per side until 145°F (63°C) inside. Rest 3 min, slice against the grain. Keep the pan juices.',
+      '3. In the same pan stir-fry the frozen veg (straight from the bag) with garlic + sesame oil + soy sauce 4 min until hot.',
+      'Portion: 4 glass containers. Rice on the bottom, veg in the middle, sliced steak on top with the pan juices drizzled over. Keep green onion, sesame seeds and sriracha in a separate small container and add after reheating.',
+      'Freezer: freezes OK 2 months. Thaw overnight in the fridge. Reheat gently so the steak does not overcook.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -602,8 +645,8 @@ const RECIPES = [
 
   {
     title: 'Cheeseburgers (batch-cook patties)',
-    servings: 4, keepsForDays: 4,
-    tags: 'burger,beef,ground-beef,sandwich,batch',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 12,
+    tags: 'burger,beef,ground-beef,sandwich,batch,meal-prep',
     ingredients: [
       ing('ground beef (80/20)', 1, 'lb'), ing('hamburger buns or bread', 4, 'buns'),
       ing('sliced cheese (American or cheddar)', 4, 'slices'), ing('lettuce', 4, 'leaves'),
@@ -611,47 +654,58 @@ const RECIPES = [
       ing('garlic powder', 1, 'tsp'), ing('Worcestershire sauce', 1, 'tsp'),
     ],
     instructions: [
-      '1. Mix ground beef with garlic powder + Worcestershire. Form 4 patties.',
-      '2. Cook on high heat 3-4 min per side. Add cheese on the flip.',
-      '3. Store cooked patties in fridge (4 days) — build sandwich fresh.',
-      '4. Reheat patty 60-90s in microwave, build on bun with lettuce/tomato/onion.',
-      'Toppings: ketchup, mustard, mayo, pickles, sriracha mayo (mix sriracha + mayo).',
+      '1. Mix the ground beef with garlic powder + Worcestershire + a pinch of salt. Form 4 patties and press a dimple in the middle of each.',
+      '2. Cook in a large skillet on medium-high 4 min per side until no pink remains and a thermometer reads 160°F (71°C). Add the cheese for the last minute and cover so it melts.',
+      '3. Cool the patties 30 min uncovered, then stack them in glass containers with the cheese on top.',
+      'Portion: 1-2 patties per glass container, single layer so each reheats evenly. Buns, lettuce, tomato, onion and sauces are packed separately (a small container or bag); build the burger after reheating.',
+      'Reheat: patty on a plate, microwave 60-90 sec until steaming hot, then put on the bun.',
+      'Toppings: ketchup, mustard, mayo, pickles, sriracha mayo (sriracha + mayo).',
+      'Freezer: cooked patties freeze well 2-3 months, wrapped individually. Thaw overnight in the fridge.',
+      GLASS,
     ].join('\n'),
   },
 
   {
     title: 'Steak & cheese sandwich',
-    servings: 4, keepsForDays: 3,
-    tags: 'sandwich,steak,beef,hot,batch',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 20,
+    tags: 'sandwich,steak,beef,hot,batch,meal-prep',
     ingredients: [
       ing('flank or skirt steak (or leftover)', 1, 'lb'), ing('sandwich rolls or bread', 4, 'rolls'),
       ing('sliced provolone or American cheese', 4, 'slices'), ing('yellow onion', 1, 'whole'),
       ing('bell pepper', 1, 'whole'), ing('butter', 1, 'tbsp'),
+      ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      '1. Slice peppers + onion. Sauté in butter 6-8 min until soft and lightly caramelized.',
-      '2. Slice steak thin (or use leftover). Add to pan just to warm through.',
-      '3. Pile on roll. Add cheese. Melt under broiler 30s, or microwave 30s.',
-      'Toppings: mayo, mustard, hot sauce, pickled peppers (banana peppers are great).',
-      REHEAT,
+      '1. Slice the peppers + onion. Cook in the butter in a large skillet on medium 6-8 min until soft and lightly browned. Move to a bowl.',
+      '2. Season the steak with salt + pepper. Sear in the oil on high 3-4 min per side until 145°F (63°C) inside. Rest 3 min, slice very thin against the grain.',
+      '3. Return peppers + onion to the pan with the steak and stir 1 min to combine.',
+      'Portion: 4 glass containers. Steak with peppers and onions in the container, a cheese slice laid on top. Rolls are packed separately; assemble after reheating so the bread stays fresh.',
+      'Reheat: microwave the filling 90 sec, stirring once, so the cheese melts over it, then pile into the roll.',
+      'Toppings: mayo, mustard, hot sauce, banana peppers (keep in a separate small container).',
+      'Freezer: filling (without cheese and bread) freezes OK 2 months. Thaw overnight in the fridge.',
+      GLASS,
     ].join('\n'),
   },
 
   {
     title: 'Chicken sandwich',
-    servings: 4, keepsForDays: 3,
-    tags: 'sandwich,chicken,batch',
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 20,
+    tags: 'sandwich,chicken,batch,meal-prep',
     ingredients: [
       ing('chicken breasts or thighs', 1, 'lb'), ing('sandwich buns or bread', 4, 'rolls'),
       ing('lettuce', 4, 'leaves'), ing('tomato', 1, 'whole'),
       ing('sliced cheese', 4, 'slices'), ing('garlic powder', 1, 'tsp'),
       ing('paprika', 1, 'tsp'), ing('mayo', 'to taste', ''),
+      ing('neutral oil', 1, 'tbsp'),
     ],
     instructions: [
-      '1. Season chicken with salt + pepper + garlic powder + paprika.',
-      '2. Pan-sear 6-8 min per side until 165°F. Rest 5 min, slice.',
-      '3. Store sliced chicken in fridge. Build sandwich fresh to keep bread from getting soggy.',
-      'Toppings: mayo, sriracha mayo, lettuce, tomato, pickles, cheese.',
+      '1. Season the chicken with salt + pepper + garlic powder + paprika.',
+      '2. Heat the oil in a large skillet on medium-high. Cook the chicken 6-8 min per side until 165°F (74°C) in the thickest part. Rest 5 min, then slice.',
+      '3. Cool the sliced chicken 30 min uncovered.',
+      'Portion: 4 glass containers, sliced chicken in each with a cheese slice on top. Buns, lettuce, tomato and mayo or sriracha mayo are packed separately; assemble after reheating so the bread does not go soggy.',
+      'Reheat: microwave the chicken 60-90 sec with a damp paper towel on top so it stays juicy, then build the sandwich.',
+      'Freezer: sliced cooked chicken freezes OK 2-3 months. Thaw overnight in the fridge.',
+      GLASS,
     ].join('\n'),
   },
 
@@ -907,7 +961,7 @@ const RECIPES = [
 
   {
     title: 'Drunken noodles (pad kee mao) with chicken thighs',
-    servings: 4, keepsForDays: 4,
+    servings: 4, keepsForDays: 4, prepMinutes: 20, cookMinutes: 20,
     tags: 'thai,noodles,rice-noodles,drunken-noodles,chicken,spicy,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('boneless skinless chicken thighs', 2, 'lb'),
@@ -932,10 +986,11 @@ const RECIPES = [
       '4. Cook the vegetables: add 2 tbsp oil and drop the heat to medium-high. Add the sliced onion and the frozen pepper strips straight from the freezer; stir-fry 4-5 minutes until the onion softens and the excess water cooks off. Add the garlic and chiles and stir for 30 seconds.',
       '5. Combine: return the chicken to the pan, then add the noodles and the sauce. Toss gently with tongs for 2-3 minutes over medium-high heat until the sauce is absorbed and the noodles are tender but still slightly underdone. If they stick, add a splash of water.',
       '6. Finish: turn off the heat and fold in the basil until just wilted.',
-      'Portion: divide evenly among 4 containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide evenly among 4 glass containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
       'Reheating tip: noodles keep absorbing sauce in the fridge. Stir 1-2 tbsp of water (or a spoonful of reserved sauce) into each container before reheating.',
       'Storage: keeps 4 days in the fridge. Rice noodles freeze poorly (they turn brittle and crumbly when thawed), so plan to eat this one within the 4 days.',
       'Estimated per serving: 790 kcal, 53 g protein, 89 g carbs, 24 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -943,7 +998,7 @@ const RECIPES = [
 
   {
     title: 'Pad Thai with tamarind (extra chicken and peanuts)',
-    servings: 4, keepsForDays: 4,
+    servings: 4, keepsForDays: 4, prepMinutes: 25, cookMinutes: 20,
     tags: 'thai,noodles,rice-noodles,pad-thai,chicken,peanuts,egg,tamarind,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('boneless skinless chicken thighs', 2, 'lb'),
@@ -968,10 +1023,11 @@ const RECIPES = [
       '5. Combine: add the last 1 tbsp oil, then the noodles, chicken and sauce. Toss over medium-high heat 2-3 minutes until the noodles have absorbed the sauce and are tender but slightly underdone. Splash in water if dry.',
       '6. Finish: add the bean sprouts and green onions and toss 1 minute, so the sprouts stay crisp-tender. Portion, then top each container with the chopped peanuts (they stay crunchier added at the end; stir them in for softer nuts). Squeeze lime over each serving after reheating.',
       'Allergen note: contains peanuts, eggs and fish.',
-      'Portion: divide evenly among 4 containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide evenly among 4 glass containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
       'Reheating tip: noodles keep absorbing sauce in the fridge. Stir 1-2 tbsp of water (or a spoonful of reserved sauce) into each container before reheating.',
       'Storage: keeps 4 days in the fridge. Rice noodles freeze poorly (they turn brittle and crumbly when thawed), so plan to eat this one within the 4 days.',
       'Estimated per serving: 910 kcal, 64 g protein, 88 g carbs, 34 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -979,7 +1035,7 @@ const RECIPES = [
 
   {
     title: 'Pantry spaghetti lo mein (chicken and frozen veg)',
-    servings: 4, keepsForDays: 4,
+    servings: 4, keepsForDays: 4, prepMinutes: 15, cookMinutes: 20,
     tags: 'chinese,noodles,lo-mein,pasta,spaghetti,chicken,pantry,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('boneless skinless chicken thighs', 2, 'lb'),
@@ -1002,10 +1058,11 @@ const RECIPES = [
       '4. Cook the chicken: slice the thighs into thin strips. Heat 2 tbsp oil in a large skillet or wok over high heat. Cook in two batches, 5-6 minutes each, until browned and cooked to an internal 165°F (74°C). Set aside.',
       '5. Cook the vegetables: add 1 tbsp oil and the garlic to the pan over medium-high heat for 20 seconds, then the frozen vegetables straight from the bag. Stir-fry 5-6 minutes until hot and the water has cooked off.',
       '6. Combine: return the chicken, add the noodles, then pour in the sauce (whisk again first). Toss 2-3 minutes over medium-high heat until glossy and the sauce has thickened and coated everything.',
-      'Portion: divide evenly among 4 containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide evenly among 4 glass containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
       'Reheating tip: noodles keep absorbing sauce in the fridge. Stir 1-2 tbsp of water (or a spoonful of reserved sauce) into each container before reheating.',
       'Storage: keeps 4 days in the fridge. Freezes acceptably for up to 2 months (the noodles soften a little on thawing); thaw overnight in the fridge before reheating.',
       'Estimated per serving: 795 kcal, 60 g protein, 81 g carbs, 25 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -1013,7 +1070,7 @@ const RECIPES = [
 
   {
     title: 'Beef and broccoli lo mein',
-    servings: 4, keepsForDays: 4,
+    servings: 4, keepsForDays: 4, prepMinutes: 15, cookMinutes: 20,
     tags: 'chinese,noodles,lo-mein,pasta,spaghetti,beef,broccoli,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('flank steak or sirloin', 1.5, 'lb'),
@@ -1037,10 +1094,11 @@ const RECIPES = [
       '4. Sear the beef: heat 2 tbsp oil in a large skillet or wok over high heat until just smoking. Cook the beef in two batches, 1-2 minutes per side, until browned and at least 145°F (63°C) inside. Set aside.',
       '5. Cook the broccoli: add 2 tbsp oil, the garlic and ginger for 20 seconds over medium-high heat, then the frozen broccoli straight from the bag. Stir-fry 5-6 minutes until hot and tender-crisp.',
       '6. Combine: return the beef, add the noodles and the sauce. Toss about 2 minutes until glossy and coated.',
-      'Portion: divide evenly among 4 containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide evenly among 4 glass containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
       'Reheating tip: noodles keep absorbing sauce in the fridge. Stir 1-2 tbsp of water (or a spoonful of reserved sauce) into each container before reheating.',
       'Storage: keeps 4 days in the fridge. Freezes acceptably for up to 2 months (the broccoli softens); thaw overnight in the fridge before reheating.',
       'Estimated per serving: 805 kcal, 52 g protein, 80 g carbs, 31 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -1048,7 +1106,7 @@ const RECIPES = [
 
   {
     title: 'Thai basil chicken fried rice',
-    servings: 4, keepsForDays: 3,
+    servings: 4, keepsForDays: 3, prepMinutes: 15, cookMinutes: 15,
     tags: 'thai,fried-rice,rice,chicken,basil,spicy,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('boneless skinless chicken thighs, diced', 2, 'lb'),
@@ -1074,9 +1132,10 @@ const RECIPES = [
       '4. Scramble the eggs: push the vegetables aside, add the last 1 tbsp oil and the beaten eggs; stir until just set, about 1 minute.',
       '5. Fry the rice: add the rice and the sauce, return the chicken, and stir-fry over high heat for 4-5 minutes, pressing the rice against the pan so it toasts a little.',
       '6. Finish: turn off the heat and fold in the basil until wilted.',
-      'Portion: divide evenly among 4 containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide evenly among 4 glass containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
       'Storage: keeps 3 days in the fridge, one less than the other dishes because the rice is already a day old. Freezes well for up to 2 months; thaw overnight in the fridge and reheat until steaming hot (165°F). Reheat only once.',
       'Estimated per serving: 805 kcal, 60 g protein, 84 g carbs, 24 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -1084,7 +1143,7 @@ const RECIPES = [
 
   {
     title: 'Pineapple chicken fried rice',
-    servings: 4, keepsForDays: 3,
+    servings: 4, keepsForDays: 3, prepMinutes: 15, cookMinutes: 15,
     tags: 'thai,fried-rice,rice,chicken,pineapple,cashews,curry,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('boneless skinless chicken thighs, diced', 2, 'lb'),
@@ -1107,9 +1166,10 @@ const RECIPES = [
       '4. Scramble the eggs: push everything aside, add the last 1 tbsp oil and the beaten eggs, stirring until just set, about 1 minute.',
       '5. Fry the rice: add the rice, the remaining 1 tbsp curry powder and the soy sauce. Return the chicken. Stir-fry over high heat 4-5 minutes until hot and lightly toasted.',
       '6. Finish: stir in the green onions and cashews off the heat.',
-      'Portion: divide evenly among 4 containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide evenly among 4 glass containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
       'Storage: keeps 3 days in the fridge, one less than the other dishes because the rice is already a day old. Freezes acceptably for up to 2 months (pineapple and cashews soften); thaw overnight in the fridge and reheat until steaming hot (165°F).',
       'Estimated per serving: 920 kcal, 63 g protein, 96 g carbs, 31 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -1117,7 +1177,7 @@ const RECIPES = [
 
   {
     title: 'Singapore curry noodles (chicken and egg)',
-    servings: 4, keepsForDays: 4,
+    servings: 4, keepsForDays: 4, prepMinutes: 20, cookMinutes: 15,
     tags: 'singaporean,noodles,rice-noodles,rice-vermicelli,curry,chicken,egg,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('boneless skinless chicken thighs', 2, 'lb'),
@@ -1140,10 +1200,11 @@ const RECIPES = [
       '4. Cook the vegetables: add 2 tbsp oil over medium-high heat, then the onion and frozen pepper strips straight from the freezer. Stir-fry 5 minutes until the water cooks off. Add the garlic and the remaining 2 tbsp curry powder and stir 30 seconds to toast the spices.',
       '5. Combine: add the chicken broth, soy sauce, sugar and pepper and bring to a simmer. Add the noodles and toss with tongs 2-3 minutes until the liquid is absorbed.',
       '6. Finish: fold in the eggs and chicken. If it looks dry, add a splash of water.',
-      'Portion: divide evenly among 4 containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide evenly among 4 glass containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
       'Reheating tip: noodles keep absorbing sauce in the fridge. Stir 1-2 tbsp of water (or a spoonful of reserved sauce) into each container before reheating.',
       'Storage: keeps 4 days in the fridge. Rice noodles freeze poorly (they turn brittle and crumbly when thawed), so plan to eat this one within the 4 days.',
       'Estimated per serving: 790 kcal, 59 g protein, 71 g carbs, 29 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -1151,7 +1212,7 @@ const RECIPES = [
 
   {
     title: 'Peanut chicken noodles (spaghetti)',
-    servings: 4, keepsForDays: 4,
+    servings: 4, keepsForDays: 4, prepMinutes: 15, cookMinutes: 20,
     tags: 'asian,noodles,pasta,spaghetti,peanut,chicken,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('boneless skinless chicken thighs', 2, 'lb'),
@@ -1175,10 +1236,11 @@ const RECIPES = [
       '4. Make the warm peanut sauce: in a small saucepan over low heat, whisk the peanut butter, soy sauce, honey, rice vinegar, sesame oil, chili sauce and ½ cup of the hot pasta water for 2-3 minutes until smooth and pourable. Thin with more pasta water if it tightens; it should coat a spoon loosely.',
       '5. Combine: return the chicken to the skillet, add the pasta and the peanut sauce and toss over medium heat 1-2 minutes until coated. Fold in the green onions.',
       'Allergen note: contains peanuts.',
-      'Portion: divide evenly among 4 containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide evenly among 4 glass containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
       'Reheating tip: peanut sauce tightens as it cools. Keep a little extra pasta water (or plain water) to stir in: about 2 tbsp per container before reheating.',
       'Storage: keeps 4 days in the fridge. Freezes acceptably for up to 2 months (the sauce can thicken or separate slightly; stir in water when reheating).',
       'Estimated per serving: 890 kcal, 65 g protein, 84 g carbs, 33 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -1186,7 +1248,7 @@ const RECIPES = [
 
   {
     title: 'Creamy Cajun chicken pasta',
-    servings: 4, keepsForDays: 4,
+    servings: 4, keepsForDays: 4, prepMinutes: 10, cookMinutes: 25,
     tags: 'cajun,american,pasta,penne,chicken,cream,no-red-sauce,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('boneless skinless chicken thighs', 2, 'lb'),
@@ -1209,10 +1271,11 @@ const RECIPES = [
       '4. Make the sauce: pour in the broth, scraping up the browned bits, then the cream. Simmer gently over medium-low heat 3-4 minutes until it coats a spoon. Stir in the spinach and the parmesan until melted.',
       '5. Combine: add the chicken (and any juices) and the pasta. Toss over low heat 1-2 minutes, loosening with the reserved pasta water. The sauce should look slightly loose; it thickens in the fridge.',
       'Note: Cajun blends vary a lot in salt, so taste before adding any extra salt.',
-      'Portion: divide evenly among 4 containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide evenly among 4 glass containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
       'Reheating tip: cream sauces tighten as they cool. Stir in 1-2 tbsp of water or milk per container before reheating, and stir halfway.',
       'Storage: keeps 4 days in the fridge. Freezes acceptably for up to 2 months, but the cream sauce may separate slightly; stir well when reheating.',
       'Estimated per serving: 925 kcal, 65 g protein, 79 g carbs, 39 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -1220,7 +1283,7 @@ const RECIPES = [
 
   {
     title: 'Beef stroganoff with pasta',
-    servings: 4, keepsForDays: 4,
+    servings: 4, keepsForDays: 4, prepMinutes: 15, cookMinutes: 25,
     tags: 'russian-inspired,american,pasta,beef,ground-beef,mushroom,sour-cream,no-red-sauce,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('90% lean ground beef (or 1½ lb sirloin cut in thin strips)', 1.5, 'lb'),
@@ -1244,10 +1307,11 @@ const RECIPES = [
       '4. Build the sauce: sprinkle in the flour and stir 1 minute. Slowly pour in the broth, scraping the pan, then add the Worcestershire. Simmer 5 minutes until thickened. Stir in the frozen peas and carrots and cook 2 minutes.',
       '5. Add the sour cream: take the pan off the heat and let it cool a minute. Stir a few spoonfuls of the hot sauce into the sour cream, then stir that back into the pan. Do not boil after this or it can curdle.',
       '6. Combine: return the beef, add the pasta, and toss gently, loosening with pasta water. Season with salt and pepper.',
-      'Portion: divide evenly among 4 containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide evenly among 4 glass containers and let them cool before lidding and refrigerating (within 2 hours of cooking).',
       'Reheating tip: the sauce thickens in the fridge. Stir in 1-2 tbsp of water or milk per container, reheat at 70% power or in 90-second bursts, and stir between them.',
       'Storage: keeps 4 days in the fridge. Sour cream sauces freeze poorly (they turn grainy), so eat this one within the 4 days.',
       'Estimated per serving: 855 kcal, 54 g protein, 85 g carbs, 34 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -1255,7 +1319,7 @@ const RECIPES = [
 
   {
     title: 'Thai coconut curry chicken with rice',
-    servings: 4, keepsForDays: 4,
+    servings: 4, keepsForDays: 4, prepMinutes: 15, cookMinutes: 35,
     tags: 'thai,curry,coconut,rice,chicken,red-curry,batch,microwave-friendly,meal-prep,high-calorie,high-protein',
     ingredients: [
       ing('boneless skinless chicken thighs', 2, 'lb'),
@@ -1276,10 +1340,11 @@ const RECIPES = [
       '3. Simmer the chicken: cut the thighs into 1-inch pieces and add to the pot, stirring to coat for 2 minutes. Add the rest of the coconut milk, ½ cup water, fish sauce and brown sugar. Bring to a gentle simmer, cover, and cook 10-12 minutes, stirring now and then, until the chicken reaches an internal 165°F (74°C).',
       '4. Add the vegetables: stir in the frozen vegetables straight from the bag and simmer uncovered 5-6 minutes until hot and tender-crisp.',
       '5. Finish: off the heat, stir in the lime juice and basil. Taste and add a little more fish sauce or sugar to balance.',
-      'Portion: divide the rice evenly among 4 containers (a generous cup each) and ladle the curry beside or over it. Let everything cool before lidding and refrigerating (within 2 hours of cooking).',
+      'Portion: divide the rice evenly among 4 glass containers (a generous cup each) and ladle the curry beside or over it. Let everything cool before lidding and refrigerating (within 2 hours of cooking).',
       'Reheating tip: coconut milk firms up and the rice dries in the fridge. Keep a splash of water to stir in, and add a spoonful of curry sauce over the rice.',
       'Storage: keeps 4 days in the fridge. Freezes well for up to 3 months (the curry and the rice both hold up); thaw overnight in the fridge before reheating.',
       'Estimated per serving: 825 kcal, 55 g protein, 73 g carbs, 35 g fat (estimate from typical label values; check against what you bought).',
+      GLASS,
       REHEAT,
       'To stretch this to 6 servings, multiply every ingredient by 1.5 (use a larger pan or pot, or cook in two batches); each serving stays the same.',
     ].join('\n'),
@@ -1310,8 +1375,10 @@ const RECIPES = [
       '3. Meanwhile pat the steak dry and cut into 1-inch cubes. Season well with salt and pepper.',
       '4. Get a large skillet smoking hot with 1 tbsp oil. Sear the steak in one layer (two batches if needed) 2-3 min without moving, flip, 1-2 min more. 145°F (63°C) for medium; it cooks a little more when reheated, so err on the pink side.',
       '5. Drop the heat to low, add butter and garlic, stir 30 seconds until fragrant, and toss the steak in it.',
-      'Portion: potatoes + green beans + steak into 4 containers, spoon the pan butter over the steak. Cool before lidding.',
+      'Portion: potatoes + green beans + steak into 4 glass containers, spoon the pan butter over the steak. Cool before lidding.',
       'Reheat tip: microwave at 70% power so the steak does not go tough.',
+      'Freezer: freezes OK 2 months; the steak firms up a little. Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -1339,8 +1406,9 @@ const RECIPES = [
       '2. Brown the beef with the onion in a large skillet, breaking it up, until no pink remains (160°F / 71°C). Drain most of the fat. Add garlic 30 sec.',
       '3. Stir in tomato paste and flour, cook 1 min. Add broth and Worcestershire, simmer 5 min until thick. Stir in the frozen peas and carrots.',
       '4. Heat oven to 400°F. Spread the beef in a 9x13 dish, top with the mash, sprinkle the cheddar. Bake 20 min until bubbling at the edges.',
-      'Portion: cool 15 min, then cut into 5 squares and lift each into a container.',
+      'Portion: cool 15 min, then cut into 5 squares and lift each into a glass container.',
       'Storage: 4 days in the fridge, or freeze up to 3 months.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -1370,7 +1438,9 @@ const RECIPES = [
       '2. Bake 15-18 min until 160°F (71°C) inside.',
       '3. Gravy: melt butter in a large skillet, whisk in flour 1 min, slowly whisk in broth. Simmer until it coats a spoon (3-4 min). Off the heat stir in sour cream and Worcestershire. Add the meatballs and turn to coat.',
       '4. Boil the egg noodles per the bag, drain, toss with a little butter so they do not clump. Microwave or steam the green beans.',
-      'Portion: noodles, 6 meatballs with gravy, green beans per container. Make the gravy a bit loose, the noodles drink it in the fridge.',
+      'Portion: 5 glass containers, each with noodles, 6 meatballs with gravy and green beans. Make the gravy a bit loose, the noodles drink it in the fridge.',
+      'Freezer: meatballs in gravy freeze well 3 months; noodles are best cooked fresh or freeze slightly mushy.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -1396,7 +1466,9 @@ const RECIPES = [
       '2. Stir in tomato paste, mustard and Worcestershire, then the broth, milk and dry pasta. Bring to a boil, cover, drop to a simmer.',
       '3. Cook 10-12 min, stirring every few minutes so nothing sticks, until the pasta is just tender and most of the liquid is gone.',
       '4. Off the heat stir in the cheddar until melted. It will look a bit loose; it tightens as it cools.',
-      'Portion: 5 containers. Toppings: diced pickles, shredded lettuce, a squeeze of ketchup or burger sauce.',
+      'Portion: 5 glass containers. Toppings: diced pickles, shredded lettuce, a squeeze of ketchup or burger sauce.',
+      'Freezer: freezes OK 2 months; add a splash of milk when reheating to loosen the sauce.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -1425,7 +1497,9 @@ const RECIPES = [
       '2. Sear the steak in a very hot skillet 4-5 min a side to 145°F (63°C). Rest 5 min, then slice thin across the grain.',
       '3. Same pan, 1 tbsp oil, cook the peppers and onion with the rest of the spice mix on high 6-8 min until charred at the edges.',
       '4. Warm the beans and corn together with a squeeze of lime and a pinch of salt.',
-      'Portion: beans + corn on the bottom, peppers, then steak. Keep salsa, sour cream and tortillas in a separate bag so they do not go soggy or get microwaved.',
+      'Portion: 5 glass containers. Beans + corn on the bottom, peppers, then steak. Keep salsa, sour cream and tortillas in a separate bag so they do not go soggy or get microwaved.',
+      'Freezer: freezes well 2-3 months (without the toppings). Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -1450,7 +1524,9 @@ const RECIPES = [
       '2. Halve the potatoes and toss with the other half on a large sheet pan. Roast 15 min.',
       '3. Add the chicken and the frozen green beans to the pan, roast 18-20 min more until the chicken reaches 165°F (74°C) and the potatoes are golden.',
       '4. Squeeze the second lemon over everything.',
-      'Portion: 4 containers, pour the pan juices over the chicken so it stays moist.',
+      'Portion: 4 glass containers, pour the pan juices over the chicken so it stays moist.',
+      'Freezer: freezes OK 2 months; potatoes soften a little. Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -1475,7 +1551,179 @@ const RECIPES = [
       '2. Boil the pasta 1 min short of the bag time. Drain.',
       '3. In the same pot melt butter, whisk in flour 1 min, slowly whisk in milk. Simmer until it thickens (4-5 min). Off the heat stir in cheddar until smooth, then the hot sauce.',
       '4. Fold in the pasta and chicken. Keep it saucier than you would eat it now.',
-      'Portion: 5 containers. Top with green onion; drizzle ranch after reheating.',
+      'Portion: 5 glass containers. Top with green onion; drizzle ranch after reheating.',
+      'Freezer: freezes OK 2 months; stir in a splash of milk when reheating.',
+      GLASS,
+      REHEAT,
+    ].join('\n'),
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // STEWS: one pot, dump-and-simmer, the best thing to put in glass. They
+  // get better on day 2, reheat evenly, and freeze for 3 months. Every one has
+  // a slow-cooker route for the laziest Sunday.
+  // ══════════════════════════════════════════════════════════════════════════
+
+  {
+    title: 'Classic beef stew (potatoes and carrots)',
+    servings: 6, keepsForDays: 4, prepMinutes: 20, cookMinutes: 150,
+    tags: 'stew,beef,chuck,potatoes,one-pot,slow-cooker,no-rice,batch,meal-prep,freezable,microwave-friendly,comfort,high-protein',
+    ingredients: [
+      ing('beef chuck roast (or pre-cut stew meat), 1½-inch cubes', '2½', 'lb'),
+      ing('flour', 3, 'tbsp'),
+      ing('neutral oil', 2, 'tbsp'),
+      ing('yellow onion, diced', 1, 'whole'),
+      ing('garlic, minced', 4, 'cloves'),
+      ing('tomato paste', 2, 'tbsp'),
+      ing('beef broth', 4, 'cups'),
+      ing('Worcestershire sauce', 2, 'tbsp'),
+      ing('dried thyme', 1, 'tsp'),
+      ing('bay leaves', 2, ''),
+      ing('baby gold potatoes, halved', '1½', 'lb'),
+      ing('carrots, peeled and cut in chunks (or a 1 lb bag of baby carrots)', 1, 'lb'),
+      ing('frozen peas', 1, 'cup'),
+      ing('salt and black pepper', '', 'to taste'),
+    ],
+    instructions: [
+      '1. Pat the beef dry, season with 1½ tsp salt and pepper, toss with the flour.',
+      '2. In a Dutch oven or large heavy pot, brown the beef in 2 batches in the oil on medium-high, 4-5 min a batch. It does not need to cook through. Set aside.',
+      '3. Lower to medium, cook the onion 4 min, add garlic and tomato paste 1 min. Pour in a splash of broth and scrape up the brown bits.',
+      '4. Add the beef back with the rest of the broth, Worcestershire, thyme and bay leaves. Bring to a boil, cover, simmer on low 1½ hours.',
+      '5. Add the potatoes and carrots, simmer covered 40-50 min more until the beef falls apart with a fork and the potatoes are tender. (The beef passes a safe 145°F (63°C) early on; tenderness is the real test.) Stir in the frozen peas for the last 5 min. Remove the bay leaves.',
+      'Slow cooker: do steps 1-3 in a pan (or skip browning on a busy day), put everything except the peas in the slow cooker, 8 hours on low. Peas in for the last 10 min.',
+      'Portion: 6 glass containers, about 2 cups each. Fill to an inch below the rim so it does not bubble over in the microwave.',
+      'Freezer: 3 months. Potatoes go a little soft but fine. Thaw overnight in the fridge.',
+      'Serve with: crusty bread or a dinner roll packed separately.',
+      GLASS,
+      REHEAT,
+    ].join('\n'),
+  },
+
+  {
+    title: 'Beef and barley stew',
+    servings: 6, keepsForDays: 4, prepMinutes: 15, cookMinutes: 90,
+    tags: 'stew,soup,beef,barley,mushroom,one-pot,slow-cooker,no-rice,batch,meal-prep,freezable,microwave-friendly,comfort,high-protein',
+    ingredients: [
+      ing('beef chuck or stew meat, 1-inch cubes', 2, 'lb'),
+      ing('neutral oil', 2, 'tbsp'),
+      ing('yellow onion, diced', 1, 'whole'),
+      ing('carrots, diced', 3, 'whole'),
+      ing('celery, diced', 2, 'stalks'),
+      ing('sliced mushrooms', 8, 'oz'),
+      ing('garlic, minced', 4, 'cloves'),
+      ing('pearl barley, rinsed', '¾', 'cup'),
+      ing('beef broth', 8, 'cups'),
+      ing('Worcestershire sauce', 1, 'tbsp'),
+      ing('dried thyme', 1, 'tsp'),
+      ing('bay leaves', 2, ''),
+      ing('salt and black pepper', '', 'to taste'),
+    ],
+    instructions: [
+      '1. Season the beef with salt and pepper. Brown it in the oil in a large pot on medium-high, in 2 batches, 4-5 min each. Set aside.',
+      '2. Cook the onion, carrots, celery and mushrooms in the same pot 6-8 min until the mushrooms shrink. Add the garlic 30 sec.',
+      '3. Add the beef, barley, broth, Worcestershire, thyme and bay leaves. Bring to a boil, cover, simmer on low 1 hour 15 min, stirring now and then, until the beef is tender and the barley is plump (well past a safe 145°F / 63°C).',
+      '4. Remove the bay leaves, taste for salt.',
+      'Slow cooker: everything in, 7-8 hours on low.',
+      'Portion: 6 glass containers. The barley keeps soaking up broth in the fridge, so it turns from soup into thick stew; add a splash of water or broth when you reheat.',
+      'Freezer: 3 months. Thaw overnight in the fridge.',
+      GLASS,
+      REHEAT,
+    ].join('\n'),
+  },
+
+  {
+    title: 'Beef goulash stew (paprika, peppers, potatoes)',
+    servings: 6, keepsForDays: 4, prepMinutes: 20, cookMinutes: 120,
+    tags: 'stew,beef,chuck,goulash,hungarian-inspired,paprika,potatoes,one-pot,slow-cooker,no-rice,batch,meal-prep,freezable,microwave-friendly,high-protein',
+    ingredients: [
+      ing('beef chuck, 1½-inch cubes', '2½', 'lb'),
+      ing('neutral oil', 2, 'tbsp'),
+      ing('yellow onions, sliced', 2, 'whole'),
+      ing('garlic, minced', 4, 'cloves'),
+      ing('sweet paprika', 3, 'tbsp'),
+      ing('caraway seeds (optional)', 1, 'tsp'),
+      ing('tomato paste', 2, 'tbsp'),
+      ing('beef broth', 4, 'cups'),
+      ing('bell peppers, chopped', 2, 'whole'),
+      ing('baby gold potatoes, halved', '1½', 'lb'),
+      ing('sour cream (topping)', '', 'to taste'),
+      ing('salt and black pepper', '', 'to taste'),
+    ],
+    instructions: [
+      '1. Season the beef with 1½ tsp salt and pepper. Brown in the oil in a large pot in 2 batches, 4-5 min each. Set aside.',
+      '2. Cook the onions on medium 8-10 min until soft and golden. Add garlic, tomato paste and caraway 1 min.',
+      '3. Take the pot off the heat and stir in the paprika (it burns and turns bitter on high heat). Add the broth and the beef.',
+      '4. Back on the heat, bring to a boil, cover, simmer on low 1 hour.',
+      '5. Add the peppers and potatoes, simmer covered 45-60 min more until the beef is fork-tender (well past a safe 145°F / 63°C).',
+      'Slow cooker: brown the beef and onions if you have time, then everything in, 8 hours on low.',
+      'Portion: 6 glass containers. Pack a spoon of sour cream in a small separate container and stir it in after reheating.',
+      'Freezer: 3 months. Thaw overnight in the fridge.',
+      GLASS,
+      REHEAT,
+    ].join('\n'),
+  },
+
+  {
+    title: 'Creamy chicken pot pie stew',
+    servings: 6, keepsForDays: 4, prepMinutes: 15, cookMinutes: 40,
+    tags: 'stew,chicken,pot-pie,creamy,potatoes,one-pot,no-rice,no-red-sauce,batch,meal-prep,freezable,microwave-friendly,comfort,high-protein',
+    ingredients: [
+      ing('boneless skinless chicken thighs', 2, 'lb'),
+      ing('butter', 4, 'tbsp'),
+      ing('yellow onion, diced', 1, 'whole'),
+      ing('celery, diced', 2, 'stalks'),
+      ing('garlic, minced', 3, 'cloves'),
+      ing('flour', '⅓', 'cup'),
+      ing('chicken broth', 4, 'cups'),
+      ing('milk', 1, 'cup'),
+      ing('baby gold potatoes, quartered', 1, 'lb'),
+      ing('frozen mixed vegetables (peas, carrots, corn, green beans)', 16, 'oz'),
+      ing('dried thyme', 1, 'tsp'),
+      ing('salt and black pepper', '', 'to taste'),
+      ing('refrigerated biscuits (optional, baked separately)', 1, 'can'),
+    ],
+    instructions: [
+      '1. Melt the butter in a large pot on medium. Cook the onion and celery 5 min, add garlic 30 sec.',
+      '2. Sprinkle in the flour and stir 1 min. Slowly whisk in the broth so it stays smooth, then the milk.',
+      '3. Add the whole chicken thighs, potatoes, thyme, 1 tsp salt and pepper. Bring to a simmer, cover, cook 20 min until the chicken reaches 165°F (74°C).',
+      '4. Lift out the chicken, shred it with two forks, put it back. Stir in the frozen vegetables and simmer 5 min until hot.',
+      'Portion: 6 glass containers. Bake the biscuits while the stew simmers and pack them separately, or just eat it as stew.',
+      'Pot pie night: glass is oven-safe without its lid. Top a room-temperature container with a biscuit and bake at 375°F for 15-20 min (never from fridge-cold straight into a hot oven).',
+      'Freezer: 3 months. Cream sauces can look a little split after thawing; stir well as it reheats and it comes back.',
+      GLASS,
+      REHEAT,
+    ].join('\n'),
+  },
+
+  {
+    title: 'White chicken chili',
+    servings: 6, keepsForDays: 4, prepMinutes: 10, cookMinutes: 35,
+    tags: 'stew,chili,chicken,beans,white-chili,mexican,one-pot,slow-cooker,no-rice,no-red-sauce,batch,meal-prep,freezable,microwave-friendly,high-protein',
+    ingredients: [
+      ing('boneless skinless chicken thighs or breasts', 2, 'lb'),
+      ing('neutral oil', 1, 'tbsp'),
+      ing('yellow onion, diced', 1, 'whole'),
+      ing('garlic, minced', 4, 'cloves'),
+      ing('canned diced green chiles', 2, 'cans (4 oz)'),
+      ing('ground cumin', 2, 'tsp'),
+      ing('dried oregano', 1, 'tsp'),
+      ing('chili powder', 1, 'tsp'),
+      ing('chicken broth', 4, 'cups'),
+      ing('great northern or cannellini beans, drained and rinsed', 3, 'cans (15 oz)'),
+      ing('frozen corn', 1, 'cup'),
+      ing('cream cheese, cubed', 4, 'oz'),
+      ing('lime', 1, ''),
+      ing('shredded Monterey Jack, cilantro, tortilla chips (toppings)', '', 'to taste'),
+    ],
+    instructions: [
+      '1. Cook the onion in the oil in a large pot on medium 5 min. Add garlic, green chiles, cumin, oregano and chili powder 1 min.',
+      '2. Add the broth, beans, 1 tsp salt and the whole chicken pieces. Bring to a boil, cover, simmer 20 min until the chicken reaches 165°F (74°C).',
+      '3. Lift out the chicken and shred it. Mash about 1 cup of the beans against the side of the pot to thicken it.',
+      '4. Put the chicken back with the corn and the cream cheese, stir until melted, 5 min. Squeeze in the lime.',
+      'Slow cooker: everything except cream cheese, corn and lime, 6 hours on low; shred the chicken, stir those in for 15 min.',
+      'Portion: 6 glass containers. Keep chips and cheese in a separate bag so they stay crunchy.',
+      'Freezer: 3 months. Thaw overnight in the fridge.',
+      GLASS,
       REHEAT,
     ].join('\n'),
   },
@@ -1678,6 +1926,36 @@ const RECIPES = [
 
 // ── Seed function ─────────────────────────────────────────────────────────────
 
+// The columns a seed entry owns. Most entries join their own steps; the baking
+// ones keep theirs as an array so combined() can splice them together, so
+// normalise here rather than making every recipe remember which shape it is.
+function seedFields(r) {
+  return {
+    servings: r.servings,
+    ingredients: JSON.stringify(r.ingredients),
+    instructions: Array.isArray(r.instructions) ? r.instructions.join('\n') : r.instructions,
+    keepsForDays: r.keepsForDays,
+    prepMinutes: r.prepMinutes ?? null,
+    cookMinutes: r.cookMinutes ?? null,
+    tags: r.tags,
+  };
+}
+
+// A seeded row that nobody has edited follows the book, so a corrected recipe
+// reaches the live app instead of only new installs. A row someone has edited
+// (updatedAt moved past createdAt) is theirs now and is never overwritten.
+// `silent` keeps updatedAt where it is, so the row still counts as unedited the
+// next time the book changes.
+async function refreshUntouched(row, r) {
+  if (row.source !== 'seed') return false;
+  if (!row.createdAt || !row.updatedAt || +row.updatedAt !== +row.createdAt) return false;
+  const want = seedFields(r);
+  const changed = Object.keys(want).filter((k) => String(row[k] ?? '') !== String(want[k] ?? ''));
+  if (!changed.length) return false;
+  await row.update(want, { silent: true });
+  return true;
+}
+
 async function seedDefaultRecipes(Recipe) {
   // The recipe book is the public storefront's starting content, so seeded rows
   // are owned by the admin and PUBLIC by default — unlike a user-saved recipe,
@@ -1685,6 +1963,7 @@ async function seedDefaultRecipes(Recipe) {
   // the app afterwards (an owner can hide any recipe from public).
   const owner = (process.env.SERVICE_DEFAULT_OWNER || process.env.ADMIN_USERNAME || '').trim() || null;
   let added = 0;
+  let refreshed = 0;
   for (const r of RECIPES) {
     // Only a seeded row or the house's own row counts as "already there": another
     // user's recipe that happens to share the title must not keep this one out.
@@ -1693,30 +1972,19 @@ async function seedDefaultRecipes(Recipe) {
       const there = await Recipe.findOne({
         where: { title: r.title, [Op.or]: [{ source: 'seed' }, { owner }, { owner: null }] },
       });
-      if (there) continue;
-      await Recipe.create({
-        title: r.title,
-        servings: r.servings,
-        ingredients: JSON.stringify(r.ingredients),
-        // Most entries join their own steps; the baking ones keep theirs as an
-        // array so combined() can splice them together. Normalise here rather
-        // than making every recipe remember which shape it is.
-        instructions: Array.isArray(r.instructions) ? r.instructions.join('\n') : r.instructions,
-        keepsForDays: r.keepsForDays,
-        prepMinutes: r.prepMinutes ?? null,
-        cookMinutes: r.cookMinutes ?? null,
-        tags: r.tags,
-        source: 'seed',
-        owner,
-        visibility: 'public',
-      });
+      if (there) {
+        if (await refreshUntouched(there, r)) refreshed++;
+        continue;
+      }
+      await Recipe.create({ title: r.title, ...seedFields(r), source: 'seed', owner, visibility: 'public' });
       added++;
     } catch (err) {
       console.error(`[kitchen] seed recipe "${r.title}" failed:`, err.name);
     }
   }
   if (added > 0) console.log(`[kitchen] seeded ${added} new recipes`);
-  else console.log(`[kitchen] recipes already seeded — no changes`);
+  if (refreshed > 0) console.log(`[kitchen] refreshed ${refreshed} unedited seed recipes`);
+  if (!added && !refreshed) console.log(`[kitchen] recipes already seeded — no changes`);
 }
 
 module.exports = { seedDefaultRecipes, RECIPES };
