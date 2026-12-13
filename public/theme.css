@@ -153,3 +153,53 @@ details > summary { min-height: 44px; display: flex; align-items: center; cursor
 input.scanned { outline: 2px solid #e6c36a; }
 #scan-file { font-size: 16px; min-height: 44px; max-width: 100%; }
 .recipe-form input[type=date], .recipe-form select { color-scheme: dark; }
+
+/* Butchery diagrams: inline SVGs carry classes only, colours live here. */
+svg.bd { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.bd-body { fill: #2a2a31; stroke: #a7a7b3; stroke-width: 2.5; stroke-linejoin: round; }
+.bd-detail { fill: none; stroke: #a7a7b3; stroke-width: 2; stroke-linecap: round; }
+.bd-r1 { fill: #7a4a3a; } .bd-r2 { fill: #8c5a2e; } .bd-r3 { fill: #6e6a30; }
+.bd-r4 { fill: #3f6b45; } .bd-r5 { fill: #2f6066; } .bd-r6 { fill: #3a4f7a; }
+.bd-r7 { fill: #5a4278; } .bd-r8 { fill: #7a3f62; } .bd-r9 { fill: #80503f; }
+.bd-r10 { fill: #4d5a3a; } .bd-r11 { fill: #3c5c5a; } .bd-r12 { fill: #6a5a48; }
+.bd-r1, .bd-r2, .bd-r3, .bd-r4, .bd-r5, .bd-r6, .bd-r7, .bd-r8, .bd-r9, .bd-r10, .bd-r11, .bd-r12 { stroke: #0f0f11; stroke-width: 2; stroke-linejoin: round; }
+.bd-organ { fill: #5a2e2e; stroke: #a7a7b3; stroke-width: 1.5; }
+.bd-bone { fill: #d8d2c2; stroke: #0f0f11; stroke-width: 1.5; }
+.bd-cut { fill: none; stroke: #ff8a5b; stroke-width: 4; stroke-dasharray: 12 8; stroke-linecap: round; }
+.bd-arrow { fill: none; stroke: #7bd88f; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.bd-arrowhead { fill: #7bd88f; }
+.bd-gear { fill: none; stroke: #6f6f7d; stroke-width: 3; }
+.bd-mark { fill: #ff8a5b; stroke: #0f0f11; stroke-width: 2; }
+.bd-num { fill: #241009; font: 700 24px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.bd-caption { fill: #a7a7b3; font: 600 20px system-ui, sans-serif; text-anchor: middle; }
+
+/* Butchery pages */
+.bd-back { margin: 20px 0 0; }
+.bd-facts { display: grid; gap: 8px; margin: 18px 0; }
+.bd-facts div { display: grid; grid-template-columns: 90px 1fr; gap: 10px; }
+.bd-facts dt { color: var(--dim); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 2px; }
+.bd-facts dd { margin: 0; }
+.bd-toc { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 4px; }
+.bd-toc a { display: inline-flex; align-items: center; min-height: 44px; }
+.bd-section { margin: 32px 0; }
+.bd-section h2 { font-size: 1.4rem; margin: 0 0 12px; }
+.bd-section h3 { font-size: 1.1rem; margin: 22px 0 8px; }
+.bd-list { padding-left: 1.2em; margin: 0; }
+.bd-list li, .bd-steps li { margin: 6px 0; }
+@media (min-width: 700px) { .bd-cols { columns: 2; column-gap: 32px; } }
+.bd-stage { border-top: 1px solid var(--border); padding-top: 6px; }
+.bd-stage-n { display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; margin-right: 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.85em; }
+.bd-steps { padding-left: 1.4em; }
+.bd-figure { margin: 14px 0 18px; }
+.bd-legend { padding-left: 1.6em; margin: 12px 0 0; color: var(--muted); font-size: 0.95rem; }
+.bd-legend li::marker { color: var(--accent); font-weight: 700; }
+.bd-regions { display: grid; gap: 4px 24px; }
+@media (min-width: 700px) { .bd-regions { grid-template-columns: 1fr 1fr; } }
+.bd-region h3 { display: flex; align-items: center; gap: 10px; }
+.bd-region ul { padding-left: 1.2em; margin: 0; }
+.bd-region li { margin: 4px 0; }
+.bd-swatch { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: #fff; font-size: 0.85rem; font-weight: 700; flex: none; }
+.bd-swatch.bd-r1 { background: #7a4a3a; } .bd-swatch.bd-r2 { background: #8c5a2e; } .bd-swatch.bd-r3 { background: #6e6a30; }
+.bd-swatch.bd-r4 { background: #3f6b45; } .bd-swatch.bd-r5 { background: #2f6066; } .bd-swatch.bd-r6 { background: #3a4f7a; }
+.bd-swatch.bd-r7 { background: #5a4278; } .bd-swatch.bd-r8 { background: #7a3f62; } .bd-swatch.bd-r9 { background: #80503f; }
+.bd-swatch.bd-r10 { background: #4d5a3a; } .bd-swatch.bd-r11 { background: #3c5c5a; } .bd-swatch.bd-r12 { background: #6a5a48; }

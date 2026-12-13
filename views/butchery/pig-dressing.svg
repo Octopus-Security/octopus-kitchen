@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" class="bd" role="img" aria-labelledby="t-pig-dressing">
+<title id="t-pig-dressing">Dressing a pig: belly-up opening cuts on the left, carcass hung from the hind legs with evisceration and skinning on the right</title>
+<path class="bd-body" d="M 130 235 L 118 175 L 148 170 L 160 232 Z"/>
+<path class="bd-body" d="M 290 232 L 285 172 L 318 172 L 325 235 Z"/>
+<path class="bd-body" d="M 130 328 L 118 390 L 148 392 L 160 330 Z"/>
+<path class="bd-body" d="M 290 330 L 285 392 L 318 392 L 325 328 Z"/>
+<path class="bd-body" d="M 105 250 L 70 258 L 30 285 L 28 305 L 68 325 L 105 322 Z"/>
+<path class="bd-body" d="M 100 240 C 140 212 300 208 345 235 C 368 258 368 302 345 325 C 300 352 140 348 100 322 Z"/>
+<path class="bd-detail" d="M 85 247 L 70 215 L 108 234 Z"/>
+<path class="bd-detail" d="M 85 322 L 70 352 L 108 332 Z"/>
+<circle class="bd-detail" cx="45" cy="295" r="4"/>
+<circle class="bd-detail" cx="150" cy="258" r="3"/><circle class="bd-detail" cx="190" cy="256" r="3"/><circle class="bd-detail" cx="230" cy="256" r="3"/><circle class="bd-detail" cx="270" cy="258" r="3"/>
+<circle class="bd-detail" cx="150" cy="304" r="3"/><circle class="bd-detail" cx="190" cy="306" r="3"/><circle class="bd-detail" cx="230" cy="306" r="3"/><circle class="bd-detail" cx="270" cy="304" r="3"/>
+<path class="bd-cut" d="M 338 280 L 112 280"/>
+<path class="bd-cut" d="M 339 280 A 13 13 0 1 1 365 280 A 13 13 0 1 1 339 280 Z"/>
+<circle class="bd-mark" cx="318" cy="254" r="22"/><text class="bd-num" x="318" y="254">1</text>
+<circle class="bd-mark" cx="215" cy="246" r="22"/><text class="bd-num" x="215" y="246">2</text>
+<circle class="bd-mark" cx="160" cy="312" r="22"/><text class="bd-num" x="160" y="312">3</text>
+<text class="bd-caption" x="200" y="466">Belly up</text>
+<path class="bd-gear" d="M 555 62 L 640 62"/>
+<path class="bd-gear" d="M 598 62 L 598 30"/>
+<circle class="bd-gear" cx="598" cy="22" r="9"/>
+<path class="bd-body" d="M 575 62 L 615 62 L 615 150 L 645 160 L 672 195 L 678 245 L 672 305 L 655 360 L 622 400 L 622 425 L 600 452 L 565 452 L 553 425 L 552 395 L 545 360 L 530 310 L 524 250 L 535 195 L 575 150 Z"/>
+<path class="bd-detail" d="M 612 402 L 648 392 L 632 428 Z"/>
+<path class="bd-detail" d="M 566 448 L 590 448"/>
+<path class="bd-organ" d="M 540 250 C 495 250 478 300 500 345 C 515 375 545 350 548 300 Z"/>
+<path class="bd-cut" d="M 546 190 L 541 250 L 544 305 L 560 358 L 568 395"/>
+<path class="bd-cut" d="M 543 312 L 625 312"/>
+<path class="bd-cut" d="M 655 185 L 660 245 L 656 300 L 642 352 L 616 392"/>
+<path class="bd-cut" d="M 570 118 L 620 118"/>
+<path class="bd-arrow" d="M 455 250 L 455 330"/>
+<path class="bd-arrowhead" d="M 443 325 L 467 325 L 455 350 Z"/>
+<path class="bd-arrow" d="M 712 165 L 712 310"/>
+<path class="bd-arrowhead" d="M 700 305 L 724 305 L 712 330 Z"/>
+<path class="bd-detail" d="M 647 46 L 632 59"/>
+<circle class="bd-mark" cx="668" cy="40" r="22"/><text class="bd-num" x="668" y="40">4</text>
+<path class="bd-detail" d="M 449 227 L 455 247"/>
+<circle class="bd-mark" cx="445" cy="205" r="22"/><text class="bd-num" x="445" y="205">5</text>
+<circle class="bd-mark" cx="592" cy="352" r="22"/><text class="bd-num" x="592" y="352">6</text>
+<circle class="bd-mark" cx="618" cy="235" r="22"/><text class="bd-num" x="618" y="235">7</text>
+<path class="bd-detail" d="M 726 235 L 715 235"/>
+<circle class="bd-mark" cx="748" cy="235" r="22"/><text class="bd-num" x="748" y="235">8</text>
+<text class="bd-caption" x="595" y="474">Hung from hind legs</text>
+</svg>

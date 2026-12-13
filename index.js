@@ -9,6 +9,7 @@ const { BUILD, STARTED_AT, asset } = require('./build');
 const { Recipe, pantryModels, initDatabase } = require('./database');
 const { allTemps, relevantTemps } = require('./safe-temps');
 const { relevantTools } = require('./kitchen-tools');
+const butchery = require('./lib/butchery');
 const { withTag, amazonSearch, AMAZON_TAG } = require('./amazon');
 const { recipeToText, recipeFilename, parseIngredients } = require('./recipe-text');
 const { createServiceRecipes } = require('./routes/service-recipes');
@@ -209,6 +210,30 @@ app.get('/timers', (req, res) => {
   res.render('timers', { title: 'Kitchen timers' });
 });
 
+// ── Butchery: whole-animal guides, field to freezer (lib/butchery/) ────────────
+// Recipes are linked by tag, so a new beef recipe shows up on the beef guide
+// without anyone editing the guide. Same visibility as the recipe list.
+const BUTCHERY_TAGS = {
+  deer: ['venison', 'deer'], beef: ['beef', 'steak'], pig: ['pork'],
+  lamb: ['lamb', 'goat'], rabbit: ['rabbit'], chicken: ['chicken'],
+};
+
+app.get('/butchery', (req, res) => {
+  res.render('butchery', { title: 'Butchery', guides: butchery.GUIDES, basics: butchery.BASICS });
+});
+
+app.get('/butchery/:slug([a-z-]+)', async (req, res, next) => {
+  const g = butchery.guide(req.params.slug);
+  if (!g) return next();
+  const want = BUTCHERY_TAGS[g.slug] || [];
+  const rows = want.length ? await Recipe.findAll({ where: visibleWhere(req), attributes: ['id', 'title', 'tags'], order: [['title', 'ASC']] }) : [];
+  const recipes = rows
+    .filter((r) => String(r.tags || '').split(',').some((t) => want.includes(t.trim().toLowerCase())))
+    .slice(0, 24)
+    .map((r) => ({ id: r.id, title: r.title }));
+  res.render('butchery-guide', { title: `${g.name} butchery`, g, recipes });
+});
+
 // ── SEO: robots + a sitemap of the public recipes (food.octo storefront) ─────
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: https://${PUBLIC_HOST}/sitemap.xml\n`);
@@ -218,7 +243,7 @@ app.get('/sitemap.xml', async (req, res) => {
   const recipes = await Recipe.findAll({ where: publicWhere(), attributes: ['id', 'updatedAt'], order: [['id', 'ASC']] });
   const base = `https://${PUBLIC_HOST}`;
   const esc = (s) => String(s).replace(/&/g, '&amp;');
-  const staticUrls = ['/', '/recipes', '/temps', '/timers'];
+  const staticUrls = ['/', '/recipes', '/temps', '/timers', '/butchery', ...butchery.GUIDES.map((g) => `/butchery/${g.slug}`)];
   const urls = [
     ...staticUrls.map((u) => ({ loc: base + u })),
     ...recipes.map((r) => ({ loc: `${base}/recipes/${r.id}`, lastmod: r.updatedAt && new Date(r.updatedAt).toISOString().slice(0, 10) })),

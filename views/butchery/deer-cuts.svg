@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" class="bd" role="img" aria-labelledby="t-deer-cuts">
+  <title id="t-deer-cuts">Cut map of a deer, side view facing left, with eight numbered primal regions</title>
+  <path class="bd-body" d="M360,300 L374,300 L370,425 L350,425 Z"/>
+  <path class="bd-body" d="M470,300 L488,300 L488,425 L470,425 Z"/>
+  <path class="bd-body" d="M168,108 L138,68 L198,104 Z"/>
+  <path class="bd-body" d="M80,168 L98,150 L135,118 L165,104 L182,124 L215,125 L330,151 L395,153 L520,160 L545,175 L562,205 L560,255 L546,322 L548,352 L534,425 L510,425 L506,352 L496,322 L470,290 L450,298 L400,304 L340,300 L338,360 L330,425 L304,425 L298,360 L292,300 L270,262 L228,215 L190,202 L120,187 L84,180 Z"/>
+  <path class="bd-r1" d="M215,125 L330,151 L270,262 L228,215 Z"/>
+  <path class="bd-r2" d="M330,151 L395,153 L395,240 L340,300 L292,300 L270,262 Z"/>
+  <path class="bd-r3" d="M395,153 L520,160 L525,210 L395,205 Z"/>
+  <path class="bd-r4" d="M395,205 L450,208 L450,298 L400,304 L340,300 L395,240 Z"/>
+  <path class="bd-r5" d="M450,208 L525,210 L505,265 L470,290 L450,298 Z"/>
+  <path class="bd-r6" d="M520,160 L545,175 L562,205 L560,255 L546,322 L496,322 L470,290 L505,265 L525,210 Z"/>
+  <path class="bd-r7" d="M496,322 L546,322 L548,352 L534,425 L510,425 L506,352 Z"/>
+  <path class="bd-r8" d="M292,300 L340,300 L338,360 L330,425 L304,425 L298,360 Z"/>
+  <path class="bd-detail" d="M184,114 L198,62 L188,28 M198,62 L224,42 M192,86 L170,64 M198,62 L214,74"/>
+  <path class="bd-detail" d="M82,168 L92,172"/>
+  <circle class="bd-detail" cx="128" cy="146" r="3"/>
+  <path class="bd-detail" d="M304,425 L330,425 M510,425 L534,425"/>
+  <circle class="bd-mark" cx="265" cy="190" r="22"/><text class="bd-num" x="265" y="190">1</text>
+  <circle class="bd-mark" cx="350" cy="205" r="22"/><text class="bd-num" x="350" y="205">2</text>
+  <circle class="bd-mark" cx="458" cy="183" r="22"/><text class="bd-num" x="458" y="183">3</text>
+  <circle class="bd-mark" cx="418" cy="256" r="22"/><text class="bd-num" x="418" y="256">4</text>
+  <circle class="bd-mark" cx="482" cy="246" r="22"/><text class="bd-num" x="482" y="246">5</text>
+  <circle class="bd-mark" cx="534" cy="248" r="22"/><text class="bd-num" x="534" y="248">6</text>
+  <circle class="bd-mark" cx="522" cy="352" r="22"/><text class="bd-num" x="522" y="352">7</text>
+  <circle class="bd-mark" cx="316" cy="330" r="22"/><text class="bd-num" x="316" y="330">8</text>
+</svg>

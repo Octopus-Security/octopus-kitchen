@@ -1,0 +1,84 @@
+<%- include('partials/head', { title, asset, metaDescription: g.summary }) %>
+<%- include('partials/nav', { user, isReviewer }) %>
+
+  <p class="bd-back"><a href="/butchery">← All animals</a></p>
+  <div class="hero-title">
+    <h1><%= g.name %></h1>
+    <p><%= g.summary %></p>
+  </div>
+
+  <dl class="bd-facts">
+    <% if (g.covers) { %><div><dt>Covers</dt><dd><%= g.covers %></dd></div><% } %>
+    <div><dt>Time</dt><dd><%= g.time %></dd></div>
+    <div><dt>Yield</dt><dd><%= g.yield %></dd></div>
+  </dl>
+
+  <nav class="bd-toc" aria-label="On this page">
+    <a href="#tools">Tools</a><a href="#safety">Safety and law</a><a href="#steps">Step by step</a><a href="#cuts">Cut map</a><a href="#uses">Use every part</a>
+  </nav>
+
+  <section class="bd-section" id="tools">
+    <h2>Tools</h2>
+    <ul class="bd-list bd-cols"><% g.tools.forEach(function (t) { %><li><%= t %></li><% }); %></ul>
+  </section>
+
+  <section class="bd-section" id="safety">
+    <h2>Safety</h2>
+    <ul class="bd-list"><% g.safety.forEach(function (t) { %><li><%= t %></li><% }); %></ul>
+    <h3>Law and rules</h3>
+    <ul class="bd-list"><% g.law.forEach(function (t) { %><li><%= t %></li><% }); %></ul>
+  </section>
+
+  <section class="bd-section" id="steps">
+    <h2>Step by step</h2>
+    <% var shownDressing = false; %>
+    <% g.stages.forEach(function (s, i) { %>
+      <div class="bd-stage">
+        <h3><span class="bd-stage-n"><%= i + 1 %></span><%= s.title %></h3>
+        <% if (s.diagram === 'dressing' && !shownDressing) { shownDressing = true; %>
+          <figure class="bd-figure">
+            <%- g.dressingSvg %>
+            <figcaption>
+              <ol class="bd-legend"><% g.dressingMarks.forEach(function (m) { %><li value="<%= m.n %>"><%= m.text %></li><% }); %></ol>
+            </figcaption>
+          </figure>
+        <% } else if (s.diagram === 'dressing') { %>
+          <p class="muted">See the numbered diagram above.</p>
+        <% } else if (s.diagram === 'cuts') { %>
+          <p class="muted">Follow the region lines on the <a href="#cuts">cut map</a> below.</p>
+        <% } %>
+        <ol class="bd-steps"><% s.steps.forEach(function (t) { %><li><%= t %></li><% }); %></ol>
+      </div>
+    <% }); %>
+  </section>
+
+  <section class="bd-section" id="cuts">
+    <h2>Cut map</h2>
+    <figure class="bd-figure"><%- g.cutsSvg %></figure>
+    <div class="bd-regions">
+      <% g.regions.forEach(function (r) { %>
+        <div class="bd-region">
+          <h3><span class="bd-swatch bd-r<%= r.n %>" aria-hidden="true"><%= r.n %></span><%= r.name %></h3>
+          <ul>
+            <% r.cuts.forEach(function (c) { %>
+              <li><strong><%= c.name %></strong>: <%= c.cook %><% if (c.notes) { %> <span class="muted">(<%= c.notes %>)</span><% } %></li>
+            <% }); %>
+          </ul>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="bd-section" id="uses">
+    <h2>Use every part</h2>
+    <% g.uses.forEach(function (u) { %>
+      <h3><%= u.part %></h3>
+      <ul class="bd-list"><% u.items.forEach(function (t) { %><li><%= t %></li><% }); %></ul>
+    <% }); %>
+    <% if (recipes.length) { %>
+      <h3>Recipes for this animal</h3>
+      <ul class="bd-list"><% recipes.forEach(function (r) { %><li><a href="/recipes/<%= r.id %>"><%= r.title %></a></li><% }); %></ul>
+    <% } %>
+  </section>
+
+<%- include('partials/foot', { hasAffiliate }) %>

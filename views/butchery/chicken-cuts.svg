@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" class="bd" role="img" aria-labelledby="t-chicken-cuts">
+<title id="t-chicken-cuts">Cut map of a hen, side view facing left: neck, breast, wing, back, thigh, drumstick, tail, feet</title>
+<path class="bd-body" d="M 350 370 L 410 372 L 398 420 L 395 448 L 430 474 L 335 474 L 372 448 L 372 420 Z"/>
+<path class="bd-body" d="M 108 152 L 135 135 L 160 125 L 185 135 L 205 170 L 245 198 L 300 192 L 380 192 L 460 205 L 555 215 L 588 140 L 615 112 L 640 148 L 662 120 L 676 180 L 668 240 L 640 290 L 612 305 L 570 345 L 520 370 L 470 380 L 440 385 L 360 388 L 290 372 L 235 335 L 200 285 L 190 235 L 180 205 L 145 168 L 125 165 Z"/>
+<path class="bd-r1" d="M 145 168 L 185 135 L 205 170 L 245 198 L 190 235 L 180 205 Z"/>
+<path class="bd-r2" d="M 190 235 L 245 198 L 252 250 L 285 292 L 350 305 L 420 285 L 440 385 L 360 388 L 290 372 L 235 335 L 200 285 Z"/>
+<path class="bd-r3" d="M 245 198 L 300 192 L 380 192 L 425 220 L 420 285 L 350 305 L 285 292 L 252 250 Z"/>
+<path class="bd-r4" d="M 380 192 L 460 205 L 555 215 L 600 262 L 540 290 L 470 290 L 420 285 L 425 220 Z"/>
+<path class="bd-r5" d="M 420 285 L 470 290 L 540 290 L 600 262 L 640 290 L 612 305 L 570 345 L 520 370 L 470 380 L 440 385 Z"/>
+<path class="bd-r6" d="M 440 385 L 470 380 L 520 370 L 522 400 L 503 425 L 462 425 L 448 402 Z"/>
+<path class="bd-r7" d="M 555 215 L 588 140 L 615 112 L 640 148 L 662 120 L 676 180 L 668 240 L 640 290 L 600 262 Z"/>
+<path class="bd-r8" d="M 462 425 L 503 425 L 515 442 L 562 474 L 405 474 L 452 442 Z"/>
+<path class="bd-detail" d="M 140 130 L 142 100 L 152 115 L 160 92 L 170 112 L 180 98 L 183 132"/>
+<path class="bd-detail" d="M 125 165 C 116 194 142 200 150 172"/>
+<circle class="bd-detail" cx="145" cy="148" r="4"/>
+<path class="bd-detail" d="M 108 152 L 128 155"/>
+<path class="bd-detail" d="M 425 470 L 458 452"/>
+<path class="bd-detail" d="M 545 470 L 508 452"/>
+<circle class="bd-mark" cx="195" cy="188" r="22"/><text class="bd-num" x="195" y="188">1</text>
+<circle class="bd-mark" cx="320" cy="350" r="22"/><text class="bd-num" x="320" y="350">2</text>
+<circle class="bd-mark" cx="340" cy="245" r="22"/><text class="bd-num" x="340" y="245">3</text>
+<circle class="bd-mark" cx="490" cy="245" r="22"/><text class="bd-num" x="490" y="245">4</text>
+<circle class="bd-mark" cx="510" cy="332" r="22"/><text class="bd-num" x="510" y="332">5</text>
+<circle class="bd-mark" cx="485" cy="402" r="22"/><text class="bd-num" x="485" y="402">6</text>
+<circle class="bd-mark" cx="630" cy="215" r="22"/><text class="bd-num" x="630" y="215">7</text>
+<circle class="bd-mark" cx="483" cy="450" r="22"/><text class="bd-num" x="483" y="450">8</text>
+</svg>
