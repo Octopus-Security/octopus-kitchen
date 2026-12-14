@@ -6,13 +6,19 @@
     <p>Batch-cook, high-protein, made to keep — with the safe cooking temps built in.</p>
   </div>
 
+  <form class="recipe-search" method="get" role="search">
+    <input type="search" name="q" value="<%= q || '' %>" placeholder="Search recipes or ingredients: beef noodles, sour cream…" aria-label="Search recipes" autocomplete="off">
+    <button type="submit" class="mini">Search</button>
+  </form>
+  <p class="muted small" id="search-count" aria-live="polite"><% if (q) { %><%= recipes.length %> of <%= total %> recipes match<% } %></p>
+
   <% if (!recipes.length) { %>
-    <p class="muted">No recipes yet.</p>
+    <p class="muted" id="no-results"><%= q ? 'No recipes match that.' : 'No recipes yet.' %></p>
   <% } %>
 
   <div class="cards">
     <% recipes.forEach(function (r) { %>
-      <a class="card" href="/recipes/<%= r.id %>">
+      <a class="card" href="/recipes/<%= r.id %>" data-search="<%= r.searchText %>">
         <h2><%= r.title %></h2>
         <% if (r.summary) { %><p><%= r.summary %></p><% } %>
         <div class="card-meta">
@@ -23,4 +29,5 @@
     <% }); %>
   </div>
 
+  <script src="<%= asset('/recipe-search.js') %>" defer></script>
 <%- include('partials/foot', { hasAffiliate }) %>

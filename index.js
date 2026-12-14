@@ -19,6 +19,7 @@ const {
 } = require('./ownership');
 
 const { createPantryRouter } = require('./lib/pantry-routes');
+const { searchRecipes, searchText } = require('./lib/recipe-search');
 
 const app = express();
 // Security headers + no-store for signed-in answers + message-free error logs (HIPAA map, 2026-11-12 sweep).
@@ -147,21 +148,27 @@ function recipeCard(r) {
     id: r.id, title: r.title, servings: r.servings, tags: r.tags,
     summary: r.summary, heroImage: r.heroImage, visibility: r.visibility,
     reviewStatus: r.reviewStatus || null, reviewNote: r.reviewNote || '',
+    searchText: searchText(r),
   };
+}
+
+function renderList(req, res, rows) {
+  const q = typeof req.query.q === 'string' ? req.query.q.slice(0, 100) : '';
+  res.render('index', { title: 'Recipes', q, total: rows.length, recipes: searchRecipes(rows, q).map(recipeCard) });
 }
 
 // ── Public storefront + shared pages ────────────────────────────────────────────
 app.get('/', async (req, res) => {
   if (isPublicHost(req)) {
     const recipes = await Recipe.findAll({ where: publicWhere(), order: [['title', 'ASC']] });
-    return res.render('index', { title: 'Recipes', recipes: recipes.map(recipeCard) });
+    return renderList(req, res, recipes);
   }
   return res.render('tools', { title: 'Kitchen' });
 });
 
 app.get('/recipes', async (req, res) => {
   const recipes = await Recipe.findAll({ where: visibleWhere(req), order: [['title', 'ASC']] });
-  res.render('index', { title: 'Recipes', recipes: recipes.map(recipeCard) });
+  renderList(req, res, recipes);
 });
 
 app.get('/recipes/new', requireLogin, (req, res) => {
