@@ -13,6 +13,11 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
 .muted { color: var(--muted); }
+/* Kit layout rules 5 and 7 (octopus-kit docs/layout.md): a long token in inline code
+   wraps instead of pushing the page wider; media never wider than its box. */
+code, kbd { overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+img, video, svg, canvas, iframe { max-width: 100%; }
+img, video { height: auto; }
 
 .site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; flex-wrap: wrap; gap: 8px; }
