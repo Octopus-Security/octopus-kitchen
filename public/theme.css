@@ -289,3 +289,10 @@ button.big:disabled { opacity: 0.35; cursor: default; }
 @keyframes ring { from { transform: scale(1); } to { transform: scale(1.03); } }
 .cook-wake { text-align: center; }
 @media (min-width: 900px) { .step-text { font-size: 1.45rem; } }
+.step-card .step-text { font-size: 1.75rem; line-height: 1.4; font-weight: 500; margin: 10px 0 16px; }
+.step-aside { color: var(--muted); font-size: 0.95rem; }
+.step-warn { background: #2a1010; border: 1px solid #7a2a2a; border-left: 4px solid #ff5b5b; border-radius: 8px; padding: 10px 12px; font-weight: 600; font-size: 1.1rem; }
+.step-check { background: #1c140f; border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; }
+.step-timers button.big { width: 100%; }
+.checklist.safety .n { font-size: 1.1rem; }
+@media (min-width: 900px) { .step-card .step-text { font-size: 2rem; } }

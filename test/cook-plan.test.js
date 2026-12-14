@@ -54,3 +54,20 @@ test('every starter recipe gets a plan, most ingredients placed', () => {
   }
   assert.ok(placed / total > 0.8, `placed ${placed} of ${total}`);
 });
+
+test('one action per screen; asides and warnings ride under the action', () => {
+  const { splitActions } = require('../lib/cook-plan');
+  const a = splitActions('Brown the beef. Spoon off the fat. (It runs high.) Stir in cream. Do not boil after this.');
+  assert.deepEqual(a.map((x) => x.text), ['Brown the beef.', 'Spoon off the fat.', 'Stir in cream.']);
+  assert.deepEqual(a[1].notes, [{ text: '(It runs high.)', warn: false }]);
+  assert.deepEqual(a[2].notes, [{ text: 'Do not boil after this.', warn: true }]);
+});
+
+test('relative times are not timers', () => {
+  assert.deepEqual(timersIn('boil 2 minutes less than the package says'), []);
+});
+
+test('an action that never names its ingredient takes it from the step heading', () => {
+  const { ing, p } = plan('Beef stroganoff with pasta');
+  assert.match(ing[p.steps[0].actions[0].uses[0]].name, /pasta/);
+});

@@ -5,7 +5,7 @@
   // Step text split so temperatures can be bolded without unescaped HTML.
   function parts(t) { return String(t).split(/(\d+\s*°F(?:\s*\(\d+\s*°C\))?)/); }
 %>
-<main class="wrap cook" id="cook" data-recipe="<%= recipe.id %>" data-servings="<%= recipe.servings || '' %>" data-steps="<%= plan.steps.length %>">
+<main class="wrap cook" id="cook" data-recipe="<%= recipe.id %>" data-servings="<%= recipe.servings || '' %>" data-steps="<%= plan.steps.reduce(function (n, s) { return n + s.actions.length; }, 0) %>">
   <header class="cook-head">
     <a class="cook-back" href="/recipes/<%= recipe.id %>">← Recipe</a>
     <h1><%= recipe.title %></h1>
@@ -87,16 +87,33 @@
   </section>
 
   <section class="cook-panel" data-panel="cook" hidden>
-    <% plan.steps.forEach(function (st, s) { var g = plan.prep.find(function (p) { return p.step === st.n; }); %>
+    <%
+      // One screen per action. data-steps on <main> counts these, not the recipe's steps.
+      var screens = [];
+      plan.steps.forEach(function (st) { st.actions.forEach(function (a, k) { screens.push({ st: st, a: a, k: k }); }); });
+    %>
+    <% screens.forEach(function (sc, s) { var st = sc.st, a = sc.a; var g = plan.prep.find(function (p) { return p.step === st.n; }); %>
       <article class="step-card" data-step="<%= s %>" hidden>
-        <p class="step-count">Step <%= st.n %> of <%= plan.steps.length %></p>
-        <h2><%= st.title %></h2>
-        <p class="step-text"><% parts(st.text).forEach(function (p, k) { %><% if (k % 2) { %><strong class="temp"><%= p %></strong><% } else { %><%= p %><% } %><% }); %></p>
-        <% if (st.uses.length) { %>
+        <p class="step-count">Step <%= st.n %> of <%= plan.steps.length %> · <%= st.title %><% if (st.actions.length > 1) { %> · <%= sc.k + 1 %>/<%= st.actions.length %><% } %></p>
+        <p class="step-text"><% parts(a.text).forEach(function (p, k) { %><% if (k % 2) { %><strong class="temp"><%= p %></strong><% } else { %><%= p %><% } %><% }); %></p>
+        <% a.notes.forEach(function (n) { %>
+          <p class="<%= n.warn ? 'step-warn' : 'step-aside' %>"><%= n.warn ? '⚠️ ' : '' %><% parts(n.text).forEach(function (p, k) { %><% if (k % 2) { %><strong class="temp"><%= p %></strong><% } else { %><%= p %><% } %><% }); %></p>
+        <% }); %>
+        <% if (/\d+\s*°F/.test(a.text)) { %>
+          <p class="step-check">🌡️ Check with the thermometer in the thickest part. Not there yet? Keep going and check again in 2 minutes.</p>
+        <% } %>
+        <% if (a.timers.length) { %>
+          <div class="step-timers">
+            <% a.timers.forEach(function (t) { %>
+              <button type="button" class="big" data-timer="<%= t.seconds %>" data-timer-max="<%= t.maxSeconds %>" data-label="<%= st.title %>">⏱ Start <%= t.label %> timer</button>
+            <% }); %>
+          </div>
+        <% } %>
+        <% if (a.uses.length) { %>
           <div class="step-uses">
             <h3>You need<% if (g) { %> <span class="bowl-tag"><%= g.bowl %></span><% } %></h3>
             <ul class="checklist">
-              <% st.uses.forEach(function (idx) { var i = ingredients[idx]; %>
+              <% a.uses.forEach(function (idx) { var i = ingredients[idx]; %>
                 <li><label><input type="checkbox" data-check="add:<%= st.n %>:<%= idx %>">
                   <span class="q" data-qty="<%= i.quantity %>" data-unit="<%= i.unit %>"><%= qty(i) %></span>
                   <span class="n"><%= i.name %></span></label></li>
@@ -104,24 +121,25 @@
             </ul>
           </div>
         <% } %>
-        <% if (st.timers.length) { %>
-          <div class="step-timers">
-            <% st.timers.forEach(function (t) { %>
-              <button type="button" class="mini" data-timer="<%= t.seconds %>" data-timer-max="<%= t.maxSeconds %>" data-label="Step <%= st.n %>: <%= st.title %>">⏱ <%= t.label %></button>
-            <% }); %>
-          </div>
-        <% } %>
       </article>
     <% }); %>
-    <article class="step-card" data-step="<%= plan.steps.length %>" hidden>
+    <article class="step-card" data-step="<%= screens.length %>" hidden>
       <p class="step-count">Done cooking</p>
-      <h2>Finish and store</h2>
+      <h2>Make it safe first</h2>
+      <ul class="checklist safety">
+        <li><label><input type="checkbox" data-check="safe:stove"><span class="n"><strong>Every stove burner is OFF.</strong> Look at the knobs.</span></label></li>
+        <% if (plan.preheat || /(?<!dutch )\boven\b/i.test(plan.steps.map(function (s) { return s.text; }).join(' '))) { %>
+          <li><label><input type="checkbox" data-check="safe:oven"><span class="n"><strong>The oven is OFF.</strong></span></label></li>
+        <% } %>
+        <li><label><input type="checkbox" data-check="safe:eat"><span class="n">Eat some now, with a glass of water.</span></label></li>
+        <li><label><input type="checkbox" data-check="safe:fridge"><span class="n">The rest goes in the fridge within 2 hours. Set a timer if you need one.</span></label></li>
+      </ul>
       <% if (plan.notesAfter.length) { %>
+        <h2>Store it</h2>
         <ul class="finish-notes"><% plan.notesAfter.forEach(function (n) { %><li><%= n %></li><% }); %></ul>
-      <% } else { %>
-        <p>Let it cool, then refrigerate within 2 hours of cooking.</p>
       <% } %>
-      <button type="button" class="mini" id="cook-reset">Clear ticks and start over</button>
+      <button type="button" class="big" data-timer="7200" data-timer-max="7200" data-label="Fridge it">⏱ 2-hour fridge timer</button>
+      <p><button type="button" class="mini" id="cook-reset">Clear ticks and start over</button></p>
     </article>
     <div class="step-nav">
       <button type="button" class="big ghost" id="step-prev">← Back</button>
