@@ -8,6 +8,7 @@
       <% if (recipe.keepsForDays) { %><span>keeps <%= recipe.keepsForDays %> days</span><% } %>
       <% if (recipe.prepMinutes) { %><span>prep <%= recipe.prepMinutes %>m</span><% } %>
       <% if (recipe.cookMinutes) { %><span>cook <%= recipe.cookMinutes %>m</span><% } %>
+      <a class="cook-link" id="cook-link" href="/recipes/<%= recipe.id %>/cook">👩‍🍳 Cooking mode</a>
       <button type="button" class="mini" id="copy-recipe">Copy all</button>
       <a class="mini-link" href="/recipes/<%= recipe.id %>.txt" download>Download .txt</a>
       <% if (canEdit) { %>

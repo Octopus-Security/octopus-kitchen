@@ -59,6 +59,7 @@
 
   const api = { parseAmount: parseAmount, parseQuantity: parseQuantity, formatAmount: formatAmount, formatQuantity: formatQuantity };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+  root.RecipeScale = api; // cook-mode.js uses the same arithmetic
 
   const box = document.getElementById('recipe-scale');
   if (!box) return;
@@ -97,6 +98,8 @@
       el.classList.toggle('scaled', !!el._nums && Math.abs(factor - 1) > 1e-9);
     });
     out.textContent = servingsLabel(servings);
+    const cook = document.getElementById('cook-link');
+    if (cook) cook.href = cook.pathname + (Math.abs(factor - 1) > 1e-9 ? '?servings=' + Math.round(servings * 100) / 100 : '');
     if (note) note.hidden = Math.abs(factor - 1) < 1e-9;
   }
 

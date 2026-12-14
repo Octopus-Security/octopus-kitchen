@@ -20,6 +20,7 @@ const {
 
 const { createPantryRouter } = require('./lib/pantry-routes');
 const { searchRecipes, searchText } = require('./lib/recipe-search');
+const { cookPlan } = require('./lib/cook-plan');
 
 const app = express();
 // Security headers + no-store for signed-in answers + message-free error logs (HIPAA map, 2026-11-12 sweep).
@@ -207,6 +208,15 @@ app.get('/recipes/:id(\\d+)', async (req, res, next) => {
     canEdit: canEdit(req, r),
     recipeText: recipeToText(r),
   });
+});
+
+// Cooking mode: shopping list, prep (what to measure into which bowl) and one
+// step at a time. Same visibility gate as the recipe page.
+app.get('/recipes/:id(\\d+)/cook', async (req, res, next) => {
+  const r = await Recipe.findByPk(req.params.id);
+  if (!r || !canView(req, r)) return next(); // → 404, never 403
+  const ingredients = parseIngredients(r);
+  res.render('cook', { title: 'Cooking: ' + r.title, recipe: r, ingredients, plan: cookPlan(r.instructions, ingredients) });
 });
 
 app.get('/temps', (req, res) => {

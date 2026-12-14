@@ -1,0 +1,156 @@
+<%- include('partials/head', { title, asset, metaDescription: 'Cooking mode: shopping list, prep and one step at a time for ' + recipe.title + '.' }) %>
+<%
+  // An ingredient line with a scalable quantity (public/cook-mode.js rescales .q).
+  function qty(i) { return [i.quantity, i.unit].filter(Boolean).join(' '); }
+  // Step text split so temperatures can be bolded without unescaped HTML.
+  function parts(t) { return String(t).split(/(\d+\s*°F(?:\s*\(\d+\s*°C\))?)/); }
+%>
+<main class="wrap cook" id="cook" data-recipe="<%= recipe.id %>" data-servings="<%= recipe.servings || '' %>" data-steps="<%= plan.steps.reduce(function (n, s) { return n + s.actions.length; }, 0) %>">
+  <header class="cook-head">
+    <a class="cook-back" href="/recipes/<%= recipe.id %>">← Recipe</a>
+    <h1><%= recipe.title %></h1>
+    <% if (recipe.servings) { %>
+      <div class="cook-servings" aria-label="Servings">
+        <button type="button" class="mini" data-serv="-1" aria-label="Fewer servings">−</button>
+        <span><output id="cook-serv"><%= recipe.servings %></output> servings</span>
+        <button type="button" class="mini" data-serv="1" aria-label="More servings">+</button>
+      </div>
+    <% } %>
+  </header>
+
+  <nav class="cook-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="shop">1 · Shop</button>
+    <button type="button" role="tab" data-tab="prep">2 · Prep</button>
+    <button type="button" role="tab" data-tab="cook">3 · Cook</button>
+  </nav>
+  <div class="timer-tray" id="timer-tray" aria-live="assertive"></div>
+
+  <section class="cook-panel" data-panel="shop" hidden>
+    <p class="muted">Tick what you already have or have bought. Ticks stay on this device.</p>
+    <ul class="checklist">
+      <% ingredients.forEach(function (i, idx) { %>
+        <li><label><input type="checkbox" data-check="shop:<%= idx %>">
+          <span class="q" data-qty="<%= i.quantity %>" data-unit="<%= i.unit %>"><%= qty(i) %></span>
+          <span class="n"><%= i.name %></span></label></li>
+      <% }); %>
+    </ul>
+    <div class="cook-actions">
+      <button type="button" class="mini" id="copy-shop">Copy what's still needed</button>
+      <button type="button" class="big" data-go="prep">Next: prep →</button>
+    </div>
+  </section>
+
+  <section class="cook-panel" data-panel="prep" hidden>
+    <p class="muted">Do all of this before you turn on the stove. Everything measured and chopped means nothing burns while you hunt for the paprika.</p>
+    <% plan.notesBefore.forEach(function (n) { %><p class="cook-note"><%= n %></p><% }); %>
+
+    <h2>Get out</h2>
+    <ul class="checklist">
+      <% if (plan.preheat) { %>
+        <li><label><input type="checkbox" data-check="preheat"><span class="n"><strong>Preheat the oven to <%= plan.preheat %>°F</strong></span></label></li>
+      <% } %>
+      <% plan.equipment.forEach(function (e) { %>
+        <li><label><input type="checkbox" data-check="eq:<%= e %>"><span class="n"><%= e %></span></label></li>
+      <% }); %>
+      <% if (plan.prep.length) { %>
+        <li><label><input type="checkbox" data-check="bowls"><span class="n"><%= plan.prep.length %> small bowls or plates, labelled <%= plan.prep[0].bowl %>–<%= plan.prep[plan.prep.length - 1].bowl %> (masking tape works)</span></label></li>
+      <% } %>
+    </ul>
+
+    <h2>Measure and chop</h2>
+    <p class="muted small">Grouped by the step that first uses them, in the order that step adds them. Read from the recipe text, so check it makes sense.</p>
+    <% plan.prep.forEach(function (g) { %>
+      <div class="bowl">
+        <h3><span class="bowl-tag"><%= g.bowl %></span> for step <%= g.step %>: <%= g.title %></h3>
+        <ul class="checklist">
+          <% g.items.forEach(function (it) { var i = ingredients[it.idx]; %>
+            <li><label><input type="checkbox" data-check="prep:<%= it.idx %>">
+              <span class="q" data-qty="<%= i.quantity %>" data-unit="<%= i.unit %>"><%= qty(i) %></span>
+              <span class="n"><%= i.name %><% if (it.action) { %> <em class="act"><%= it.action %></em><% } %></span></label></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% }); %>
+    <% if (plan.unplaced.length) { %>
+      <div class="bowl">
+        <h3>Also have ready</h3>
+        <ul class="checklist">
+          <% plan.unplaced.forEach(function (idx) { var i = ingredients[idx]; %>
+            <li><label><input type="checkbox" data-check="prep:<%= idx %>">
+              <span class="q" data-qty="<%= i.quantity %>" data-unit="<%= i.unit %>"><%= qty(i) %></span>
+              <span class="n"><%= i.name %></span></label></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+    <div class="cook-actions"><button type="button" class="big" data-go="cook">Start cooking →</button></div>
+  </section>
+
+  <section class="cook-panel" data-panel="cook" hidden>
+    <%
+      // One screen per action. data-steps on <main> counts these, not the recipe's steps.
+      var screens = [];
+      plan.steps.forEach(function (st) { st.actions.forEach(function (a, k) { screens.push({ st: st, a: a, k: k }); }); });
+    %>
+    <% screens.forEach(function (sc, s) { var st = sc.st, a = sc.a; var g = plan.prep.find(function (p) { return p.step === st.n; }); %>
+      <article class="step-card" data-step="<%= s %>" hidden>
+        <p class="step-count">Step <%= st.n %> of <%= plan.steps.length %> · <%= st.title %><% if (st.actions.length > 1) { %> · <%= sc.k + 1 %>/<%= st.actions.length %><% } %></p>
+        <p class="step-text"><% parts(a.text).forEach(function (p, k) { %><% if (k % 2) { %><strong class="temp"><%= p %></strong><% } else { %><%= p %><% } %><% }); %></p>
+        <% a.notes.forEach(function (n) { %>
+          <p class="<%= n.warn ? 'step-warn' : 'step-aside' %>"><%= n.warn ? '⚠️ ' : '' %><% parts(n.text).forEach(function (p, k) { %><% if (k % 2) { %><strong class="temp"><%= p %></strong><% } else { %><%= p %><% } %><% }); %></p>
+        <% }); %>
+        <% if (/\d+\s*°F/.test(a.text)) { %>
+          <p class="step-check">🌡️ Check with the thermometer in the thickest part. Not there yet? Keep going and check again in 2 minutes.</p>
+        <% } %>
+        <% if (a.timers.length) { %>
+          <div class="step-timers">
+            <% a.timers.forEach(function (t) { %>
+              <button type="button" class="big" data-timer="<%= t.seconds %>" data-timer-max="<%= t.maxSeconds %>" data-label="<%= st.title %>">⏱ Start <%= t.label %> timer</button>
+            <% }); %>
+          </div>
+        <% } %>
+        <% if (a.uses.length) { %>
+          <div class="step-uses">
+            <h3>You need<% if (g) { %> <span class="bowl-tag"><%= g.bowl %></span><% } %></h3>
+            <ul class="checklist">
+              <% a.uses.forEach(function (idx) { var i = ingredients[idx]; %>
+                <li><label><input type="checkbox" data-check="add:<%= st.n %>:<%= idx %>">
+                  <span class="q" data-qty="<%= i.quantity %>" data-unit="<%= i.unit %>"><%= qty(i) %></span>
+                  <span class="n"><%= i.name %></span></label></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } %>
+      </article>
+    <% }); %>
+    <article class="step-card" data-step="<%= screens.length %>" hidden>
+      <p class="step-count">Done cooking</p>
+      <h2>Make it safe first</h2>
+      <ul class="checklist safety">
+        <li><label><input type="checkbox" data-check="safe:stove"><span class="n"><strong>Every stove burner is OFF.</strong> Look at the knobs.</span></label></li>
+        <% if (plan.preheat || /(?<!dutch )\boven\b/i.test(plan.steps.map(function (s) { return s.text; }).join(' '))) { %>
+          <li><label><input type="checkbox" data-check="safe:oven"><span class="n"><strong>The oven is OFF.</strong></span></label></li>
+        <% } %>
+        <li><label><input type="checkbox" data-check="safe:eat"><span class="n">Eat some now, with a glass of water.</span></label></li>
+        <li><label><input type="checkbox" data-check="safe:fridge"><span class="n">The rest goes in the fridge within 2 hours. Set a timer if you need one.</span></label></li>
+      </ul>
+      <% if (plan.notesAfter.length) { %>
+        <h2>Store it</h2>
+        <ul class="finish-notes"><% plan.notesAfter.forEach(function (n) { %><li><%= n %></li><% }); %></ul>
+      <% } %>
+      <button type="button" class="big" data-timer="7200" data-timer-max="7200" data-label="Fridge it">⏱ 2-hour fridge timer</button>
+      <p><button type="button" class="mini" id="cook-reset">Clear ticks and start over</button></p>
+    </article>
+    <div class="step-nav">
+      <button type="button" class="big ghost" id="step-prev">← Back</button>
+      <span id="step-pos"></span>
+      <button type="button" class="big" id="step-next">Next →</button>
+    </div>
+  </section>
+
+  <p class="muted small cook-wake" id="cook-wake" hidden>Screen stays on while this page is open.</p>
+</main>
+<script src="<%= asset('/recipe-scale.js') %>" defer></script>
+<script src="<%= asset('/cook-mode.js') %>" defer></script>
+</body>
+</html>
