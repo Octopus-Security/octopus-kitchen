@@ -203,3 +203,15 @@ svg.bd { width: 100%; height: auto; display: block; background: var(--surface); 
 .bd-swatch.bd-r4 { background: #3f6b45; } .bd-swatch.bd-r5 { background: #2f6066; } .bd-swatch.bd-r6 { background: #3a4f7a; }
 .bd-swatch.bd-r7 { background: #5a4278; } .bd-swatch.bd-r8 { background: #7a3f62; } .bd-swatch.bd-r9 { background: #80503f; }
 .bd-swatch.bd-r10 { background: #4d5a3a; } .bd-swatch.bd-r11 { background: #3c5c5a; } .bd-swatch.bd-r12 { background: #6a5a48; }
+
+/* Servings slider (recipe-scale.js) */
+.scale { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 0 0 12px; }
+.scale[hidden], .scale [hidden] { display: none; }
+.scale-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 4px 0; color: var(--muted); }
+.scale-row output { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2.5ch; display: inline-block; }
+.scale input[type=range] { flex: 1; min-width: 160px; min-height: 44px; accent-color: var(--accent); }
+.scale input.scale-have, .scale select { background: var(--bg); border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: 10px; font-size: 16px; min-height: 44px; }
+.scale input.scale-have { width: 5em; }
+.scale select { max-width: 100%; flex: 1; min-width: 0; }
+.ingredients .qty.scaled { color: var(--accent); }

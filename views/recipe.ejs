@@ -40,10 +40,27 @@
     <% } %>
 
     <h2>Ingredients</h2>
+    <% if (recipe.servings) { %>
+      <div class="scale" id="recipe-scale" data-servings="<%= recipe.servings %>" hidden>
+        <div class="scale-row">
+          <span>Servings <output><%= recipe.servings %></output></span>
+          <input type="range" min="1" max="<%= Math.max(24, recipe.servings * 4) %>" step="1" value="<%= recipe.servings %>" aria-label="Servings">
+          <button type="button" class="mini" data-scale-reset>Reset</button>
+        </div>
+        <div class="scale-row" data-scale-have>
+          <span>Or scale to what I have:</span>
+          <input type="text" inputmode="decimal" placeholder="4" aria-label="Amount I have" size="5" class="scale-have">
+          <span data-have-unit></span>
+          <span>of</span>
+          <select aria-label="Ingredient"></select>
+        </div>
+        <p class="muted small" data-scale-note hidden>Ingredient amounts are scaled. Times, pan size and container counts in the method are still for the original batch.</p>
+      </div>
+    <% } %>
     <ul class="ingredients">
       <% ingredients.forEach(function (i) { %>
         <li>
-          <span class="qty"><%= [i.quantity, i.unit].filter(Boolean).join(' ') %></span>
+          <span class="qty" data-qty="<%= i.quantity %>" data-unit="<%= i.unit %>"><%= [i.quantity, i.unit].filter(Boolean).join(' ') %></span>
           <span class="name"><%= i.name %></span>
           <% if (hasAffiliate && i.name) { %>
             <a class="shop" href="<%= amazonSearch(i.name) %>" target="_blank" rel="sponsored nofollow noopener">shop</a>
@@ -73,6 +90,7 @@
     <textarea id="recipe-text" hidden readonly><%= recipeText %></textarea>
   </article>
   <script src="<%= asset('/recipe-export.js') %>" defer></script>
+  <script src="<%= asset('/recipe-scale.js') %>" defer></script>
 
   <script type="application/ld+json">
   <%- JSON.stringify({
