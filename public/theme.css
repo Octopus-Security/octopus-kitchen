@@ -273,6 +273,7 @@ button.big:disabled { opacity: 0.35; cursor: default; }
 .step-count { color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; margin: 6px 0 0; }
 .step-card h2 { font-size: 1.6rem; margin: 4px 0 12px; }
 .step-text { font-size: 1.3rem; line-height: 1.55; margin: 0 0 16px; }
+/* layout-ok: nowrap — short temperature chips such as "165°F (74°C)" stay one token */
 .step-text .temp { color: var(--accent); white-space: nowrap; }
 .step-uses { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px 14px 6px; }
 .step-uses h3 { margin: 12px 0 2px; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
