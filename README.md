@@ -12,6 +12,120 @@ elsewhere in the estate (the game-server app works the same way): login is
 **optional**, and every recipe carries a visibility (`public` / `private`) so
 the owner decides what the world sees.
 
+## Using it
+
+1. **Find a recipe**
+   1. Open the Kitchen app from the hub.
+   2. Press **Recipes** at the top of the page.
+   3. Type a dish or an ingredient in the **Search recipes or ingredients** box.
+   4. Press the recipe you want.
+   5. You should now see its **Ingredients** and **Method**.
+
+2. **Change how many servings a recipe makes**
+   1. Open the recipe.
+   2. Drag the **Servings** slider until the number is what you want.
+   3. Check that the ingredient amounts have changed.
+   4. Do not trust the times or pan sizes in the method: they are still for the original batch.
+   5. Press **Reset** to go back to the original amounts.
+
+3. **Make your shopping list**
+   1. Open the recipe you are going to cook.
+   2. Press **Cooking mode**.
+   3. Press the **1 · Shop** tab.
+   4. Tick each ingredient you already have.
+   5. Press **Copy what's still needed**.
+   6. Check that the button says **Copied**.
+   7. Paste the list into your notes or a message to yourself.
+
+4. **Get ready before you cook**
+   1. Open the recipe you are going to cook.
+   2. Press **Cooking mode**.
+   3. Press the **2 · Prep** tab.
+   4. Do not turn on the stove yet.
+   5. Under **Get out**, fetch each thing on the list and tick it.
+   6. If the list says to preheat the oven, turn the oven on to the temperature shown.
+   7. Under **Measure and chop**, prepare each ingredient and tick it.
+   8. Press **Start cooking**.
+
+5. **Cook, one step at a time**
+   1. Open the recipe you are going to cook.
+   2. Press **Cooking mode**.
+   3. Press the **3 · Cook** tab.
+   4. Do the one thing written on the screen.
+   5. If there is a button that starts a timer, press it.
+   6. When a step shows a temperature, push an instant-read thermometer into the thickest part of the food.
+   7. Check that the food reached the temperature on the screen, for example 165°F for chicken or 160°F for ground meat.
+   8. If it has not, keep cooking and check again in 2 minutes.
+   9. Press **Next** to see the following step.
+   10. Press **Finish** on the last step.
+   11. Turn every stove burner OFF, then tick that line.
+   12. If you used the oven, turn it OFF and tick that line.
+   13. Put the leftovers in the fridge within 2 hours.
+
+6. **Check a safe cooking temperature**
+   1. Press **Safe temps** at the top of the page.
+   2. Find your food in the list.
+   3. Push an instant-read thermometer into the thickest part, away from bone.
+   4. Check that it reads at least the number shown.
+   5. If the **Rest** column shows a time, leave the food to rest that long before cutting.
+
+7. **Run kitchen timers**
+   1. Press **Timers** at the top of the page.
+   2. Type a name for the timer, such as Rice.
+   3. Type the minutes in the **min** box.
+   4. Press **Add timer**.
+   5. Check that the timer starts counting down.
+   6. Keep this page open: these timers are lost if you close or reload it.
+   7. When the timer says **Done**, check your food, then press **Remove**.
+
+8. **Add your own recipe**
+   1. Press **Add a recipe** at the top of the page.
+   2. Type the dish name in the **Name** box.
+   3. Set the number in the **Servings** box.
+   4. Type the **Ingredients**, one on each line, such as 2 cups rice.
+   5. Type the **Method**, one numbered step on each line.
+   6. Leave **Ask to publish this** unticked to keep it to yourself.
+   7. Press **Save recipe**.
+   8. Check that the new recipe page opens.
+
+9. **Ask for your recipe to be public, or make it private again**
+   1. Press **My recipes** at the top of the page.
+   2. Press **Ask to publish** next to the recipe.
+   3. Check that it now says **waiting for review**.
+   4. To hide a recipe that is already public, press **Make private** next to it.
+
+10. **Add food to your pantry**
+    1. Press **Pantry** at the top of the page.
+    2. Press **Add food**.
+    3. Type the food in the **Name** box.
+    4. Choose the **Kind of food**.
+    5. If you have opened it, set the **Opened** date.
+    6. If the pack has a best-by date, set **Printed best-by**.
+    7. Press **Save** at the bottom.
+    8. Check that the food appears with its estimated date.
+    9. Treat the date as a guess: if the food looks or smells wrong, throw it out.
+
+11. **Use up or throw out pantry food**
+    1. Press **Pantry** at the top of the page.
+    2. Look at **Use soon or check** first.
+    3. When you open something, press **Opened today** on it.
+    4. When you use it all, press **Finished**.
+    5. If it went bad, press **Spoiled today** so the next estimate is shorter.
+    6. If you pressed the wrong button, open **Finished and spoiled** and press **Put back**.
+
+12. **Record a meal prep or a shake**
+    1. Add each ingredient to the pantry first.
+    2. Press **Pantry** at the top of the page.
+    3. Press **New prep**.
+    4. Type a name in the **Name** box.
+    5. Choose the **Kind**.
+    6. Set the **Made** date.
+    7. Type how many **Portions** the batch makes.
+    8. Under **Ingredient 1**, choose a food from the list.
+    9. Type how many label servings of it went into the whole batch.
+    10. Repeat for each other ingredient, then press **Save prep**.
+    11. Each time you eat one portion, press **One less** on the prep.
+
 ## Architecture
 
 | Concern | Where it lives |
