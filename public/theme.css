@@ -215,6 +215,9 @@ svg.bd { width: 100%; height: auto; display: block; background: var(--surface); 
 .scale-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 4px 0; color: var(--muted); }
 .scale-row output { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2.5ch; display: inline-block; }
 .scale input[type=range] { flex: 1; min-width: 160px; min-height: 44px; accent-color: var(--accent); }
+/* Leaves a path to scroll on (octopus-kit layout rule 19). */
+@media (max-width: 640px), (pointer: coarse) { .scale input[type=range] { flex: 0 1 58%; min-width: 0; }
+  .scale-row:first-child > span { flex: 1 0 100%; } }
 .scale input.scale-have, .scale select { background: var(--bg); border: 1px solid var(--border); color: var(--text);
   border-radius: 8px; padding: 10px; font-size: 16px; min-height: 44px; }
 .scale input.scale-have { width: 5em; }
