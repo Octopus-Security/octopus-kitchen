@@ -42,3 +42,17 @@ test('theme.css has no palette and no colour literals outside the butchery drawi
   }
   assert.deepStrictEqual(bad, []);
 });
+
+test('the kit package is installed and serves its tokens at /kit', async () => {
+  const express = require('express');
+  const app = express();
+  const kit = require('octopus-kit/server').kitAssets();
+  app.use('/kit', kit);
+  const server = await new Promise(r => { const s = app.listen(0, '127.0.0.1', () => r(s)); });
+  try {
+    const r = await fetch(`http://127.0.0.1:${server.address().port}${kit.url('/tokens/tokens.css')}`);
+    assert.strictEqual(r.status, 200);
+    assert.match(await r.text(), /--o-bg/);
+    assert.match(fs.readFileSync(path.join(__dirname, '..', 'index.js'), 'utf8'), /app\.use\('\/kit', kitStatic\)/);
+  } finally { server.close(); }
+});
