@@ -1,8 +1,5 @@
-:root {
-  --bg: #0f0f11; --surface: #17171b; --border: #2a2a31;
-  --text: #ececf1; --muted: #a7a7b3; --dim: #6f6f7d;
-  --accent: #ff8a5b; --accent-ink: #241009;
-}
+/* Colours come from the kit: tokens.css, the Kitchen accent (data-app) and tokens/aliases/kitchen.css,
+   which maps --bg, --surface, --border, --text, --muted, --dim, --accent and --accent-ink. */
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--text);
@@ -20,11 +17,8 @@ img, video, svg, canvas, iframe { max-width: 100%; }
 img, video { height: auto; }
 
 .site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; flex-wrap: wrap; gap: 8px; }
-.brand { font-weight: 700; color: var(--text); display: inline-flex; align-items: center; min-height: 44px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 4px 16px; min-width: 0; }
-.nav-links a { color: var(--muted); font-size: 0.95rem; display: inline-flex; align-items: center; min-height: 44px; }
-.nav-links a:hover { color: var(--accent); }
+/* The bar is the kit's .o-nav (views/partials/nav.ejs), kept to the page width and on the header's surface. */
+.site-header .o-nav { background: none; border: 0; padding: 8px 20px; }
 
 .hero-title { padding: 36px 0 8px; }
 .hero-title h1 { font-size: 2rem; margin: 0 0 6px; }
@@ -40,10 +34,10 @@ img, video { height: auto; }
 
 .pill { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
   border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; color: var(--dim); }
-.pill.public { color: #7bd88f; border-color: #2f5a3a; }
+.pill.public { color: var(--o-success); border-color: color-mix(in srgb, var(--o-success) 25%, var(--o-border)); }
 .pill.private { color: var(--muted); }
-.pill.pending { color: #e6c36a; border-color: #6a5420; }
-.pill.rejected { color: #e07a7a; border-color: #6a3030; }
+.pill.pending { color: var(--o-warn); border-color: color-mix(in srgb, var(--o-warn) 30%, var(--o-border)); }
+.pill.rejected { color: var(--o-danger); border-color: color-mix(in srgb, var(--o-danger) 20%, var(--o-border)); }
 
 .recipe h1 { margin: 28px 0 8px; }
 .recipe-meta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; color: var(--dim); font-size: 0.85rem; margin-bottom: 18px; }
@@ -56,7 +50,7 @@ a.mini-link { border: 1px solid var(--border); color: var(--muted); border-radiu
   font-size: 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 a.mini-link:hover { border-color: var(--accent); color: var(--accent); }
 
-.temp-callout { background: #1c140f; border: 1px solid #4a2e1c; border-left: 3px solid var(--accent);
+.temp-callout { background: color-mix(in srgb, var(--o-warn) 5%, var(--o-surface)); border: 1px solid color-mix(in srgb, var(--o-warn) 5%, var(--o-border)); border-left: 3px solid var(--accent);
   border-radius: 10px; padding: 14px 18px; margin: 20px 0; }
 .temp-callout h2 { font-size: 1.05rem; margin: 0 0 8px; }
 .temp-callout ul { margin: 0; padding-left: 18px; }
@@ -64,7 +58,7 @@ a.mini-link:hover { border-color: var(--accent); color: var(--accent); }
 .temp-callout .note { display: block; color: var(--muted); font-size: 0.85rem; }
 .small-link { display: inline-block; margin-top: 8px; font-size: 0.85rem; }
 
-.tools-box { background: #14171c; border: 1px solid var(--border); border-left: 3px solid #6f8cff;
+.tools-box { background: var(--o-surface); border: 1px solid var(--border); border-left: 3px solid var(--o-info);
   border-radius: 10px; padding: 14px 18px; margin: 24px 0; }
 .tools-box h2 { font-size: 1.05rem; margin: 0 0 8px; }
 .tools-box ul { margin: 0; padding-left: 18px; }
@@ -96,7 +90,7 @@ table.temps .note { color: var(--muted); font-size: 0.88rem; }
 .timers { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 18px 0; }
 .timer { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
 .timer.done { border-color: var(--accent); animation: flash 1s steps(1) infinite; }
-@keyframes flash { 50% { background: #3a1c0e; } }
+@keyframes flash { 50% { background: color-mix(in srgb, var(--o-danger) 10%, var(--o-surface)); } }
 .timer .clock { font-size: 2rem; font-variant-numeric: tabular-nums; margin: 6px 0; }
 .timer .label { color: var(--muted); }
 .timer .controls { margin-top: 8px; display: flex; gap: 6px; justify-content: center; }
@@ -109,7 +103,7 @@ table.temps .note { color: var(--muted); font-size: 0.88rem; }
   background: var(--accent); color: var(--accent-ink); border: 0;
 }
 a.btn { display: inline-flex; align-items: center; text-decoration: none; }
-.form-error { color: #e07a7a; }
+.form-error { color: var(--o-danger); }
 .recipe-form { max-width: 640px; }
 .recipe-form label, .review-reject label { display: flex; flex-direction: column; gap: 6px; margin: 14px 0; }
 .recipe-form input, .recipe-form textarea, .review-reject input {
@@ -132,15 +126,14 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer .disclosure { color: var(--muted); }
 
-@media (max-width: 480px) { .nav-links a { margin-left: 10px; } }
 
 /* Pantry */
 .pantry-bar { display: flex; flex-wrap: wrap; gap: 10px; }
 .pantry-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .pantry-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--border); border-radius: 12px; padding: 12px 16px; min-width: 0; overflow-wrap: anywhere; }
-.pantry-card.soon { border-left-color: #e6c36a; }
-.pantry-card.past { border-left-color: #e07a7a; }
-.pantry-card.ok { border-left-color: #7bd88f; }
+.pantry-card.soon { border-left-color: var(--o-warn); }
+.pantry-card.past { border-left-color: var(--o-danger); }
+.pantry-card.ok { border-left-color: var(--o-success); }
 .pantry-card p { margin: 4px 0; }
 .pantry-name { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 8px; }
 .pantry-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -155,12 +148,13 @@ details > summary { min-height: 44px; display: flex; align-items: center; cursor
 .custom-row input { flex: 1 1 120px; min-width: 0; }
 .prep-row { border: 1px solid var(--border); border-radius: 10px; margin: 10px 0; padding: 8px 12px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .recipe-form button.mini { background: transparent; color: var(--muted); border: 1px solid var(--border); }
-input.scanned { outline: 2px solid #e6c36a; }
+input.scanned { outline: 2px solid var(--o-warn); }
 #scan-file { font-size: 16px; min-height: 44px; max-width: 100%; }
-.recipe-form input[type=date], .recipe-form select { color-scheme: dark; }
 
-/* Butchery diagrams: inline SVGs carry classes only, colours live here. */
-svg.bd { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+/* Butchery diagrams: inline SVGs carry classes only, colours live here. They are drawings, made for a dark
+   ground, so they keep it (and their region colours, which the legend swatches below match) in both themes.
+   The tokenize check leaves .bd- rules alone for that reason. */
+svg.bd { width: 100%; height: auto; display: block; background: #17171b; border: 1px solid var(--border); border-radius: 12px; }
 .bd-body { fill: #2a2a31; stroke: #a7a7b3; stroke-width: 2.5; stroke-linejoin: round; }
 .bd-detail { fill: none; stroke: #a7a7b3; stroke-width: 2; stroke-linecap: round; }
 .bd-r1 { fill: #7a4a3a; } .bd-r2 { fill: #8c5a2e; } .bd-r3 { fill: #6e6a30; }
@@ -289,7 +283,7 @@ button.big:disabled { opacity: 0.35; cursor: default; }
 #step-pos { color: var(--muted); font-variant-numeric: tabular-nums; }
 .timer-tray { position: sticky; top: 66px; z-index: 5; display: flex; flex-direction: column; gap: 6px; padding-top: 8px; background: var(--bg); }
 .timer-tray:empty { display: none; }
-.tray-timer { display: flex; align-items: center; gap: 8px; background: #1c140f; border: 1px solid #4a2e1c; border-radius: 12px; padding: 6px 8px 6px 12px; }
+.tray-timer { display: flex; align-items: center; gap: 8px; background: color-mix(in srgb, var(--o-warn) 5%, var(--o-surface)); border: 1px solid color-mix(in srgb, var(--o-warn) 5%, var(--o-border)); border-radius: 12px; padding: 6px 8px 6px 12px; }
 .tray-timer .tl { flex: 1; color: var(--muted); font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tray-timer .tc { white-space: nowrap; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tray-timer button.mini { padding: 6px 10px; }
@@ -300,8 +294,8 @@ button.big:disabled { opacity: 0.35; cursor: default; }
 @media (min-width: 900px) { .step-text { font-size: 1.45rem; } }
 .step-card .step-text { font-size: 1.75rem; line-height: 1.4; font-weight: 500; margin: 10px 0 16px; }
 .step-aside { color: var(--muted); font-size: 0.95rem; }
-.step-warn { background: #2a1010; border: 1px solid #7a2a2a; border-left: 4px solid #ff5b5b; border-radius: 8px; padding: 10px 12px; font-weight: 600; font-size: 1.1rem; }
-.step-check { background: #1c140f; border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; }
+.step-warn { background: color-mix(in srgb, var(--o-danger) 5%, var(--o-surface)); border: 1px solid color-mix(in srgb, var(--o-danger) 24%, var(--o-border)); border-left: 4px solid var(--o-danger); border-radius: 8px; padding: 10px 12px; font-weight: 600; font-size: 1.1rem; }
+.step-check { background: color-mix(in srgb, var(--o-warn) 5%, var(--o-surface)); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; }
 .step-timers button.big { width: 100%; }
 .checklist.safety .n { font-size: 1.1rem; }
 @media (min-width: 900px) { .step-card .step-text { font-size: 2rem; } }

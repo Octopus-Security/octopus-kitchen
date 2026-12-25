@@ -169,6 +169,9 @@ changes apply additively — the database is never reset.
   matcher, affiliate links, and the plain-text export.
 - `views/*.ejs` with `views/partials/` (head, nav, foot): server-rendered pages. `public/`: `theme.css`,
   `timers.js`, `recipe-export.js`, the on-device label reader (`nutrition-scan.js`, `nutrition-parse.js`, vendored OCR in `vendor/`).
+- The suite look: `partials/head.ejs` links the kit (theme boot, tokens, `data-app="kitchen"` accent, `aliases/kitchen.css`,
+  base, components, layout, served at `/kit` by `kitAssets()` in `index.js`) before `theme.css`, which holds no colours
+  of its own except the butchery drawings (`.bd-`). The nav (`partials/nav.ejs`) is the kit `.o-nav`.
 - `build.js` (build stamp and `asset()` versioned URLs), `appAccess.js` (access gate), `hub.json`.
 - `scripts/migrate-from-shopper.js`: one-off, additive copy of recipes from the older app.
 - `test/*.test.js`: `node:test` suites.

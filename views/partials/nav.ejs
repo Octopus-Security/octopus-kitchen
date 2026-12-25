@@ -1,22 +1,25 @@
+<%# The suite nav bar (octopus-kit .o-nav). The current section carries aria-current, which the kit styles;
+    on a phone the links wrap onto more rows. %>
+<% var here = typeof navPath === 'string' ? navPath : '';
+   var on = function (p) { return (here === p || here.indexOf(p + '/') === 0) ? ' aria-current="page"' : ''; }; %>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">🍳 Octopus Kitchen</a>
-    <nav class="nav-links">
-      <a href="/recipes">Recipes</a>
-      <a href="/temps">Safe temps</a>
-      <a href="/timers">Timers</a>
-      <a href="/butchery">Butchery</a>
-      <% if (user) { %>
-        <% if (!locals.isPublicHost) { %><a href="/pantry">Pantry</a><% } %>
-        <a href="/my">My recipes</a>
-        <a href="/recipes/new">Add a recipe</a>
-        <% if (typeof isReviewer !== 'undefined' && isReviewer) { %>
-          <a href="/review">Review</a>
-        <% } %>
-      <% } else { %>
-        <a href="/login">Log in</a>
+  <nav class="o-nav wrap" aria-label="Main">
+    <a class="o-nav__brand" href="/">&#127859; Octopus Kitchen</a>
+    <span class="o-nav__spacer"></span>
+    <a class="o-nav__link" href="/recipes"<%- here === '/recipes/new' ? '' : on('/recipes') %>>Recipes</a>
+    <a class="o-nav__link" href="/temps"<%- on('/temps') %>>Safe temps</a>
+    <a class="o-nav__link" href="/timers"<%- on('/timers') %>>Timers</a>
+    <a class="o-nav__link" href="/butchery"<%- on('/butchery') %>>Butchery</a>
+    <% if (user) { %>
+      <% if (!locals.isPublicHost) { %><a class="o-nav__link" href="/pantry"<%- on('/pantry') %>>Pantry</a><% } %>
+      <a class="o-nav__link" href="/my"<%- on('/my') %>>My recipes</a>
+      <a class="o-nav__link" href="/recipes/new"<%- here === '/recipes/new' ? ' aria-current="page"' : '' %>>Add a recipe</a>
+      <% if (typeof isReviewer !== 'undefined' && isReviewer) { %>
+        <a class="o-nav__link" href="/review"<%- on('/review') %>>Review</a>
       <% } %>
-    </nav>
-  </div>
+    <% } else { %>
+      <a class="o-nav__link" href="/login">Log in</a>
+    <% } %>
+  </nav>
 </header>
 <main class="wrap">

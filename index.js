@@ -72,6 +72,17 @@ app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 // silently ship a Cloudflare-stale asset. (Const, so assigned AFTER its require
 // above — assigning earlier throws at module load and the container never boots.)
 app.locals.asset = asset;
+// The suite look: the kit's CSS (tokens/ and ui/) served from the installed package at /kit, plus the
+// inline theme boot so the suite's saved light/dark choice applies before first paint. Without the kit
+// the app still runs, unthemed.
+app.locals.kitCss = p => '/kit' + p;
+app.locals.themeBoot = '';
+try {
+  const kitStatic = require('octopus-kit/server').kitAssets();
+  app.use('/kit', kitStatic);
+  app.locals.kitCss = kitStatic.url;
+  app.locals.themeBoot = require('octopus-kit/tokens/theme-boot.cjs').inlineTag();
+} catch { /* kit missing: unthemed but working */ }
 app.locals.withTag = withTag;
 app.locals.amazonSearch = amazonSearch;
 app.locals.hasAffiliate = !!AMAZON_TAG;
@@ -99,6 +110,7 @@ app.use(ssoSession, (req, res, next) => {
   res.locals.user = req.user || null;
   res.locals.isReviewer = isReviewer(req);
   res.locals.isPublicHost = isPublicHost(req);
+  res.locals.navPath = req.path; // the nav marks the current section with aria-current
   next();
 });
 
