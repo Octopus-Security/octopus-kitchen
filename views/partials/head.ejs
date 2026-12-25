@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-app="kitchen">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -13,6 +13,16 @@
   <% if (typeof metaDescription !== 'undefined' && metaDescription) { %>
   <meta name="description" content="<%= metaDescription %>" />
   <% } %>
+  <%- typeof themeBoot !== 'undefined' ? themeBoot : '' %>
+  <%# The kit first (tokens, the Kitchen accent, the alias sheet that maps theme.css's names onto kit tokens,
+      then base/components/layout), theme.css last. %>
+  <% var kc = typeof kitCss === 'function' ? kitCss : function (p) { return '/kit' + p; }; %>
+  <link rel="stylesheet" href="<%= kc('/tokens/tokens.css') %>" />
+  <link rel="stylesheet" href="<%= kc('/tokens/accents.css') %>" />
+  <link rel="stylesheet" href="<%= kc('/tokens/aliases/kitchen.css') %>" />
+  <link rel="stylesheet" href="<%= kc('/ui/base.css') %>" />
+  <link rel="stylesheet" href="<%= kc('/ui/components.css') %>" />
+  <link rel="stylesheet" href="<%= kc('/ui/layout.css') %>" />
   <link rel="stylesheet" href="<%= asset('/theme.css') %>" />
 </head>
 <body>

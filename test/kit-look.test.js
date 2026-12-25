@@ -1,0 +1,44 @@
+'use strict';
+// The suite look: the head links the kit before theme.css and is data-app="kitchen", the nav is the kit nav,
+// and theme.css keeps no palette and no colour literals outside the butchery drawings (.bd-).
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const ejs = require('ejs');
+
+const views = path.join(__dirname, '..', 'views');
+
+test('the head links the kit before theme.css, in order, theme boot first', async () => {
+  const html = await ejs.renderFile(path.join(views, 'partials', 'head.ejs'), { title: 't', asset: p => p, kitCss: p => '/kit' + p, themeBoot: '<script>/*boot*/</script>' });
+  assert.match(html, /<html lang="en" data-app="kitchen">/);
+  const order = ['/kit/tokens/tokens.css', '/kit/tokens/accents.css', '/kit/tokens/aliases/kitchen.css', '/kit/ui/base.css', '/kit/ui/components.css', '/kit/ui/layout.css', '/theme.css'];
+  let at = html.indexOf('/*boot*/');
+  assert.ok(at >= 0);
+  for (const href of order) { const i = html.indexOf(`href="${href}`); assert.ok(i > at, `${href} missing or out of order`); at = i; }
+});
+
+test('the nav is the kit nav and marks the current section once', async () => {
+  const render = (navPath, user) => ejs.renderFile(path.join(views, 'partials', 'nav.ejs'), { navPath, user, isReviewer: false, locals: { isPublicHost: false } });
+  const a = await render('/temps', null);
+  assert.match(a, /<nav class="o-nav wrap" aria-label="Main">/);
+  assert.match(a, /href="\/temps" aria-current="page"/);
+  assert.strictEqual((a.match(/aria-current/g) || []).length, 1);
+  const b = await render('/recipes/new', { username: 'x' });
+  assert.match(b, /href="\/recipes\/new" aria-current="page"/);
+  assert.strictEqual((b.match(/aria-current/g) || []).length, 1, 'only Add a recipe, not Recipes too');
+  const c = await render('/recipes/12', { username: 'x' });
+  assert.strictEqual((c.match(/aria-current/g) || []).length, 1);
+});
+
+test('theme.css has no palette and no colour literals outside the butchery drawings', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'public', 'theme.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /:root\s*\{/);
+  const bad = [];
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const sel = m[1].trim();
+    if (/(^|,\s*)(svg)?\.bd/.test(sel) && /\.bd/.test(sel)) continue;
+    if (/#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(m[2])) bad.push(sel);
+  }
+  assert.deepStrictEqual(bad, []);
+});
