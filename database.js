@@ -12,6 +12,7 @@ const safeguards = require('./lib/safeguards');
 // sync({ force: true }).
 
 const { Sequelize, DataTypes } = require('sequelize');
+const { syncSafely } = require('octopus-kit/server');
 const path = require('path');
 
 const dbPath = process.env.DB_PATH || path.join(__dirname, 'data', 'kitchen.db');
@@ -89,11 +90,10 @@ const pantryModels = definePantryModels(sequelize);
 
 async function initDatabase() {
   await sequelize.authenticate();
-  // Models marked additiveOnly are never put through alter, which rebuilds a SQLite
-  // table (copy, drop, copy back). The rest keep the sync they have always had.
+  // No table is ever put through alter, which rebuilds it (copy, drop, copy back).
   for (const model of Object.values(sequelize.models)) {
     if (model.options.additiveOnly) await createAdditively(model);
-    else await model.sync({ alter: true });
+    else await syncSafely(sequelize, { models: [model] });
   }
   // Lookup indexes. Idempotent and additive; run after every sync so a table
   // rebuilt by a schema change gets them back. Existing tables only gain an index.

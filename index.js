@@ -98,6 +98,14 @@ app.get('/api/build', (req, res) => res.json({
   ...(appAccessGate.slug ? { gate: appAccessGate.slug } : {}),
 }));
 
+// Export / delete my data (octopus-kit server/user-data.js). Before the login check: auth calls it with a one-time ticket.
+// A recipe somebody copied stays theirs; the copy is its own row.
+const { userData, ownedRows } = require('octopus-kit/server');
+app.post('/api/user-data', userData({
+  slug: 'kitchen', authUrl: AUTH_URL,
+  ...ownedRows([Recipe, pantryModels.PantryObservation, pantryModels.PantryPrep, pantryModels.PantryItem]),
+}));
+
 // ── Optional SSO ──────────────────────────────────────────────────────────────
 // Sets req.user when a valid session cookie is present; absent otherwise. Login
 // is optional — the public storefront serves public recipes with no session.
