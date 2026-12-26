@@ -33,7 +33,7 @@
 
   function parse(text) {
     const lines = String(text || '').replace(/[‘’]/g, "'").split(/\r?\n/)
-      .map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      .map(l => l.slice(0, 500).replace(/\s+/g, ' ').trim()).filter(Boolean);   // no label line is longer, and the patterns below slow down on one that is
     const out = { fields: {}, custom: [], warnings: [] };
     const put = (key, hit) => { if (hit) { out.fields[key] = hit.value; out.warnings.push(...hit.warnings); } };
 
