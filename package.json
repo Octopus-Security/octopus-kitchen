@@ -13,7 +13,7 @@
     "ejs": "^3.1.10",
     "express": "^4.21.2",
     "express-session": "^1.18.1",
-    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/de8363387f4dcc6c7936930a12d56513f8ac023b",
+    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/cc435bd496a5c27fb912b7bee8f75b78b298f2f2",
     "sequelize": "^6.37.5",
     "sqlite3": "^6.0.1"
   }

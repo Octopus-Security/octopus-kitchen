@@ -3,7 +3,7 @@
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--text);
-  font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font: 1rem/1.6 var(--o-font-pick, system-ui, -apple-system, Segoe UI, Roboto, sans-serif);
   overflow-x: clip; overflow-wrap: break-word; hyphens: manual;
   min-height: 100vh; min-height: 100dvh; }
 a { color: var(--accent); text-decoration: none; }
@@ -43,11 +43,11 @@ img, video { height: auto; }
 .recipe-meta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; color: var(--dim); font-size: 0.85rem; margin-bottom: 18px; }
 .inline { display: inline; margin: 0; }
 button.mini, .quick-timers button { background: transparent; border: 1px solid var(--border);
-  color: var(--muted); border-radius: 8px; padding: 10px 14px; font-size: 16px; cursor: pointer;
+  color: var(--muted); border-radius: 8px; padding: 10px 14px; font-size: max(16px, 1rem); cursor: pointer;
   min-height: 44px; }
 button.mini:hover, .quick-timers button:hover { border-color: var(--accent); color: var(--accent); }
 a.mini-link { border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 10px 14px;
-  font-size: 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  font-size: max(16px, 1rem); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 a.mini-link:hover { border-color: var(--accent); color: var(--accent); }
 
 .temp-callout { background: color-mix(in srgb, var(--o-warn) 5%, var(--o-surface)); border: 1px solid color-mix(in srgb, var(--o-warn) 5%, var(--o-border)); border-left: 3px solid var(--accent);
@@ -99,7 +99,7 @@ table.temps .note { color: var(--muted); font-size: 0.88rem; }
 .my-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .my-list li a { flex: 1 1 160px; min-height: 44px; display: inline-flex; align-items: center; }
 .my-list button, a.btn, .recipe-form button, .review-actions button {
-  min-height: 44px; font-size: 16px; padding: 10px 16px; border-radius: 8px; cursor: pointer;
+  min-height: 44px; font-size: max(16px, 1rem); padding: 10px 16px; border-radius: 8px; cursor: pointer;
   background: var(--accent); color: var(--accent-ink); border: 0;
 }
 a.btn { display: inline-flex; align-items: center; text-decoration: none; }
@@ -107,7 +107,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .recipe-form { max-width: 640px; }
 .recipe-form label, .review-reject label { display: flex; flex-direction: column; gap: 6px; margin: 14px 0; }
 .recipe-form input, .recipe-form textarea, .review-reject input {
-  font: inherit; font-size: 16px; min-height: 44px; padding: 10px 12px; max-width: 100%;
+  font: inherit; font-size: max(16px, 1rem); min-height: 44px; padding: 10px 12px; max-width: 100%;
   background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
 }
 .recipe-form textarea { min-height: 8rem; }
@@ -142,14 +142,14 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .pre { white-space: pre-wrap; }
 details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--muted); }
 .two-up { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0 12px; }
-.recipe-form select { font: inherit; font-size: 16px; min-height: 44px; padding: 10px 12px; width: 100%; max-width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
+.recipe-form select { font: inherit; font-size: max(16px, 1rem); min-height: 44px; padding: 10px 12px; width: 100%; max-width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
 .two-up > *, .two-up input { min-width: 0; width: 100%; }
 .custom-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .custom-row input { flex: 1 1 120px; min-width: 0; }
 .prep-row { border: 1px solid var(--border); border-radius: 10px; margin: 10px 0; padding: 8px 12px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .recipe-form button.mini { background: transparent; color: var(--muted); border: 1px solid var(--border); }
 input.scanned { outline: 2px solid var(--o-warn); }
-#scan-file { font-size: 16px; min-height: 44px; max-width: 100%; }
+#scan-file { font-size: max(16px, 1rem); min-height: 44px; max-width: 100%; }
 
 /* Butchery diagrams: inline SVGs carry classes only, colours live here. They are drawings, made for a dark
    ground, so they keep it (and their region colours, which the legend swatches below match) in both themes.
@@ -213,7 +213,7 @@ svg.bd { width: 100%; height: auto; display: block; background: #17171b; border:
 @media (max-width: 640px), (pointer: coarse) { .scale input[type=range] { flex: 0 1 58%; min-width: 0; }
   .scale-row:first-child > span { flex: 1 0 100%; } }
 .scale input.scale-have, .scale select { background: var(--bg); border: 1px solid var(--border); color: var(--text);
-  border-radius: 8px; padding: 10px; font-size: 16px; min-height: 44px; }
+  border-radius: 8px; padding: 10px; font-size: max(16px, 1rem); min-height: 44px; }
 .scale input.scale-have { width: 5em; }
 .scale select { max-width: 100%; flex: 1; min-width: 0; }
 .ingredients .qty.scaled { color: var(--accent); }
@@ -221,7 +221,7 @@ svg.bd { width: 100%; height: auto; display: block; background: #17171b; border:
 /* Recipe search (recipe-search.js) */
 .recipe-search { display: flex; gap: 8px; margin: 18px 0 4px; }
 .recipe-search input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); color: var(--text);
-  border-radius: 10px; padding: 12px 14px; font-size: 16px; min-height: 44px; }
+  border-radius: 10px; padding: 12px 14px; font-size: max(16px, 1rem); min-height: 44px; }
 .recipe-search input:focus { outline: none; border-color: var(--accent); }
 .card[hidden] { display: none; }
 #search-count:empty { display: none; }
@@ -237,11 +237,11 @@ a.cook-link:hover { text-decoration: none; filter: brightness(1.08); }
 .cook-back { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
 .cook-servings { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .cook-servings output { color: var(--accent); font-weight: 700; }
-.cook-servings button.mini { min-width: 44px; font-size: 20px; padding: 6px 12px; }
+.cook-servings button.mini { min-width: 44px; font-size: 1.25rem; padding: 6px 12px; }
 .cook-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; position: sticky; top: 0; z-index: 5;
   background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--border); }
 .cook-tabs button { background: var(--surface); border: 1px solid var(--border); color: var(--muted); border-radius: 10px;
-  padding: 12px 6px; font-size: 16px; font-weight: 600; cursor: pointer; min-height: 48px; }
+  padding: 12px 6px; font-size: max(16px, 1rem); font-weight: 600; cursor: pointer; min-height: 48px; }
 .cook-tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
 .cook-tabs button[data-count]:not([data-count=""])::after { content: ' ' attr(data-count); font-weight: 400; color: var(--dim); font-size: 0.85em; }
 .cook-panel { padding-top: 12px; }
@@ -263,7 +263,7 @@ a.cook-link:hover { text-decoration: none; filter: brightness(1.08); }
   background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 0.95rem; }
 .cook-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin: 20px 0; }
 button.big { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 14px 22px;
-  font-size: 18px; font-weight: 700; cursor: pointer; min-height: 52px; }
+  font-size: 1.125rem; font-weight: 700; cursor: pointer; min-height: 52px; }
 button.big.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
 button.big:disabled { opacity: 0.35; cursor: default; }
 .step-card { padding: 8px 0; }
