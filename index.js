@@ -83,6 +83,7 @@ try {
   app.locals.kitCss = kitStatic.url;
   app.locals.themeBoot = require('octopus-kit/tokens/theme-boot.cjs').inlineTag();
 } catch { /* kit missing: unthemed but working */ }
+try { require('./lib/kitDialog').mountKitDialog(app); } catch { /* kit missing */ } // window.oDialog, for pages that print kitDialogHead
 app.locals.withTag = withTag;
 app.locals.amazonSearch = amazonSearch;
 app.locals.hasAffiliate = !!AMAZON_TAG;

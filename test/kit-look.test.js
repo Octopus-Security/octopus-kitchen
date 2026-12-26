@@ -56,3 +56,20 @@ test('the kit package is installed and serves its tokens at /kit', async () => {
     assert.match(fs.readFileSync(path.join(__dirname, '..', 'index.js'), 'utf8'), /app\.use\('\/kit', kitStatic\)/);
   } finally { server.close(); }
 });
+
+test('cooking mode loads the kit question script it asks with, and no page script opens a browser pop-up', async () => {
+  const fsx = require('node:fs'), px = require('node:path'), dir = px.join(__dirname, '..', 'public');
+  const page = fsx.readFileSync(px.join(__dirname, '..', 'views', 'cook.ejs'), 'utf8');
+  assert.ok(page.includes('kitDialogHead') && page.indexOf('kitDialogHead') < page.indexOf("/cook-mode.js'"));
+  for (const f of fsx.readdirSync(dir).filter(f => f.endsWith('.js'))) {
+    assert.doesNotMatch(fsx.readFileSync(px.join(dir, f), 'utf8').replace(/^\s*\/\/.*$/gm, ''), /(^|[^.\w])(window\.)?(confirm|alert|prompt)\(/m, f);
+  }
+  const a = require('express')(); require('../lib/kitDialog').mountKitDialog(a);
+  const s = a.listen(0, '127.0.0.1'); await new Promise(r => s.once('listening', r));
+  try {
+    const src = /<script src="([^"]+)"/.exec(a.locals.kitDialogHead)[1];
+    const r = await fetch(`http://127.0.0.1:${s.address().port}${src}`);
+    assert.strictEqual(r.status, 200); assert.match(r.headers.get('content-type'), /javascript/); assert.match(await r.text(), /oDialog/);
+    assert.strictEqual((await fetch(`http://127.0.0.1:${s.address().port}/_kit/tokens.css`)).status, 404);
+  } finally { s.close(); }
+});

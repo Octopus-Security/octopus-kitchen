@@ -119,8 +119,8 @@
   }, { passive: true });
 
   const reset = document.getElementById('cook-reset');
-  if (reset) reset.addEventListener('click', function () {
-    if (!confirm('Clear every tick for this recipe and go back to the shopping list?')) return;
+  if (reset) reset.addEventListener('click', async function () {
+    if (!await window.oDialog.confirm({ title: 'Start this recipe again?', body: 'This clears every tick and timer and goes back to the shopping list.', confirmLabel: 'Start again', danger: true })) return;
     state = { checks: {}, timers: [], servings: servings };
     save(); syncLabels(); renderTimers(); showTab('shop');
   });
