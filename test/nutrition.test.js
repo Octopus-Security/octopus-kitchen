@@ -72,7 +72,7 @@ test('saturated fat alone is not total fat', () => {
 test('a long hostile line does not hang the parser', () => {
   const t = Date.now();
   parse(('calories ' + '|'.repeat(5000) + ' protein ').repeat(5) + '\n' + '1'.repeat(20000) + '\n' + 'l'.repeat(20000));
-  assert.ok(Date.now() - t < 3000);
+  assert.ok(Date.now() - t < 500);
 });
 
 test('the self-hosted OCR files are the ones that were checked', () => {
