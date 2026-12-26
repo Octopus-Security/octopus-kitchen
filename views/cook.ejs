@@ -150,6 +150,7 @@
 
   <p class="muted small cook-wake" id="cook-wake" hidden>Screen stays on while this page is open.</p>
 </main>
+<%- typeof kitDialogHead !== 'undefined' ? kitDialogHead : '' %>
 <script src="<%= asset('/recipe-scale.js') %>" defer></script>
 <script src="<%= asset('/cook-mode.js') %>" defer></script>
 </body>
