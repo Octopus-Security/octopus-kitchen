@@ -299,3 +299,5 @@ button.big:disabled { opacity: 0.35; cursor: default; }
 .step-timers button.big { width: 100%; }
 .checklist.safety .n { font-size: 1.1rem; }
 @media (min-width: 900px) { .step-card .step-text { font-size: 2rem; } }
+/* Links that stand on their own: things a finger can hit (octopus-kit docs/layout.md rule 21). */
+.link-box { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--o-surface-2); color: var(--o-text); text-decoration: none; }
