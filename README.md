@@ -227,3 +227,42 @@ curl -s https://food.octopustechnology.net/api/build
 The recipe book was first built inside `octopus-shopper` and moved here so
 shopper can stay focused on price comparison. Shopper remains the price engine
 kitchen calls.
+
+## Routes
+
+Pages and APIs in `index.js`, the assistant's recipe API in `routes/service-recipes.js`, and the pantry in `lib/pantry-routes.js`. "Signed in" pages send a signed-out visitor to the sign-in page; on the public storefront host the app is anonymous and the pantry does not exist.
+
+| Path | Method | Auth | Purpose |
+|---|---|---|---|
+| `/health`, `/api/build` | GET | none | liveness and build stamp |
+| `/api/user-data` | POST | one-time ticket from auth | export or delete one person's data |
+| `/` | GET | none | the storefront's public recipes, or the kitchen tools page on the app host |
+| `/recipes` | GET | none | recipes you may see |
+| `/recipes/new` | GET | signed in | the new recipe form |
+| `/recipes` | POST | signed in | save a new recipe |
+| `/recipes/:id` | GET | none (private ones 404 for others) | one recipe; `/recipes/:id.txt` is the plain-text copy |
+| `/recipes/:id/cook` | GET | none (private ones 404 for others) | cook mode |
+| `/recipes/:id/visibility` | POST | signed in, your recipe | ask for public, or make it private again |
+| `/my` | GET | signed in | your recipes |
+| `/review` | GET | reviewer (404 for anyone else) | recipes waiting to be public |
+| `/review/:id` | POST | reviewer (404 for anyone else) | approve or refuse one |
+| `/temps`, `/timers` | GET | none | safe temperatures; kitchen timers |
+| `/butchery`, `/butchery/:slug` | GET | none | cuts of meat |
+| `/robots.txt`, `/sitemap.xml` | GET | none | for search engines |
+| `/login` | GET | none | redirects to the central sign-in |
+| `/pantry` | GET, POST | signed in, app host only | the pantry list; add an item |
+| `/pantry/new`, `/pantry/:id/edit` | GET | signed in, app host only | the add and edit forms |
+| `/pantry/:id`, `/pantry/:id/opened`, `/pantry/:id/delete` | POST | signed in, app host only | save, mark opened, delete |
+| `/pantry/preps/new`, `/pantry/preps` | GET, POST | signed in, app host only | record a meal prep |
+| `/pantry/preps/:id/portions`, `/pantry/preps/:id/delete` | POST | signed in, app host only | use portions; delete a prep |
+| `/pantry/:id/finished`, `/pantry/:id/spoiled`, `/pantry/:id/restore` | POST | signed in, app host only | used up, thrown out, or brought back (the same three under `/pantry/preps/:id/`) |
+| `/pantry/shelf-life` | GET | signed in, app host only | what the app has learned about shelf life, and the default table |
+| `/pantry/observations/:id/delete` | POST | signed in, app host only | forget one learned observation |
+| `/api/recipes` | GET, POST | `X-Service-Token` (the assistant) | list or add recipes |
+| `/api/recipes/:id` | GET, PATCH | `X-Service-Token`; PATCH also needs `X-Service-User` | read or change one (also `POST /api/recipes/:id/edit`) |
+| `/api/recipes/:id/visibility` | POST | `X-Service-Token` and `X-Service-User` | ask for public or make private |
+| `/api/public-recipes` | GET | `X-Service-Token` and `X-Service-User` | public recipes |
+| `/api/public-recipes/:id/copy` | POST | `X-Service-Token` and `X-Service-User` | copy a public recipe into the account |
+| `/api/service/pantry/expiring` | GET | `X-Service-Token` | pantry food near its date |
+
+Keep this table in the same commit as a route change.
