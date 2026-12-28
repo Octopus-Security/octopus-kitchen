@@ -5,7 +5,7 @@
   // Step text split so temperatures can be bolded without unescaped HTML.
   function parts(t) { return String(t).split(/(\d+\s*°F(?:\s*\(\d+\s*°C\))?)/); }
 %>
-<main class="wrap cook" id="cook" data-recipe="<%= recipe.id %>" data-servings="<%= recipe.servings || '' %>" data-steps="<%= plan.steps.reduce(function (n, s) { return n + s.actions.length; }, 0) %>">
+<main class="wrap cook" id="cook" data-recipe="<%= recipe.id %>" data-servings="<%= recipe.servings || '' %>" data-sig="<%= sig %>"<% if (moved) { %> data-moved="<%= JSON.stringify(moved) %>"<% } %> data-steps="<%= plan.steps.reduce(function (n, s) { return n + s.actions.length; }, 0) %>">
   <header class="cook-head">
     <a class="cook-back" href="/recipes/<%= recipe.id %>">← Recipe</a>
     <h1><%= recipe.title %></h1>
@@ -94,7 +94,7 @@
     %>
     <% screens.forEach(function (sc, s) { var st = sc.st, a = sc.a; var g = plan.prep.find(function (p) { return p.step === st.n; }); %>
       <article class="step-card" data-step="<%= s %>" hidden>
-        <p class="step-count">Step <%= st.n %> of <%= plan.steps.length %> · <%= st.title %><% if (st.actions.length > 1) { %> · <%= sc.k + 1 %>/<%= st.actions.length %><% } %></p>
+        <p class="step-count">Step <%= st.n %> of <%= plan.steps.length %> <% if (st.section) { %> · <%= st.section %><% } %> · <%= st.title %><% if (st.actions.length > 1) { %> · <%= sc.k + 1 %>/<%= st.actions.length %><% } %></p>
         <p class="step-text"><% parts(a.text).forEach(function (p, k) { %><% if (k % 2) { %><strong class="temp"><%= p %></strong><% } else { %><%= p %><% } %><% }); %></p>
         <% a.notes.forEach(function (n) { %>
           <p class="<%= n.warn ? 'step-warn' : 'step-aside' %>"><%= n.warn ? '⚠️ ' : '' %><% parts(n.text).forEach(function (p, k) { %><% if (k % 2) { %><strong class="temp"><%= p %></strong><% } else { %><%= p %><% } %><% }); %></p>

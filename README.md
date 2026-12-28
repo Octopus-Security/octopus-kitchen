@@ -83,10 +83,12 @@ the owner decides what the world sees.
    2. Type the dish name in the **Name** box.
    3. Set the number in the **Servings** box.
    4. Type the **Ingredients**, one on each line, such as 2 cups rice.
-   5. Type the **Method**, one numbered step on each line.
-   6. Leave **Ask to publish this** unticked to keep it to yourself.
-   7. Press **Save recipe**.
-   8. Check that the new recipe page opens.
+   5. Type the **Method**, one step on each line.
+   6. Do not type "Step 1" or numbers: the app numbers the steps.
+   7. To start a section, type its name in capitals on its own line, such as SAUCE.
+   8. Leave **Ask to publish this** unticked to keep it to yourself.
+   9. Press **Save recipe**.
+   10. Check that the new recipe page opens.
 
 9. **Ask for your recipe to be public, or make it private again**
    1. Press **My recipes** at the top of the page.
@@ -126,6 +128,14 @@ the owner decides what the world sees.
     10. Repeat for each other ingredient, then press **Save prep**.
     11. Each time you eat one portion, press **One less** on the prep.
 
+13. **See which recipes had their step numbers fixed**
+    1. Press **My recipes** at the top of the page.
+    2. Press **Step numbers fixed**.
+    3. Press **Open recipe** to check one.
+    4. Check that the steps are numbered in order.
+    5. If one is wrong, go back and press **Put the old steps back** under that recipe.
+    6. Check that it says **old steps are back**.
+
 ## Architecture
 
 | Concern | Where it lives |
@@ -159,7 +169,8 @@ changes apply additively — the database is never reset.
 - `ownership.js`: who owns a row, what a viewer may see (`visibleWhere`, `publicWhere`, `canView`, `canEdit`),
   and the reviewer check. Every query that returns recipes goes through it.
 - `routes/service-recipes.js`: the assistant's recipe API (service token plus `X-Service-User`).
-- `lib/`: pure helpers. `recipe-review.js` (publication rules, ingredient lines), `recipe-ingredients.js`
+- `lib/`: pure helpers. `recipe-steps.js` (tidies and reads a method; every write goes through it, by a hook in
+  `database.js`), `step-fixes.js` (the one-off tidy of stored rows at start, and its undo), `recipe-review.js` (publication rules, ingredient lines), `recipe-ingredients.js`
   (the one stored ingredient shape), `recipe-import.js`, `pantry.js` + `pantry-routes.js` + `pantry-models.js`
   (the `/pantry` pages), `shelf-life.js`, `et.js` (dates in ET), `safeguards.js` (headers, safe errors).
 - `recipes-seed.js` (~1,500 lines of data): the starter recipe book, seeded by title (new ones added, existing
@@ -195,6 +206,8 @@ changes apply additively — the database is never reset.
   nullable columns (alter rebuilds a SQLite table, so do not use it on them). Never drop a column and never
   `sync({ force: true })`; back up the data volume before an alter. Test: `test/pantry-migrate.test.js` for the
   additive pattern.
+- **A new way for a recipe to come in.** Save through the `Recipe` model and the method is tidied for you. A raw
+  query would skip it. Test: `test/recipe-steps.test.js`.
 - **A starter recipe.** Add it to `RECIPES` in `recipes-seed.js` (matched by title). `test/recipe-page.test.js`
   checks every starter recipe is well formed.
 - **A safe temperature or equipment match.** Edit `safe-temps.js` or `kitchen-tools.js`.
@@ -244,6 +257,8 @@ Pages and APIs in `index.js`, the assistant's recipe API in `routes/service-reci
 | `/recipes/:id/cook` | GET | none (private ones 404 for others) | cook mode |
 | `/recipes/:id/visibility` | POST | signed in, your recipe | ask for public, or make it private again |
 | `/my` | GET | signed in | your recipes |
+| `/my/step-fixes` | GET | signed in | recipes whose steps the one-off tidy changed |
+| `/my/step-fixes/:id/restore` | POST | signed in, your recipe (reviewer: public ones too) | put the old steps back |
 | `/review` | GET | reviewer (404 for anyone else) | recipes waiting to be public |
 | `/review/:id` | POST | reviewer (404 for anyone else) | approve or refuse one |
 | `/temps`, `/timers` | GET | none | safe temperatures; kitchen timers |

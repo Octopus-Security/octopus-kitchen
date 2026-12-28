@@ -6,7 +6,8 @@ const fs = require('fs');
 const { createSSOMiddleware } = require('@octopus-security/auth-client');
 
 const { BUILD, STARTED_AT, asset } = require('./build');
-const { Recipe, pantryModels, initDatabase } = require('./database');
+const { Recipe, pantryModels, stepFixModels, initDatabase } = require('./database');
+const { methodBlocks, restoreSteps, movedSteps, methodSignature } = require('./lib/step-fixes');
 const { allTemps, relevantTemps } = require('./safe-temps');
 const { relevantTools } = require('./kitchen-tools');
 const butchery = require('./lib/butchery');
@@ -104,7 +105,7 @@ app.get('/api/build', (req, res) => res.json({
 const { userData, ownedRows } = require('octopus-kit/server');
 app.post('/api/user-data', userData({
   slug: 'kitchen', authUrl: AUTH_URL,
-  ...ownedRows([Recipe, pantryModels.PantryObservation, pantryModels.PantryPrep, pantryModels.PantryItem]),
+  ...ownedRows([stepFixModels.RecipeStepFix, Recipe, pantryModels.PantryObservation, pantryModels.PantryPrep, pantryModels.PantryItem]),
 }));
 
 // ── Optional SSO ──────────────────────────────────────────────────────────────
@@ -219,11 +220,13 @@ app.get('/recipes/:id(\\d+)', async (req, res, next) => {
   const r = await Recipe.findByPk(req.params.id);
   if (!r || !canView(req, r)) return next(); // → 404, never 403
   const ingredients = parseIngredients(r);
+  const blocks = methodBlocks(r.instructions);
   res.render('recipe', {
     title: r.title,
     recipe: r,
     ingredients,
-    steps: (r.instructions || '').split('\n').filter(Boolean),
+    blocks,
+    steps: blocks.filter((b) => b.type === 'step').map((b) => b.text),
     temps: relevantTemps(r),
     tools: relevantTools(r),
     canEdit: canEdit(req, r),
@@ -237,7 +240,12 @@ app.get('/recipes/:id(\\d+)/cook', async (req, res, next) => {
   const r = await Recipe.findByPk(req.params.id);
   if (!r || !canView(req, r)) return next(); // → 404, never 403
   const ingredients = parseIngredients(r);
-  res.render('cook', { title: 'Cooking: ' + r.title, recipe: r, ingredients, plan: cookPlan(r.instructions, ingredients) });
+  const fix = await stepFixModels.RecipeStepFix.findOne({ where: { recipeId: r.id, restoredAt: null } });
+  res.render('cook', {
+    title: 'Cooking: ' + r.title, recipe: r, ingredients, plan: cookPlan(r.instructions, ingredients),
+    sig: methodSignature(r.instructions),
+    moved: fix && fix.after === r.instructions ? movedSteps(fix.before, fix.after) : null,
+  });
 });
 
 app.get('/temps', (req, res) => {
@@ -297,6 +305,33 @@ app.get('/sitemap.xml', async (req, res) => {
 app.get('/my', requireLogin, async (req, res) => {
   const recipes = await Recipe.findAll({ where: ownedWhere(req), order: [['title', 'ASC']] });
   res.render('my', { title: 'My recipes', recipes: recipes.map(recipeCard) });
+});
+
+// What the one-off step tidy changed, and putting one back. You see the recipes
+// you may edit; the reviewer also sees the public ones.
+const mayFix = (req, r) => !!r && (canEdit(req, r) || (isReviewer(req) && r.visibility === 'public'));
+
+app.get('/my/step-fixes', requireLogin, async (req, res) => {
+  const fixes = await stepFixModels.RecipeStepFix.findAll({ order: [['recipeId', 'ASC']] });
+  const rows = new Map((await Recipe.findAll({ where: { id: fixes.map((f) => f.recipeId) } })).map((r) => [r.id, r]));
+  res.render('step-fixes', {
+    title: 'Step numbers fixed',
+    fixes: fixes.filter((f) => mayFix(req, rows.get(f.recipeId))).map((f) => {
+      const r = rows.get(f.recipeId);
+      return {
+        id: f.recipeId, title: r.title, before: f.before, after: f.after,
+        restored: !!f.restoredAt, edited: !f.restoredAt && r.instructions !== f.after,
+      };
+    }),
+  });
+});
+
+app.post('/my/step-fixes/:id(\\d+)/restore', requireLogin, async (req, res, next) => {
+  const recipe = await Recipe.findByPk(req.params.id);
+  const fix = recipe && await stepFixModels.RecipeStepFix.findOne({ where: { recipeId: recipe.id } });
+  if (!fix || !mayFix(req, recipe)) return next(); // 404
+  await restoreSteps({ Recipe, fix, recipe });
+  res.redirect('/my/step-fixes');
 });
 
 app.post('/recipes/:id/visibility', requireLogin, async (req, res, next) => {

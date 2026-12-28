@@ -1,0 +1,31 @@
+<%- include('partials/head', { title, asset }) %>
+<%- include('partials/nav', { user, isReviewer }) %>
+
+  <div class="hero-title">
+    <h1>Step numbers fixed</h1>
+    <p>Lines such as “STEP 1” were being counted as steps. These recipes were tidied. The old steps are kept here.</p>
+  </div>
+
+  <% if (!fixes.length) { %><p class="muted">No recipes of yours needed fixing.</p><% } else { %><p class="muted"><%= fixes.length %> recipe<%= fixes.length === 1 ? '' : 's' %>.</p><% } %>
+
+  <ul class="review-list">
+    <% fixes.forEach(function (f) { %>
+      <li class="review-card">
+        <h2><%= f.title %></h2>
+        <p><a class="btn" href="/recipes/<%= f.id %>">Open recipe</a></p>
+        <details><summary>Old steps</summary><p class="method"><%= f.before %></p></details>
+        <details><summary>Tidied steps</summary><p class="method"><%= f.after %></p></details>
+        <% if (f.restored) { %>
+          <p><span class="pill">old steps are back</span></p>
+        <% } else if (f.edited) { %>
+          <p class="muted">Edited since the tidy, so it cannot be put back from here. The old steps are above.</p>
+        <% } else { %>
+          <form method="post" action="/my/step-fixes/<%= f.id %>/restore">
+            <button type="submit" class="btn">Put the old steps back</button>
+          </form>
+        <% } %>
+      </li>
+    <% }); %>
+  </ul>
+
+<%- include('partials/foot', { hasAffiliate }) %>

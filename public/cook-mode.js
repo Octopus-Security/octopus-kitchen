@@ -18,6 +18,27 @@
   state.timers = (state.timers || []).filter(function (t) { return t.end > Date.now() - 10 * 60 * 1000; });
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state, function (k, v) { return k === 'el' ? undefined : v; })); } catch (e) { /* private mode: works, just not kept */ } }
 
+  // The method changed since this place was saved. After the step tidy the
+  // server says where each screen and step went; any other change starts over.
+  const sig = root.getAttribute('data-sig');
+  if (sig && state.sig !== sig) {
+    const moved = state.sig ? null : JSON.parse(root.getAttribute('data-moved') || 'null');
+    if (moved) {
+      if (state.step) state.step = moved.screens[state.step] || 0;
+      const checks = {};
+      Object.keys(state.checks).forEach(function (k) {
+        const m = /^add:(\d+):(\d+)$/.exec(k);
+        if (!m) checks[k] = 1;
+        else if (moved.steps[m[1]]) checks['add:' + moved.steps[m[1]] + ':' + m[2]] = 1;
+      });
+      state.checks = checks;
+    } else if (state.sig) {
+      state.step = 0;
+      Object.keys(state.checks).forEach(function (k) { if (k.indexOf('add:') === 0) delete state.checks[k]; });
+    }
+    state.sig = sig; save();
+  }
+
   const $$ = function (sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); };
 
   // ── Servings ────────────────────────────────────────────────────────────────
@@ -121,7 +142,7 @@
   const reset = document.getElementById('cook-reset');
   if (reset) reset.addEventListener('click', async function () {
     if (!await window.oDialog.confirm({ title: 'Start this recipe again?', body: 'This clears every tick and timer and goes back to the shopping list.', confirmLabel: 'Start again', danger: true })) return;
-    state = { checks: {}, timers: [], servings: servings };
+    state = { checks: {}, timers: [], servings: servings, sig: sig };
     save(); syncLabels(); renderTimers(); showTab('shop');
   });
 

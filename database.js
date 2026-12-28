@@ -14,6 +14,7 @@ const safeguards = require('./lib/safeguards');
 const { Sequelize, DataTypes } = require('sequelize');
 const { syncSafely } = require('octopus-kit/server');
 const path = require('path');
+const { tidyInstructions } = require('./lib/recipe-steps');
 
 const dbPath = process.env.DB_PATH || path.join(__dirname, 'data', 'kitchen.db');
 
@@ -85,8 +86,22 @@ const Recipe = sequelize.define('Recipe', {
   reviewNote: { type: DataTypes.TEXT, allowNull: true },
 }, { tableName: 'recipes' });
 
+// The rule that keeps "STEP 1" lines from being saved as steps, whichever way a
+// recipe comes in. Only the undo of the one-off tidy writes with hooks: false.
+const tidyRow = (row) => {
+  if (typeof row.instructions === 'string' && row.changed('instructions')) row.instructions = tidyInstructions(row.instructions);
+};
+Recipe.beforeSave(tidyRow);
+Recipe.beforeBulkCreate((rows) => rows.forEach(tidyRow));
+Recipe.beforeBulkUpdate((options) => {
+  const a = options.attributes;
+  if (a && typeof a.instructions === 'string') a.instructions = tidyInstructions(a.instructions);
+});
+
 const { definePantryModels, createAdditively } = require('./lib/pantry-models');
 const pantryModels = definePantryModels(sequelize);
+const { defineStepFixModels, fixStoredSteps } = require('./lib/step-fixes');
+const stepFixModels = defineStepFixModels(sequelize);
 
 async function initDatabase() {
   await sequelize.authenticate();
@@ -106,9 +121,13 @@ async function initDatabase() {
   }
   console.log('[kitchen] Database initialized at', dbPath);
 
+  // Before the seed: a starter recipe is then backed up before the book updates it.
+  await fixStoredSteps({ Recipe, ...stepFixModels }).catch(err =>
+    console.error('[kitchen] step tidy failed:', safeguards.safeError(err)));
+
   const { seedDefaultRecipes } = require('./recipes-seed');
   await seedDefaultRecipes(Recipe).catch(err =>
     console.error('[kitchen] seed-recipes failed:', safeguards.safeError(err)));
 }
 
-module.exports = { Recipe, pantryModels, sequelize, initDatabase };
+module.exports = { Recipe, pantryModels, stepFixModels, sequelize, initDatabase };

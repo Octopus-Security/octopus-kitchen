@@ -7,6 +7,7 @@
 // user's row answers 404.
 
 const express = require('express');
+const { tidySteps, stepLines } = require('../lib/recipe-steps');
 const { normalizeIngredients } = require('../lib/recipe-ingredients');
 const { publishDecision, parseIngredientLines } = require('../lib/recipe-review');
 const { ownerOf, publicWhere, ownedWhere, canView, canEdit, isReviewer } = require('../ownership');
@@ -19,7 +20,8 @@ function cleanTags(tags) {
 }
 
 const cleanTitle = (t) => String(t == null ? '' : t).trim().replace(/\s+/g, ' ').slice(0, 160);
-const cleanMethod = (m) => (Array.isArray(m) ? m.map(String).join('\n') : String(m == null ? '' : m));
+// Text, a list of lines, or schema.org HowToStep / HowToSection objects.
+const cleanMethod = (m) => tidySteps(stepLines(m)).join('\n');
 const positive = (n, fallback) => { const v = parseInt(n, 10); return v > 0 ? v : fallback; };
 
 function createServiceRecipes({ Recipe, requireServiceToken }) {
