@@ -90,6 +90,7 @@ app.locals.amazonSearch = amazonSearch;
 app.locals.hasAffiliate = !!AMAZON_TAG;
 app.locals.APP_HOST = APP_HOST;
 app.locals.PUBLIC_HOST = PUBLIC_HOST;
+app.locals.suiteLinks = require('./lib/suite-links').create(AUTH_PUBLIC_URL);
 
 // ── Liveness + deploy stamp (before auth: a liveness check that needs a working
 // login is not a liveness check) ─────────────────────────────────────────────
