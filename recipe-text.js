@@ -1,5 +1,7 @@
 'use strict';
 
+const { isHeading } = require('./lib/recipe-steps');
+
 // One recipe as plain text — what "Copy all" puts on the clipboard and what
 // "Download .txt" saves. Both come from here so the two can never disagree.
 
@@ -29,7 +31,8 @@ function recipeToText(r) {
 
   // Instructions are stored \n-joined; blank lines and section headings are
   // kept as written so a multi-part recipe stays readable.
-  out.push('', 'METHOD', ...String(r.instructions || '').split('\n').map((s) => s.trimEnd()));
+  out.push('', 'METHOD', ...String(r.instructions || '').split('\n').map((s) => s.trimEnd())
+    .flatMap((s, i) => (i && isHeading(s) ? ['', s] : [s])));
 
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }

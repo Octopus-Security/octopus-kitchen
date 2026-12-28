@@ -71,9 +71,19 @@
     </ul>
 
     <h2>Method</h2>
-    <ol class="steps">
-      <% steps.forEach(function (s) { %><li><%= s.replace(/^\d+\.\s*/, '') %></li><% }); %>
-    </ol>
+    <%
+      // Only steps are numbered; a heading or a note closes the list and the next one carries on.
+      var n = 0, open = false;
+    %>
+    <% blocks.forEach(function (b) { %>
+      <% if (b.type === 'step') { %>
+        <% n++; if (!open) { open = true; %><ol class="steps" start="<%= n %>"><% } %><li><%= b.text %></li>
+      <% } else { %>
+        <% if (open) { open = false; %></ol><% } %>
+        <% if (b.type === 'heading') { %><h3 class="method-head"><%= b.text %></h3><% } else { %><p class="method-note"><%= b.text %></p><% } %>
+      <% } %>
+    <% }); %>
+    <% if (open) { %></ol><% } %>
 
     <% if (hasAffiliate && tools && tools.length) { %>
       <aside class="tools-box">
@@ -101,7 +111,7 @@
     description: recipe.summary || undefined,
     recipeYield: recipe.servings ? (recipe.servings + ' servings') : undefined,
     recipeIngredient: ingredients.map(function (i) { return [i.quantity, i.unit, i.name].filter(Boolean).join(' '); }),
-    recipeInstructions: steps.map(function (s) { return { '@type': 'HowToStep', text: s.replace(/^\d+\.\s*/, '') }; }),
+    recipeInstructions: steps.map(function (s) { return { '@type': 'HowToStep', text: s }; }),
     keywords: recipe.tags || undefined,
     author: { '@type': 'Person', name: 'Serpopard' }
   }).replace(/</g, '\\u003c') %>

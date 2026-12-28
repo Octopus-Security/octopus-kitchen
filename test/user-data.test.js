@@ -72,8 +72,8 @@ test('without a ticket auth knows, nothing is read or deleted', async () => {
   assert.equal((await ask(null)).status, 403);
 });
 
-const ONE = { recipes: 1, pantry_observations: 1, pantry_preps: 1, pantry_items: 1 };
-const NONE = { recipes: 0, pantry_observations: 0, pantry_preps: 0, pantry_items: 0 };
+const ONE = { recipe_step_fixes: 0, recipes: 1, pantry_observations: 1, pantry_preps: 1, pantry_items: 1 };
+const NONE = { recipe_step_fixes: 0, recipes: 0, pantry_observations: 0, pantry_preps: 0, pantry_items: 0 };
 test('export holds my rows only; delete removes them; everybody else keeps theirs', async () => {
   assert.deepEqual((await ask(SAM, 'export')).body.data.recipes.map(r => r.title), ['soup of sam']);
   assert.deepEqual(await counts(SAM), ONE);

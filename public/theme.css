@@ -72,6 +72,8 @@ a.mini-link:hover { border-color: var(--accent); color: var(--accent); }
 .ingredients .shop { font-size: 0.75rem; color: var(--dim); border: 1px solid var(--border); border-radius: 6px; padding: 0 7px; }
 .ingredients .shop:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 .steps li { margin: 10px 0; }
+.method-head { margin: 18px 0 6px; font-size: 1.05rem; overflow-wrap: anywhere; }
+.method-note { color: var(--muted); overflow-wrap: anywhere; }
 
 .table-wrap { overflow-x: auto; margin: 22px 0; }
 table.temps { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
